@@ -1,0 +1,181 @@
+{
+ "note": "exploratory, post hoc; not part of PROTOCOL_v2",
+ "judges": [
+  "deepseek/deepseek-chat",
+  "openai/gpt-4o-mini",
+  "qwen/qwen-2.5-72b-instruct"
+ ],
+ "boot": 10000,
+ "seed": 20261128,
+ "left_out": 0,
+ "results": {
+  "specificity": {
+   "graph_agent_full - agent_full_nograph": {
+    "diff": -0.101,
+    "ci95": [
+     -0.204,
+     -0.011
+    ],
+    "p": 0.024,
+    "questions": 20
+   },
+   "graph_agent - agent_nograph": {
+    "diff": -0.783,
+    "ci95": [
+     -0.959,
+     -0.603
+    ],
+    "p": 0.0,
+    "questions": 20
+   },
+   "agent_full_nograph - agent_nograph": {
+    "diff": -0.56,
+    "ci95": [
+     -0.738,
+     -0.416
+    ],
+    "p": 0.0,
+    "questions": 20
+   },
+   "graph_agent_full - graph_agent": {
+    "diff": 0.122,
+    "ci95": [
+     -0.008,
+     0.259
+    ],
+    "p": 0.0664,
+    "questions": 20
+   },
+   "dense_rag - rag": {
+    "diff": 0.102,
+    "ci95": [
+     -0.097,
+     0.319
+    ],
+    "p": 0.3564,
+    "questions": 20
+   },
+   "interaction: (graph_agent_full - agent_full_nograph) - (graph_agent - agent_nograph)": {
+    "diff": 0.682,
+    "ci95": [
+     0.523,
+     0.836
+    ],
+    "p": 0.0,
+    "questions": 20
+   }
+  },
+  "plausibility": {
+   "graph_agent_full - agent_full_nograph": {
+    "diff": 0.03,
+    "ci95": [
+     -0.013,
+     0.076
+    ],
+    "p": 0.1752,
+    "questions": 20
+   },
+   "graph_agent - agent_nograph": {
+    "diff": -0.141,
+    "ci95": [
+     -0.24,
+     -0.048
+    ],
+    "p": 0.0016,
+    "questions": 20
+   },
+   "agent_full_nograph - agent_nograph": {
+    "diff": -0.034,
+    "ci95": [
+     -0.127,
+     0.043
+    ],
+    "p": 0.4374,
+    "questions": 20
+   },
+   "graph_agent_full - graph_agent": {
+    "diff": 0.137,
+    "ci95": [
+     0.067,
+     0.21
+    ],
+    "p": 0.0002,
+    "questions": 20
+   },
+   "dense_rag - rag": {
+    "diff": -0.013,
+    "ci95": [
+     -0.17,
+     0.147
+    ],
+    "p": 0.8484,
+    "questions": 20
+   },
+   "interaction: (graph_agent_full - agent_full_nograph) - (graph_agent - agent_nograph)": {
+    "diff": 0.171,
+    "ci95": [
+     0.064,
+     0.288
+    ],
+    "p": 0.0006,
+    "questions": 20
+   }
+  },
+  "novelty": {
+   "graph_agent_full - agent_full_nograph": {
+    "diff": 0.007,
+    "ci95": [
+     -0.026,
+     0.036
+    ],
+    "p": 0.6232,
+    "questions": 20
+   },
+   "graph_agent - agent_nograph": {
+    "diff": -0.029,
+    "ci95": [
+     -0.067,
+     0.022
+    ],
+    "p": 0.2086,
+    "questions": 20
+   },
+   "agent_full_nograph - agent_nograph": {
+    "diff": -0.013,
+    "ci95": [
+     -0.053,
+     0.03
+    ],
+    "p": 0.5148,
+    "questions": 20
+   },
+   "graph_agent_full - graph_agent": {
+    "diff": 0.022,
+    "ci95": [
+     -0.028,
+     0.068
+    ],
+    "p": 0.3684,
+    "questions": 20
+   },
+   "dense_rag - rag": {
+    "diff": -0.052,
+    "ci95": [
+     -0.141,
+     0.022
+    ],
+    "p": 0.1874,
+    "questions": 20
+   },
+   "interaction: (graph_agent_full - agent_full_nograph) - (graph_agent - agent_nograph)": {
+    "diff": 0.036,
+    "ci95": [
+     -0.017,
+     0.083
+    ],
+    "p": 0.1708,
+    "questions": 20
+   }
+  }
+ }
+}
