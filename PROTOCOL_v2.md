@@ -172,3 +172,11 @@ These fix details that sections 3-6 leave open. None of them changes a rule abov
 - The broad extraction and the full agent run were each started twice by mistake; the duplicate processes were
   stopped and each step was run again once from the start. The model-call cache made the rerun repeat the same
   answers; the outputs used are those of the single complete run.
+
+## Deviation 3
+
+3. 2026-11-28, after the confirmatory runs and the held-out check, before any audit rating: the blind audit of
+   section 7 (two authors rating 180 checked claims) is not carried out; by the authors' decision this study has no
+   human raters. The sample drawn before the new runs (hashes in audit_sample.sha256) is kept unrated. The checker's
+   validity is reported from the earlier LLM audit (Claude Opus 5.5), which section 7 had kept as secondary, and this
+   is stated as a limitation.
