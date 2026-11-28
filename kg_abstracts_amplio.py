@@ -13,6 +13,9 @@ Left out before anything is extracted (protocol v2, section 2):
   - every study of the verified database (by DOI and by normalized title), so that the broad graph cannot carry the
     results of a study the checker uses.
 
+OpenAlex needs a free API key since February 2026 (openalex.org/settings/api); it is read from OPENALEX_API_KEY
+and never printed.
+
 Usage:
   python3 kg_abstracts_amplio.py --dry-run               # counts per query, nothing written
   python3 kg_abstracts_amplio.py --per-query 300          # about 4,500 abstracts -> abstracts_amplio.jsonl
@@ -87,6 +90,23 @@ def excluded(a):
     return dois, titles
 
 
+def get(s, params, key):
+    """one OpenAlex request with retries; errors never show the key"""
+    for attempt in range(6):
+        try:
+            r = s.get(API, params={**params, "api_key": key}, timeout=60)
+        except requests.RequestException as e:
+            time.sleep(2 ** attempt); last = type(e).__name__; continue
+        if r.status_code == 200:
+            return r.json()
+        last = f"HTTP {r.status_code}"
+        if r.status_code in (429, 500, 502, 503):
+            time.sleep(2 ** attempt); continue
+        break
+    msg = r.text[:200].replace(key, "***") if key else r.text[:200]
+    sys.exit(f"OpenAlex request failed ({last}): {msg}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="abstracts_amplio.jsonl")
@@ -108,6 +128,9 @@ def main():
                 seen.add(json.loads(line)["id"])
             except (ValueError, KeyError):
                 pass
+    key = os.getenv("OPENALEX_API_KEY", "").strip()
+    if not key:
+        sys.exit("no OPENALEX_API_KEY: get a free key at openalex.org/settings/api and enter it with read -s")
     s = requests.Session()
     mail = os.getenv("OPENALEX_MAILTO")
     dropped = {"excluded": 0, "short": 0}
@@ -120,19 +143,13 @@ def main():
                   "select": "id,doi,title,publication_year,abstract_inverted_index"}
         if mail:
             params["mailto"] = mail
-        r = s.get(API, params={**params, "per-page": 1, "cursor": None}, timeout=60)
-        r.raise_for_status()
-        count = r.json()["meta"]["count"]
+        count = get(s, {**{k: v for k, v in params.items() if k != "cursor"}, "per-page": 1}, key)["meta"]["count"]
         print(f"[{area}] {q}: {count} works", flush=True)
         if a.dry_run or count == 0:
             continue
         kept = 0
         while kept < a.per_query:
-            r = s.get(API, params=params, timeout=60)
-            if r.status_code == 429:
-                time.sleep(5); continue
-            r.raise_for_status()
-            d = r.json()
+            d = get(s, params, key)
             for w in d["results"]:
                 wid = w["id"].rsplit("/", 1)[-1]
                 if wid in seen:

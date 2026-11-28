@@ -128,4 +128,6 @@ Correlations are not used for magnitude.
 
 ## Deviations
 
-(none yet)
+1. 2026-11-28, before any new run: kg_abstracts_amplio.py could not reach OpenAlex, which requires a free API key
+   since February 2026 (HTTP 429 without one). The script now sends the key (environment variable OPENALEX_API_KEY,
+   never printed or stored) and retries failed requests. Queries, filters, exclusions and numbers are unchanged.
