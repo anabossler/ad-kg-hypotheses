@@ -1,0 +1,133 @@
+{
+  "questions": 20,
+  "runs": 5,
+  "calls": {
+    "cached": 100,
+    "api": 300
+  },
+  "usage": {
+    "prompt_tokens": 314998,
+    "completion_tokens": 142110,
+    "total_tokens": 457108,
+    "cost": 0.4497743999999999,
+    "is_byok": 0
+  },
+  "graph_agent": {
+    "mean_paths": 0.0,
+    "fallback_share": 0.0
+  },
+  "by_config": {
+    "agent_nograph": {
+      "claims": 469,
+      "checkable_share": 0.548,
+      "with_data_share": 0.448,
+      "supported_of_decided": 0.881,
+      "contradicted_of_with_data": 0.071,
+      "verdicts": {
+        "mixed": 51,
+        "supported": 111,
+        "no_effect": 33,
+        "contradicted": 15,
+        "no_data": 47
+      },
+      "hypotheses": 300,
+      "claims_per_hypothesis": 1.56
+    },
+    "graph": {
+      "claims": 630,
+      "checkable_share": 0.497,
+      "with_data_share": 0.348,
+      "supported_of_decided": 0.902,
+      "contradicted_of_with_data": 0.059,
+      "verdicts": {
+        "mixed": 53,
+        "no_data": 94,
+        "supported": 119,
+        "no_effect": 34,
+        "contradicted": 13
+      },
+      "hypotheses": 300,
+      "claims_per_hypothesis": 2.1
+    },
+    "graph_agent": {
+      "claims": 461,
+      "checkable_share": 0.529,
+      "with_data_share": 0.423,
+      "supported_of_decided": 0.836,
+      "contradicted_of_with_data": 0.118,
+      "verdicts": {
+        "supported": 117,
+        "no_effect": 22,
+        "mixed": 33,
+        "no_data": 49,
+        "contradicted": 23
+      },
+      "hypotheses": 300,
+      "claims_per_hypothesis": 1.54
+    },
+    "graph_concrete": {
+      "claims": 434,
+      "checkable_share": 0.654,
+      "with_data_share": 0.493,
+      "supported_of_decided": 0.885,
+      "contradicted_of_with_data": 0.07,
+      "verdicts": {
+        "mixed": 48,
+        "no_data": 70,
+        "supported": 116,
+        "no_effect": 35,
+        "contradicted": 15
+      },
+      "hypotheses": 300,
+      "claims_per_hypothesis": 1.45
+    },
+    "llm": {
+      "claims": 453,
+      "checkable_share": 0.532,
+      "with_data_share": 0.435,
+      "supported_of_decided": 0.879,
+      "contradicted_of_with_data": 0.071,
+      "verdicts": {
+        "mixed": 49,
+        "supported": 102,
+        "no_effect": 32,
+        "contradicted": 14,
+        "no_data": 44
+      },
+      "hypotheses": 300,
+      "claims_per_hypothesis": 1.51
+    },
+    "llm_concrete": {
+      "claims": 444,
+      "checkable_share": 0.741,
+      "with_data_share": 0.617,
+      "supported_of_decided": 0.846,
+      "contradicted_of_with_data": 0.095,
+      "verdicts": {
+        "mixed": 70,
+        "supported": 143,
+        "no_effect": 35,
+        "contradicted": 26,
+        "no_data": 55
+      },
+      "hypotheses": 300,
+      "claims_per_hypothesis": 1.48
+    },
+    "rag": {
+      "claims": 483,
+      "checkable_share": 0.445,
+      "with_data_share": 0.373,
+      "supported_of_decided": 0.879,
+      "contradicted_of_with_data": 0.072,
+      "verdicts": {
+        "supported": 94,
+        "no_effect": 37,
+        "mixed": 36,
+        "contradicted": 13,
+        "no_data": 35
+      },
+      "hypotheses": 300,
+      "claims_per_hypothesis": 1.61
+    }
+  }
+}

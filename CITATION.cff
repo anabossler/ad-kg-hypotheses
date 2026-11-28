@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Code for: Checking LLM-generated hypotheses against measured data: no observed advantage of a literature knowledge graph in anaerobic digestion"
+authors:
+  - family-names: "Bossler"
+    given-names: "Anna"
+    affiliation: "University of Alicante"
+  - family-names: "Bañón"
+    given-names: "Carlos"
+    affiliation: "University of Alicante"
+  - family-names: "Fullana"
+    given-names: "Andrés"
+    affiliation: "University of Alicante"
+version: 1.0.0
+date-released: 2026-11-28
+license: MIT
+repository-code: "https://github.com/anabossler/ad-kg-hypotheses"

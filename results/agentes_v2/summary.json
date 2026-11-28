@@ -1,0 +1,159 @@
+{
+  "questions": 20,
+  "runs": 5,
+  "model": "google/gemini-2.5-flash",
+  "temperature": 0.7,
+  "calls": {
+    "cached": 800,
+    "api": 200
+  },
+  "usage": {
+    "prompt_tokens": 108676,
+    "completion_tokens": 95533,
+    "total_tokens": 204209,
+    "cost": 0.2714352999999999,
+    "is_byok": 0
+  },
+  "by_config": {
+    "llm": {
+      "claims": 453,
+      "status": {
+        "checked": 241,
+        "factor_not_in_database": 56,
+        "threshold_or_optimum_claim": 139,
+        "outcome_not_in_database": 16,
+        "no_direction": 1
+      },
+      "verdicts": {
+        "mixed": 49,
+        "supported": 102,
+        "no_effect": 32,
+        "contradicted": 14,
+        "no_data": 44
+      },
+      "checkable_share": 0.532,
+      "with_data_share": 0.435,
+      "supported_of_decided": 0.879,
+      "contradicted_of_with_data": 0.071,
+      "supported_of_decided_ci95": [
+        0.778,
+        0.952
+      ],
+      "hypotheses": 300,
+      "claims_per_hypothesis": 1.51
+    },
+    "rag": {
+      "claims": 483,
+      "status": {
+        "checked": 215,
+        "outcome_not_in_database": 51,
+        "factor_not_in_database": 101,
+        "threshold_or_optimum_claim": 113,
+        "target_not_an_outcome_of_the_source": 1,
+        "correlation_out_of_scope (state or design variable)": 1,
+        "no_direction": 1
+      },
+      "verdicts": {
+        "supported": 94,
+        "no_effect": 37,
+        "mixed": 36,
+        "contradicted": 13,
+        "no_data": 35
+      },
+      "checkable_share": 0.445,
+      "with_data_share": 0.373,
+      "supported_of_decided": 0.879,
+      "contradicted_of_with_data": 0.072,
+      "supported_of_decided_ci95": [
+        0.702,
+        0.967
+      ],
+      "hypotheses": 300,
+      "claims_per_hypothesis": 1.61
+    },
+    "graph": {
+      "claims": 630,
+      "status": {
+        "checked": 313,
+        "factor_not_in_database": 94,
+        "threshold_or_optimum_claim": 110,
+        "outcome_not_in_database": 108,
+        "target_not_an_outcome_of_the_source": 2,
+        "no_direction": 1,
+        "correlation_out_of_scope (state or design variable)": 2
+      },
+      "verdicts": {
+        "mixed": 53,
+        "no_data": 94,
+        "supported": 119,
+        "no_effect": 34,
+        "contradicted": 13
+      },
+      "checkable_share": 0.497,
+      "with_data_share": 0.348,
+      "supported_of_decided": 0.902,
+      "contradicted_of_with_data": 0.059,
+      "supported_of_decided_ci95": [
+        0.791,
+        0.973
+      ],
+      "hypotheses": 300,
+      "claims_per_hypothesis": 2.1
+    },
+    "graph_concrete": {
+      "claims": 434,
+      "status": {
+        "checked": 284,
+        "factor_not_in_database": 44,
+        "threshold_or_optimum_claim": 75,
+        "outcome_not_in_database": 28,
+        "target_not_an_outcome_of_the_source": 2,
+        "correlation_out_of_scope (state or design variable)": 1
+      },
+      "verdicts": {
+        "mixed": 48,
+        "no_data": 70,
+        "supported": 116,
+        "no_effect": 35,
+        "contradicted": 15
+      },
+      "checkable_share": 0.654,
+      "with_data_share": 0.493,
+      "supported_of_decided": 0.885,
+      "contradicted_of_with_data": 0.07,
+      "supported_of_decided_ci95": [
+        0.731,
+        0.975
+      ],
+      "hypotheses": 300,
+      "claims_per_hypothesis": 1.45
+    },
+    "llm_concrete": {
+      "claims": 444,
+      "status": {
+        "checked": 329,
+        "outcome_not_in_database": 10,
+        "threshold_or_optimum_claim": 54,
+        "factor_not_in_database": 50,
+        "correlation_out_of_scope (state or design variable)": 1
+      },
+      "verdicts": {
+        "mixed": 70,
+        "supported": 143,
+        "no_effect": 35,
+        "contradicted": 26,
+        "no_data": 55
+      },
+      "checkable_share": 0.741,
+      "with_data_share": 0.617,
+      "supported_of_decided": 0.846,
+      "contradicted_of_with_data": 0.095,
+      "supported_of_decided_ci95": [
+        0.669,
+        0.961
+      ],
+      "hypotheses": 300,
+      "claims_per_hypothesis": 1.48
+    }
+  }
+}

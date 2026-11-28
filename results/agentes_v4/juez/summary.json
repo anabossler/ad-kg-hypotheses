@@ -1,0 +1,3888 @@
+{
+  "set": "todas",
+  "items": 2100,
+  "judges": [
+    "openai/gpt-4o-mini",
+    "qwen/qwen-2.5-72b-instruct",
+    "deepseek/deepseek-chat"
+  ],
+  "calls": {
+    "openai/gpt-4o-mini": {
+      "api": 300,
+      "cached": 1800
+    },
+    "qwen/qwen-2.5-72b-instruct": {
+      "api": 300,
+      "cached": 1800
+    },
+    "deepseek/deepseek-chat": {
+      "api": 291,
+      "cached": 1800
+    }
+  },
+  "usage": {
+    "openai/gpt-4o-mini": {
+      "prompt_tokens": 132663,
+      "completion_tokens": 20342,
+      "total_tokens": 153005,
+      "cost": 0.03210464999999997,
+      "is_byok": 0
+    },
+    "qwen/qwen-2.5-72b-instruct": {
+      "prompt_tokens": 137145,
+      "completion_tokens": 21563,
+      "total_tokens": 158708,
+      "cost": 0.0579974,
+      "is_byok": 0
+    },
+    "deepseek/deepseek-chat": {
+      "prompt_tokens": 125282,
+      "completion_tokens": 17940,
+      "total_tokens": 143222,
+      "cost": 0.05377308479999998,
+      "is_byok": 0
+    }
+  },
+  "by_config": {
+    "openai/gpt-4o-mini": {
+      "llm": {
+        "plausibility": 4.737,
+        "novelty": 3.09,
+        "specificity": 4.75,
+        "relevance": 5.0,
+        "useful": 1.0
+      },
+      "rag": {
+        "plausibility": 4.567,
+        "novelty": 3.053,
+        "specificity": 3.41,
+        "relevance": 4.997,
+        "useful": 1.0
+      },
+      "graph": {
+        "plausibility": 4.6,
+        "novelty": 2.987,
+        "specificity": 2.937,
+        "relevance": 4.997,
+        "useful": 1.0
+      },
+      "graph_concrete": {
+        "plausibility": 4.683,
+        "novelty": 3.06,
+        "specificity": 4.583,
+        "relevance": 5.0,
+        "useful": 1.0
+      },
+      "llm_concrete": {
+        "plausibility": 4.747,
+        "novelty": 3.06,
+        "specificity": 4.983,
+        "relevance": 5.0,
+        "useful": 1.0
+      },
+      "graph_agent": {
+        "plausibility": 4.683,
+        "novelty": 3.06,
+        "specificity": 3.92,
+        "relevance": 4.993,
+        "useful": 1.0
+      },
+      "agent_nograph": {
+        "plausibility": 4.743,
+        "novelty": 3.083,
+        "specificity": 4.803,
+        "relevance": 5.0,
+        "useful": 1.0
+      }
+    },
+    "qwen/qwen-2.5-72b-instruct": {
+      "llm": {
+        "plausibility": 4.297,
+        "novelty": 3.05,
+        "specificity": 4.743,
+        "relevance": 5.0,
+        "useful": 1.0
+      },
+      "rag": {
+        "plausibility": 4.17,
+        "novelty": 3.09,
+        "specificity": 3.683,
+        "relevance": 4.787,
+        "useful": 1.0
+      },
+      "graph": {
+        "plausibility": 4.31,
+        "novelty": 3.037,
+        "specificity": 3.423,
+        "relevance": 4.76,
+        "useful": 1.0
+      },
+      "graph_concrete": {
+        "plausibility": 4.2,
+        "novelty": 3.037,
+        "specificity": 4.62,
+        "relevance": 4.987,
+        "useful": 1.0
+      },
+      "llm_concrete": {
+        "plausibility": 4.237,
+        "novelty": 3.04,
+        "specificity": 4.98,
+        "relevance": 5.0,
+        "useful": 1.0
+      },
+      "graph_agent": {
+        "plausibility": 4.18,
+        "novelty": 3.033,
+        "specificity": 3.97,
+        "relevance": 4.81,
+        "useful": 0.99
+      },
+      "agent_nograph": {
+        "plausibility": 4.333,
+        "novelty": 3.053,
+        "specificity": 4.743,
+        "relevance": 4.99,
+        "useful": 1.0
+      }
+    },
+    "deepseek/deepseek-chat": {
+      "llm": {
+        "plausibility": 4.597,
+        "novelty": 2.993,
+        "specificity": 4.907,
+        "relevance": 5.0,
+        "useful": 1.0
+      },
+      "rag": {
+        "plausibility": 4.473,
+        "novelty": 2.933,
+        "specificity": 3.847,
+        "relevance": 4.927,
+        "useful": 0.997
+      },
+      "graph": {
+        "plausibility": 4.553,
+        "novelty": 2.86,
+        "specificity": 3.39,
+        "relevance": 4.967,
+        "useful": 0.997
+      },
+      "graph_concrete": {
+        "plausibility": 4.483,
+        "novelty": 2.94,
+        "specificity": 4.77,
+        "relevance": 4.987,
+        "useful": 1.0
+      },
+      "llm_concrete": {
+        "plausibility": 4.54,
+        "novelty": 2.967,
+        "specificity": 5.0,
+        "relevance": 5.0,
+        "useful": 1.0
+      },
+      "graph_agent": {
+        "plausibility": 4.45,
+        "novelty": 2.907,
+        "specificity": 4.19,
+        "relevance": 4.863,
+        "useful": 0.993
+      },
+      "agent_nograph": {
+        "plausibility": 4.659,
+        "novelty": 2.951,
+        "specificity": 4.88,
+        "relevance": 4.997,
+        "useful": 1.0
+      }
+    },
+    "mean_of_judges": {
+      "llm": {
+        "plausibility": 4.543,
+        "novelty": 3.044,
+        "specificity": 4.8,
+        "relevance": 5.0,
+        "useful": 1.0
+      },
+      "rag": {
+        "plausibility": 4.403,
+        "novelty": 3.026,
+        "specificity": 3.647,
+        "relevance": 4.903,
+        "useful": 0.999
+      },
+      "graph": {
+        "plausibility": 4.488,
+        "novelty": 2.961,
+        "specificity": 3.25,
+        "relevance": 4.907,
+        "useful": 0.999
+      },
+      "graph_concrete": {
+        "plausibility": 4.456,
+        "novelty": 3.012,
+        "specificity": 4.658,
+        "relevance": 4.991,
+        "useful": 1.0
+      },
+      "llm_concrete": {
+        "plausibility": 4.508,
+        "novelty": 3.022,
+        "specificity": 4.988,
+        "relevance": 5.0,
+        "useful": 1.0
+      },
+      "graph_agent": {
+        "plausibility": 4.438,
+        "novelty": 3.0,
+        "specificity": 4.027,
+        "relevance": 4.889,
+        "useful": 0.994
+      },
+      "agent_nograph": {
+        "plausibility": 4.578,
+        "novelty": 3.029,
+        "specificity": 4.806,
+        "relevance": 4.995,
+        "useful": 1.0
+      }
+    }
+  },
+  "paired": {
+    "openai/gpt-4o-mini": {
+      "llm - rag": {
+        "plausibility": {
+          "diff": 0.17,
+          "ci95": [
+            0.057,
+            0.287
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.037,
+          "ci95": [
+            -0.06,
+            0.12
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 1.34,
+          "ci95": [
+            1.147,
+            1.55
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.003,
+          "ci95": [
+            0.0,
+            0.01
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "llm - graph": {
+        "plausibility": {
+          "diff": 0.137,
+          "ci95": [
+            0.017,
+            0.26
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.103,
+          "ci95": [
+            0.053,
+            0.157
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 1.813,
+          "ci95": [
+            1.597,
+            2.013
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.003,
+          "ci95": [
+            0.0,
+            0.01
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "llm - graph_concrete": {
+        "plausibility": {
+          "diff": 0.053,
+          "ci95": [
+            -0.057,
+            0.197
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.03,
+          "ci95": [
+            -0.017,
+            0.083
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.167,
+          "ci95": [
+            0.033,
+            0.323
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "llm - llm_concrete": {
+        "plausibility": {
+          "diff": -0.01,
+          "ci95": [
+            -0.063,
+            0.04
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.03,
+          "ci95": [
+            -0.023,
+            0.09
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.233,
+          "ci95": [
+            -0.35,
+            -0.13
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "llm - graph_agent": {
+        "plausibility": {
+          "diff": 0.053,
+          "ci95": [
+            -0.053,
+            0.173
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.03,
+          "ci95": [
+            -0.013,
+            0.077
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.83,
+          "ci95": [
+            0.61,
+            1.04
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.007,
+          "ci95": [
+            0.0,
+            0.017
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "llm - agent_nograph": {
+        "plausibility": {
+          "diff": -0.007,
+          "ci95": [
+            -0.043,
+            0.033
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.007,
+          "ci95": [
+            -0.037,
+            0.05
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.053,
+          "ci95": [
+            -0.153,
+            0.05
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "rag - graph": {
+        "plausibility": {
+          "diff": -0.033,
+          "ci95": [
+            -0.163,
+            0.097
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.067,
+          "ci95": [
+            0.003,
+            0.153
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.473,
+          "ci95": [
+            0.22,
+            0.717
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.0,
+          "ci95": [
+            -0.01,
+            0.01
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "rag - graph_concrete": {
+        "plausibility": {
+          "diff": -0.117,
+          "ci95": [
+            -0.237,
+            0.01
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.007,
+          "ci95": [
+            -0.077,
+            0.08
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -1.173,
+          "ci95": [
+            -1.417,
+            -0.933
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.003,
+          "ci95": [
+            -0.01,
+            0.0
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "rag - llm_concrete": {
+        "plausibility": {
+          "diff": -0.18,
+          "ci95": [
+            -0.307,
+            -0.057
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.007,
+          "ci95": [
+            -0.087,
+            0.09
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -1.573,
+          "ci95": [
+            -1.743,
+            -1.403
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.003,
+          "ci95": [
+            -0.01,
+            0.0
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "rag - graph_agent": {
+        "plausibility": {
+          "diff": -0.117,
+          "ci95": [
+            -0.23,
+            -0.013
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.007,
+          "ci95": [
+            -0.09,
+            0.093
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.51,
+          "ci95": [
+            -0.703,
+            -0.317
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.003,
+          "ci95": [
+            0.0,
+            0.01
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "rag - agent_nograph": {
+        "plausibility": {
+          "diff": -0.177,
+          "ci95": [
+            -0.287,
+            -0.067
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.03,
+          "ci95": [
+            -0.097,
+            0.043
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -1.393,
+          "ci95": [
+            -1.567,
+            -1.223
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.003,
+          "ci95": [
+            -0.01,
+            0.0
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "graph - graph_concrete": {
+        "plausibility": {
+          "diff": -0.083,
+          "ci95": [
+            -0.157,
+            0.003
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.073,
+          "ci95": [
+            -0.123,
+            -0.027
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -1.647,
+          "ci95": [
+            -1.837,
+            -1.45
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.003,
+          "ci95": [
+            -0.01,
+            0.0
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "graph - llm_concrete": {
+        "plausibility": {
+          "diff": -0.147,
+          "ci95": [
+            -0.273,
+            -0.043
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.073,
+          "ci95": [
+            -0.14,
+            -0.017
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -2.047,
+          "ci95": [
+            -2.227,
+            -1.867
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.003,
+          "ci95": [
+            -0.01,
+            0.0
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "graph - graph_agent": {
+        "plausibility": {
+          "diff": -0.083,
+          "ci95": [
+            -0.183,
+            0.023
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.073,
+          "ci95": [
+            -0.123,
+            -0.027
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.983,
+          "ci95": [
+            -1.2,
+            -0.777
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.003,
+          "ci95": [
+            -0.007,
+            0.013
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "graph - agent_nograph": {
+        "plausibility": {
+          "diff": -0.143,
+          "ci95": [
+            -0.243,
+            -0.047
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.097,
+          "ci95": [
+            -0.15,
+            -0.047
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -1.867,
+          "ci95": [
+            -2.077,
+            -1.66
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.003,
+          "ci95": [
+            -0.01,
+            0.0
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "graph_concrete - llm_concrete": {
+        "plausibility": {
+          "diff": -0.063,
+          "ci95": [
+            -0.2,
+            0.057
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.0,
+          "ci95": [
+            -0.057,
+            0.05
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.4,
+          "ci95": [
+            -0.58,
+            -0.23
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "graph_concrete - graph_agent": {
+        "plausibility": {
+          "diff": 0.0,
+          "ci95": [
+            -0.127,
+            0.117
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.0,
+          "ci95": [
+            -0.06,
+            0.057
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.663,
+          "ci95": [
+            0.473,
+            0.86
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.007,
+          "ci95": [
+            0.0,
+            0.017
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "graph_concrete - agent_nograph": {
+        "plausibility": {
+          "diff": -0.06,
+          "ci95": [
+            -0.183,
+            0.047
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.023,
+          "ci95": [
+            -0.07,
+            0.02
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.22,
+          "ci95": [
+            -0.413,
+            -0.05
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "llm_concrete - graph_agent": {
+        "plausibility": {
+          "diff": 0.063,
+          "ci95": [
+            -0.03,
+            0.167
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.0,
+          "ci95": [
+            -0.043,
+            0.047
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 1.063,
+          "ci95": [
+            0.873,
+            1.25
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.007,
+          "ci95": [
+            0.0,
+            0.017
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "llm_concrete - agent_nograph": {
+        "plausibility": {
+          "diff": 0.003,
+          "ci95": [
+            -0.043,
+            0.047
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.023,
+          "ci95": [
+            -0.063,
+            0.013
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.18,
+          "ci95": [
+            0.11,
+            0.253
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "graph_agent - agent_nograph": {
+        "plausibility": {
+          "diff": -0.06,
+          "ci95": [
+            -0.173,
+            0.04
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.023,
+          "ci95": [
+            -0.077,
+            0.03
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.883,
+          "ci95": [
+            -1.087,
+            -0.667
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.007,
+          "ci95": [
+            -0.017,
+            0.0
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      }
+    },
+    "qwen/qwen-2.5-72b-instruct": {
+      "llm - rag": {
+        "plausibility": {
+          "diff": 0.127,
+          "ci95": [
+            -0.037,
+            0.303
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.04,
+          "ci95": [
+            -0.13,
+            0.02
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 1.06,
+          "ci95": [
+            0.913,
+            1.21
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.213,
+          "ci95": [
+            0.113,
+            0.323
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "llm - graph": {
+        "plausibility": {
+          "diff": -0.013,
+          "ci95": [
+            -0.193,
+            0.17
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.013,
+          "ci95": [
+            -0.027,
+            0.06
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 1.32,
+          "ci95": [
+            1.127,
+            1.5
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.24,
+          "ci95": [
+            0.157,
+            0.33
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "llm - graph_concrete": {
+        "plausibility": {
+          "diff": 0.097,
+          "ci95": [
+            -0.017,
+            0.213
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.013,
+          "ci95": [
+            -0.027,
+            0.067
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.123,
+          "ci95": [
+            -0.01,
+            0.273
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.013,
+          "ci95": [
+            0.0,
+            0.037
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "llm - llm_concrete": {
+        "plausibility": {
+          "diff": 0.06,
+          "ci95": [
+            -0.01,
+            0.137
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.01,
+          "ci95": [
+            -0.01,
+            0.037
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.237,
+          "ci95": [
+            -0.33,
+            -0.143
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "llm - graph_agent": {
+        "plausibility": {
+          "diff": 0.117,
+          "ci95": [
+            -0.007,
+            0.24
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.017,
+          "ci95": [
+            -0.023,
+            0.063
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.773,
+          "ci95": [
+            0.62,
+            0.94
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.19,
+          "ci95": [
+            0.137,
+            0.243
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.01,
+          "ci95": [
+            0.0,
+            0.02
+          ],
+          "questions": 20
+        }
+      },
+      "llm - agent_nograph": {
+        "plausibility": {
+          "diff": -0.037,
+          "ci95": [
+            -0.12,
+            0.057
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.003,
+          "ci95": [
+            -0.023,
+            0.02
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.0,
+          "ci95": [
+            -0.103,
+            0.11
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.01,
+          "ci95": [
+            0.0,
+            0.02
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "rag - graph": {
+        "plausibility": {
+          "diff": -0.14,
+          "ci95": [
+            -0.243,
+            -0.04
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.053,
+          "ci95": [
+            -0.02,
+            0.143
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.26,
+          "ci95": [
+            0.05,
+            0.44
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.027,
+          "ci95": [
+            -0.097,
+            0.137
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "rag - graph_concrete": {
+        "plausibility": {
+          "diff": -0.03,
+          "ci95": [
+            -0.157,
+            0.093
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.053,
+          "ci95": [
+            -0.02,
+            0.147
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.937,
+          "ci95": [
+            -1.09,
+            -0.78
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.2,
+          "ci95": [
+            -0.313,
+            -0.1
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "rag - llm_concrete": {
+        "plausibility": {
+          "diff": -0.067,
+          "ci95": [
+            -0.23,
+            0.07
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.05,
+          "ci95": [
+            -0.017,
+            0.143
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -1.297,
+          "ci95": [
+            -1.423,
+            -1.173
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.213,
+          "ci95": [
+            -0.327,
+            -0.113
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "rag - graph_agent": {
+        "plausibility": {
+          "diff": -0.01,
+          "ci95": [
+            -0.133,
+            0.107
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.057,
+          "ci95": [
+            -0.017,
+            0.167
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.287,
+          "ci95": [
+            -0.44,
+            -0.133
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.023,
+          "ci95": [
+            -0.11,
+            0.063
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.01,
+          "ci95": [
+            0.0,
+            0.02
+          ],
+          "questions": 20
+        }
+      },
+      "rag - agent_nograph": {
+        "plausibility": {
+          "diff": -0.163,
+          "ci95": [
+            -0.323,
+            -0.023
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.037,
+          "ci95": [
+            -0.027,
+            0.127
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -1.06,
+          "ci95": [
+            -1.197,
+            -0.9
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.203,
+          "ci95": [
+            -0.31,
+            -0.107
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "graph - graph_concrete": {
+        "plausibility": {
+          "diff": 0.11,
+          "ci95": [
+            -0.01,
+            0.233
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.0,
+          "ci95": [
+            -0.02,
+            0.02
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -1.197,
+          "ci95": [
+            -1.34,
+            -1.047
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.227,
+          "ci95": [
+            -0.323,
+            -0.137
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "graph - llm_concrete": {
+        "plausibility": {
+          "diff": 0.073,
+          "ci95": [
+            -0.093,
+            0.227
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.003,
+          "ci95": [
+            -0.05,
+            0.047
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -1.557,
+          "ci95": [
+            -1.71,
+            -1.407
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.24,
+          "ci95": [
+            -0.327,
+            -0.157
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "graph - graph_agent": {
+        "plausibility": {
+          "diff": 0.13,
+          "ci95": [
+            0.007,
+            0.267
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.003,
+          "ci95": [
+            -0.03,
+            0.037
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.547,
+          "ci95": [
+            -0.707,
+            -0.39
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.05,
+          "ci95": [
+            -0.15,
+            0.047
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.01,
+          "ci95": [
+            0.0,
+            0.02
+          ],
+          "questions": 20
+        }
+      },
+      "graph - agent_nograph": {
+        "plausibility": {
+          "diff": -0.023,
+          "ci95": [
+            -0.18,
+            0.113
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.017,
+          "ci95": [
+            -0.053,
+            0.017
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -1.32,
+          "ci95": [
+            -1.53,
+            -1.117
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.23,
+          "ci95": [
+            -0.323,
+            -0.143
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "graph_concrete - llm_concrete": {
+        "plausibility": {
+          "diff": -0.037,
+          "ci95": [
+            -0.127,
+            0.06
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.003,
+          "ci95": [
+            -0.053,
+            0.047
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.36,
+          "ci95": [
+            -0.503,
+            -0.237
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.013,
+          "ci95": [
+            -0.037,
+            0.0
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "graph_concrete - graph_agent": {
+        "plausibility": {
+          "diff": 0.02,
+          "ci95": [
+            -0.063,
+            0.12
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.003,
+          "ci95": [
+            -0.043,
+            0.05
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.65,
+          "ci95": [
+            0.507,
+            0.79
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.177,
+          "ci95": [
+            0.127,
+            0.23
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.01,
+          "ci95": [
+            0.0,
+            0.02
+          ],
+          "questions": 20
+        }
+      },
+      "graph_concrete - agent_nograph": {
+        "plausibility": {
+          "diff": -0.133,
+          "ci95": [
+            -0.223,
+            -0.043
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.017,
+          "ci95": [
+            -0.057,
+            0.02
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.123,
+          "ci95": [
+            -0.297,
+            0.053
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.003,
+          "ci95": [
+            -0.027,
+            0.017
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "llm_concrete - graph_agent": {
+        "plausibility": {
+          "diff": 0.057,
+          "ci95": [
+            -0.043,
+            0.167
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.007,
+          "ci95": [
+            -0.03,
+            0.047
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 1.01,
+          "ci95": [
+            0.903,
+            1.123
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.19,
+          "ci95": [
+            0.14,
+            0.247
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.01,
+          "ci95": [
+            0.0,
+            0.02
+          ],
+          "questions": 20
+        }
+      },
+      "llm_concrete - agent_nograph": {
+        "plausibility": {
+          "diff": -0.097,
+          "ci95": [
+            -0.16,
+            -0.037
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.013,
+          "ci95": [
+            -0.04,
+            0.01
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.237,
+          "ci95": [
+            0.153,
+            0.323
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.01,
+          "ci95": [
+            0.0,
+            0.02
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "graph_agent - agent_nograph": {
+        "plausibility": {
+          "diff": -0.153,
+          "ci95": [
+            -0.277,
+            -0.037
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.02,
+          "ci95": [
+            -0.057,
+            0.017
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.773,
+          "ci95": [
+            -0.947,
+            -0.6
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.18,
+          "ci95": [
+            -0.233,
+            -0.127
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": -0.01,
+          "ci95": [
+            -0.02,
+            0.0
+          ],
+          "questions": 20
+        }
+      }
+    },
+    "deepseek/deepseek-chat": {
+      "llm - rag": {
+        "plausibility": {
+          "diff": 0.123,
+          "ci95": [
+            -0.02,
+            0.263
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.06,
+          "ci95": [
+            -0.06,
+            0.163
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 1.06,
+          "ci95": [
+            0.9,
+            1.22
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.073,
+          "ci95": [
+            0.013,
+            0.16
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.003,
+          "ci95": [
+            0.0,
+            0.01
+          ],
+          "questions": 20
+        }
+      },
+      "llm - graph": {
+        "plausibility": {
+          "diff": 0.043,
+          "ci95": [
+            -0.1,
+            0.213
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.133,
+          "ci95": [
+            0.073,
+            0.19
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 1.517,
+          "ci95": [
+            1.367,
+            1.67
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.033,
+          "ci95": [
+            0.01,
+            0.06
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.003,
+          "ci95": [
+            0.0,
+            0.01
+          ],
+          "questions": 20
+        }
+      },
+      "llm - graph_concrete": {
+        "plausibility": {
+          "diff": 0.113,
+          "ci95": [
+            0.017,
+            0.217
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.053,
+          "ci95": [
+            -0.02,
+            0.127
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.137,
+          "ci95": [
+            0.047,
+            0.243
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.013,
+          "ci95": [
+            0.0,
+            0.033
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "llm - llm_concrete": {
+        "plausibility": {
+          "diff": 0.057,
+          "ci95": [
+            -0.017,
+            0.127
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.027,
+          "ci95": [
+            -0.023,
+            0.077
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.093,
+          "ci95": [
+            -0.167,
+            -0.04
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "llm - graph_agent": {
+        "plausibility": {
+          "diff": 0.147,
+          "ci95": [
+            0.057,
+            0.24
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.087,
+          "ci95": [
+            0.013,
+            0.147
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.717,
+          "ci95": [
+            0.577,
+            0.853
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.137,
+          "ci95": [
+            0.063,
+            0.22
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.007,
+          "ci95": [
+            0.0,
+            0.017
+          ],
+          "questions": 20
+        }
+      },
+      "llm - agent_nograph": {
+        "plausibility": {
+          "diff": -0.062,
+          "ci95": [
+            -0.124,
+            -0.001
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.043,
+          "ci95": [
+            0.001,
+            0.087
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.027,
+          "ci95": [
+            -0.061,
+            0.104
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.003,
+          "ci95": [
+            0.0,
+            0.01
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "rag - graph": {
+        "plausibility": {
+          "diff": -0.08,
+          "ci95": [
+            -0.223,
+            0.077
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.073,
+          "ci95": [
+            -0.047,
+            0.21
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.457,
+          "ci95": [
+            0.24,
+            0.657
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.04,
+          "ci95": [
+            -0.13,
+            0.03
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            -0.01,
+            0.01
+          ],
+          "questions": 20
+        }
+      },
+      "rag - graph_concrete": {
+        "plausibility": {
+          "diff": -0.01,
+          "ci95": [
+            -0.163,
+            0.133
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.007,
+          "ci95": [
+            -0.137,
+            0.13
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.923,
+          "ci95": [
+            -1.113,
+            -0.75
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.06,
+          "ci95": [
+            -0.143,
+            0.003
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": -0.003,
+          "ci95": [
+            -0.01,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "rag - llm_concrete": {
+        "plausibility": {
+          "diff": -0.067,
+          "ci95": [
+            -0.227,
+            0.083
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.033,
+          "ci95": [
+            -0.14,
+            0.093
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -1.153,
+          "ci95": [
+            -1.293,
+            -1.013
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.073,
+          "ci95": [
+            -0.157,
+            -0.013
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": -0.003,
+          "ci95": [
+            -0.01,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "rag - graph_agent": {
+        "plausibility": {
+          "diff": 0.023,
+          "ci95": [
+            -0.097,
+            0.147
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.027,
+          "ci95": [
+            -0.077,
+            0.14
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.343,
+          "ci95": [
+            -0.517,
+            -0.187
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.063,
+          "ci95": [
+            -0.0,
+            0.133
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.003,
+          "ci95": [
+            -0.007,
+            0.013
+          ],
+          "questions": 20
+        }
+      },
+      "rag - agent_nograph": {
+        "plausibility": {
+          "diff": -0.186,
+          "ci95": [
+            -0.341,
+            -0.041
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.017,
+          "ci95": [
+            -0.124,
+            0.102
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -1.033,
+          "ci95": [
+            -1.199,
+            -0.871
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.07,
+          "ci95": [
+            -0.15,
+            -0.007
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": -0.003,
+          "ci95": [
+            -0.01,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "graph - graph_concrete": {
+        "plausibility": {
+          "diff": 0.07,
+          "ci95": [
+            -0.023,
+            0.16
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.08,
+          "ci95": [
+            -0.14,
+            -0.023
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -1.38,
+          "ci95": [
+            -1.523,
+            -1.23
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.02,
+          "ci95": [
+            -0.047,
+            0.003
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": -0.003,
+          "ci95": [
+            -0.01,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "graph - llm_concrete": {
+        "plausibility": {
+          "diff": 0.013,
+          "ci95": [
+            -0.13,
+            0.14
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.107,
+          "ci95": [
+            -0.16,
+            -0.057
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -1.61,
+          "ci95": [
+            -1.747,
+            -1.467
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.033,
+          "ci95": [
+            -0.06,
+            -0.01
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": -0.003,
+          "ci95": [
+            -0.01,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "graph - graph_agent": {
+        "plausibility": {
+          "diff": 0.103,
+          "ci95": [
+            -0.023,
+            0.22
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.047,
+          "ci95": [
+            -0.13,
+            0.02
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.8,
+          "ci95": [
+            -0.967,
+            -0.633
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.103,
+          "ci95": [
+            0.027,
+            0.19
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.003,
+          "ci95": [
+            -0.007,
+            0.013
+          ],
+          "questions": 20
+        }
+      },
+      "graph - agent_nograph": {
+        "plausibility": {
+          "diff": -0.106,
+          "ci95": [
+            -0.257,
+            0.038
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.091,
+          "ci95": [
+            -0.147,
+            -0.042
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -1.49,
+          "ci95": [
+            -1.668,
+            -1.312
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.03,
+          "ci95": [
+            -0.06,
+            -0.007
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": -0.003,
+          "ci95": [
+            -0.01,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "graph_concrete - llm_concrete": {
+        "plausibility": {
+          "diff": -0.057,
+          "ci95": [
+            -0.137,
+            0.027
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.027,
+          "ci95": [
+            -0.11,
+            0.047
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.23,
+          "ci95": [
+            -0.36,
+            -0.11
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.013,
+          "ci95": [
+            -0.033,
+            0.0
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "graph_concrete - graph_agent": {
+        "plausibility": {
+          "diff": 0.033,
+          "ci95": [
+            -0.057,
+            0.123
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.033,
+          "ci95": [
+            -0.07,
+            0.113
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.58,
+          "ci95": [
+            0.45,
+            0.73
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.123,
+          "ci95": [
+            0.06,
+            0.197
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.007,
+          "ci95": [
+            0.0,
+            0.017
+          ],
+          "questions": 20
+        }
+      },
+      "graph_concrete - agent_nograph": {
+        "plausibility": {
+          "diff": -0.176,
+          "ci95": [
+            -0.27,
+            -0.085
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.011,
+          "ci95": [
+            -0.077,
+            0.053
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.11,
+          "ci95": [
+            -0.256,
+            0.018
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.01,
+          "ci95": [
+            -0.03,
+            0.007
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "llm_concrete - graph_agent": {
+        "plausibility": {
+          "diff": 0.09,
+          "ci95": [
+            -0.01,
+            0.183
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.06,
+          "ci95": [
+            0.003,
+            0.117
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.81,
+          "ci95": [
+            0.673,
+            0.953
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.137,
+          "ci95": [
+            0.067,
+            0.217
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.007,
+          "ci95": [
+            0.0,
+            0.017
+          ],
+          "questions": 20
+        }
+      },
+      "llm_concrete - agent_nograph": {
+        "plausibility": {
+          "diff": -0.119,
+          "ci95": [
+            -0.191,
+            -0.043
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.016,
+          "ci95": [
+            -0.032,
+            0.065
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.12,
+          "ci95": [
+            0.065,
+            0.176
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.003,
+          "ci95": [
+            0.0,
+            0.01
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "graph_agent - agent_nograph": {
+        "plausibility": {
+          "diff": -0.209,
+          "ci95": [
+            -0.322,
+            -0.101
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.044,
+          "ci95": [
+            -0.11,
+            0.042
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.69,
+          "ci95": [
+            -0.854,
+            -0.537
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.133,
+          "ci95": [
+            -0.21,
+            -0.063
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": -0.007,
+          "ci95": [
+            -0.017,
+            0.0
+          ],
+          "questions": 20
+        }
+      }
+    },
+    "mean_of_judges": {
+      "llm - rag": {
+        "plausibility": {
+          "diff": 0.14,
+          "ci95": [
+            0.017,
+            0.267
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.019,
+          "ci95": [
+            -0.072,
+            0.094
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 1.153,
+          "ci95": [
+            1.001,
+            1.3
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.097,
+          "ci95": [
+            0.048,
+            0.156
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.001,
+          "ci95": [
+            0.0,
+            0.003
+          ],
+          "questions": 20
+        }
+      },
+      "llm - graph": {
+        "plausibility": {
+          "diff": 0.056,
+          "ci95": [
+            -0.079,
+            0.197
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.083,
+          "ci95": [
+            0.048,
+            0.12
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 1.55,
+          "ci95": [
+            1.379,
+            1.72
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.093,
+          "ci95": [
+            0.062,
+            0.125
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.001,
+          "ci95": [
+            0.0,
+            0.003
+          ],
+          "questions": 20
+        }
+      },
+      "llm - graph_concrete": {
+        "plausibility": {
+          "diff": 0.088,
+          "ci95": [
+            -0.001,
+            0.183
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.032,
+          "ci95": [
+            -0.007,
+            0.072
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.142,
+          "ci95": [
+            0.026,
+            0.272
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.009,
+          "ci95": [
+            0.001,
+            0.019
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "llm - llm_concrete": {
+        "plausibility": {
+          "diff": 0.036,
+          "ci95": [
+            -0.018,
+            0.088
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.022,
+          "ci95": [
+            0.001,
+            0.043
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.188,
+          "ci95": [
+            -0.277,
+            -0.107
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "llm - graph_agent": {
+        "plausibility": {
+          "diff": 0.106,
+          "ci95": [
+            0.022,
+            0.2
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.044,
+          "ci95": [
+            0.001,
+            0.083
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.773,
+          "ci95": [
+            0.614,
+            0.938
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.111,
+          "ci95": [
+            0.073,
+            0.154
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.006,
+          "ci95": [
+            0.001,
+            0.011
+          ],
+          "questions": 20
+        }
+      },
+      "llm - agent_nograph": {
+        "plausibility": {
+          "diff": -0.035,
+          "ci95": [
+            -0.086,
+            0.014
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.016,
+          "ci95": [
+            -0.003,
+            0.036
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.006,
+          "ci95": [
+            -0.102,
+            0.085
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.005,
+          "ci95": [
+            0.001,
+            0.009
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "rag - graph": {
+        "plausibility": {
+          "diff": -0.084,
+          "ci95": [
+            -0.198,
+            0.041
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.064,
+          "ci95": [
+            -0.007,
+            0.162
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.397,
+          "ci95": [
+            0.167,
+            0.587
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.004,
+          "ci95": [
+            -0.077,
+            0.051
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            -0.003,
+            0.003
+          ],
+          "questions": 20
+        }
+      },
+      "rag - graph_concrete": {
+        "plausibility": {
+          "diff": -0.052,
+          "ci95": [
+            -0.172,
+            0.059
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.013,
+          "ci95": [
+            -0.063,
+            0.106
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -1.011,
+          "ci95": [
+            -1.192,
+            -0.827
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.088,
+          "ci95": [
+            -0.149,
+            -0.037
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": -0.001,
+          "ci95": [
+            -0.003,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "rag - llm_concrete": {
+        "plausibility": {
+          "diff": -0.104,
+          "ci95": [
+            -0.234,
+            0.017
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.003,
+          "ci95": [
+            -0.07,
+            0.103
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -1.341,
+          "ci95": [
+            -1.477,
+            -1.204
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.097,
+          "ci95": [
+            -0.158,
+            -0.047
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": -0.001,
+          "ci95": [
+            -0.003,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "rag - graph_agent": {
+        "plausibility": {
+          "diff": -0.034,
+          "ci95": [
+            -0.132,
+            0.068
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.026,
+          "ci95": [
+            -0.05,
+            0.123
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.38,
+          "ci95": [
+            -0.548,
+            -0.216
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.014,
+          "ci95": [
+            -0.031,
+            0.059
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.004,
+          "ci95": [
+            -0.001,
+            0.01
+          ],
+          "questions": 20
+        }
+      },
+      "rag - agent_nograph": {
+        "plausibility": {
+          "diff": -0.175,
+          "ci95": [
+            -0.3,
+            -0.058
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.003,
+          "ci95": [
+            -0.073,
+            0.082
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -1.159,
+          "ci95": [
+            -1.315,
+            -1.003
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.092,
+          "ci95": [
+            -0.149,
+            -0.045
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": -0.001,
+          "ci95": [
+            -0.003,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "graph - graph_concrete": {
+        "plausibility": {
+          "diff": 0.032,
+          "ci95": [
+            -0.05,
+            0.112
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.051,
+          "ci95": [
+            -0.081,
+            -0.021
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -1.408,
+          "ci95": [
+            -1.552,
+            -1.246
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.084,
+          "ci95": [
+            -0.117,
+            -0.053
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": -0.001,
+          "ci95": [
+            -0.003,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "graph - llm_concrete": {
+        "plausibility": {
+          "diff": -0.02,
+          "ci95": [
+            -0.144,
+            0.097
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.061,
+          "ci95": [
+            -0.106,
+            -0.022
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -1.738,
+          "ci95": [
+            -1.888,
+            -1.592
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.093,
+          "ci95": [
+            -0.126,
+            -0.063
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": -0.001,
+          "ci95": [
+            -0.003,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "graph - graph_agent": {
+        "plausibility": {
+          "diff": 0.05,
+          "ci95": [
+            -0.05,
+            0.154
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.039,
+          "ci95": [
+            -0.084,
+            -0.001
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.777,
+          "ci95": [
+            -0.936,
+            -0.609
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.018,
+          "ci95": [
+            -0.031,
+            0.074
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.004,
+          "ci95": [
+            -0.001,
+            0.011
+          ],
+          "questions": 20
+        }
+      },
+      "graph - agent_nograph": {
+        "plausibility": {
+          "diff": -0.09,
+          "ci95": [
+            -0.219,
+            0.027
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.068,
+          "ci95": [
+            -0.105,
+            -0.032
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -1.556,
+          "ci95": [
+            -1.748,
+            -1.359
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.088,
+          "ci95": [
+            -0.122,
+            -0.056
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": -0.001,
+          "ci95": [
+            -0.003,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "graph_concrete - llm_concrete": {
+        "plausibility": {
+          "diff": -0.052,
+          "ci95": [
+            -0.124,
+            0.018
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.01,
+          "ci95": [
+            -0.056,
+            0.033
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.33,
+          "ci95": [
+            -0.471,
+            -0.2
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.009,
+          "ci95": [
+            -0.018,
+            -0.001
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "graph_concrete - graph_agent": {
+        "plausibility": {
+          "diff": 0.018,
+          "ci95": [
+            -0.056,
+            0.097
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.012,
+          "ci95": [
+            -0.047,
+            0.061
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.631,
+          "ci95": [
+            0.48,
+            0.787
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.102,
+          "ci95": [
+            0.067,
+            0.141
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.006,
+          "ci95": [
+            0.001,
+            0.011
+          ],
+          "questions": 20
+        }
+      },
+      "graph_concrete - agent_nograph": {
+        "plausibility": {
+          "diff": -0.122,
+          "ci95": [
+            -0.203,
+            -0.053
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.016,
+          "ci95": [
+            -0.055,
+            0.015
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.148,
+          "ci95": [
+            -0.316,
+            0.005
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.004,
+          "ci95": [
+            -0.014,
+            0.005
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "llm_concrete - graph_agent": {
+        "plausibility": {
+          "diff": 0.07,
+          "ci95": [
+            -0.002,
+            0.147
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.022,
+          "ci95": [
+            -0.016,
+            0.058
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.961,
+          "ci95": [
+            0.828,
+            1.1
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.111,
+          "ci95": [
+            0.074,
+            0.154
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.006,
+          "ci95": [
+            0.001,
+            0.011
+          ],
+          "questions": 20
+        }
+      },
+      "llm_concrete - agent_nograph": {
+        "plausibility": {
+          "diff": -0.07,
+          "ci95": [
+            -0.121,
+            -0.021
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.006,
+          "ci95": [
+            -0.035,
+            0.025
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.182,
+          "ci95": [
+            0.119,
+            0.252
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.005,
+          "ci95": [
+            0.001,
+            0.008
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "graph_agent - agent_nograph": {
+        "plausibility": {
+          "diff": -0.14,
+          "ci95": [
+            -0.241,
+            -0.052
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.029,
+          "ci95": [
+            -0.066,
+            0.022
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.779,
+          "ci95": [
+            -0.956,
+            -0.601
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.107,
+          "ci95": [
+            -0.153,
+            -0.071
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": -0.006,
+          "ci95": [
+            -0.011,
+            -0.001
+          ],
+          "questions": 20
+        }
+      }
+    }
+  },
+  "agreement": {
+    "openai/gpt-4o-mini vs qwen/qwen-2.5-72b-instruct": {
+      "plausibility": {
+        "spearman": 0.442,
+        "n": 2100,
+        "within_1": 0.996,
+        "exact": 0.559
+      },
+      "novelty": {
+        "spearman": 0.467,
+        "n": 2100,
+        "within_1": 1.0,
+        "exact": 0.927
+      },
+      "specificity": {
+        "spearman": 0.874,
+        "n": 2100,
+        "within_1": 0.995,
+        "exact": 0.753
+      },
+      "relevance": {
+        "spearman": 0.146,
+        "n": 2100,
+        "within_1": 0.995,
+        "exact": 0.912
+      },
+      "useful": {
+        "spearman": null,
+        "n": 2100,
+        "within_1": 1.0,
+        "exact": 0.999
+      }
+    },
+    "openai/gpt-4o-mini vs deepseek/deepseek-chat": {
+      "plausibility": {
+        "spearman": 0.501,
+        "n": 2091,
+        "within_1": 0.995,
+        "exact": 0.728
+      },
+      "novelty": {
+        "spearman": 0.327,
+        "n": 2091,
+        "within_1": 1.0,
+        "exact": 0.836
+      },
+      "specificity": {
+        "spearman": 0.868,
+        "n": 2091,
+        "within_1": 0.986,
+        "exact": 0.742
+      },
+      "relevance": {
+        "spearman": 0.292,
+        "n": 2089,
+        "within_1": 0.991,
+        "exact": 0.978
+      },
+      "useful": {
+        "spearman": null,
+        "n": 2091,
+        "within_1": 1.0,
+        "exact": 0.998
+      }
+    },
+    "qwen/qwen-2.5-72b-instruct vs deepseek/deepseek-chat": {
+      "plausibility": {
+        "spearman": 0.544,
+        "n": 2091,
+        "within_1": 1.0,
+        "exact": 0.672
+      },
+      "novelty": {
+        "spearman": 0.379,
+        "n": 2091,
+        "within_1": 1.0,
+        "exact": 0.863
+      },
+      "specificity": {
+        "spearman": 0.827,
+        "n": 2091,
+        "within_1": 0.998,
+        "exact": 0.775
+      },
+      "relevance": {
+        "spearman": 0.38,
+        "n": 2089,
+        "within_1": 0.996,
+        "exact": 0.916
+      },
+      "useful": {
+        "spearman": 0.287,
+        "n": 2091,
+        "within_1": 1.0,
+        "exact": 0.998
+      }
+    }
+  }
+}

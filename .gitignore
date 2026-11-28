@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env*
+*.db
+*.sqlite
+cache/
+papers-md/
+abstracts_openalex.jsonl
+*.log
+# outputs of a rerun in this folder go to the data deposit, not to git
+/agentes_*/
+/grafo_*/
+/prueba*/
+/evidencia/
+/rq2/
+/ideas/

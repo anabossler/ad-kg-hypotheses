@@ -1,0 +1,21 @@
+id,question,pregunta_es,alcance_esperado
+Q01,"Which pretreatment would most increase the methane yield of wheat straw in batch BMP tests, and by how much?","¿Qué pretratamiento aumentaría más el rendimiento de metano de la paja de trigo en ensayos BMP, y cuánto?",tratamientos
+Q02,"How does alkaline (NaOH) pretreatment change the lignin, hemicellulose and cellulose content and the methane yield of lignocellulosic residues?","¿Cómo cambia el pretratamiento alcalino (NaOH) la lignina, hemicelulosa y celulosa y el rendimiento de metano de residuos lignocelulósicos?",tratamientos
+Q03,"Is thermal pretreatment worth applying to waste activated sludge to increase methane production?","¿Merece la pena el pretratamiento térmico de lodo activado para aumentar la producción de metano?",tratamientos
+Q04,"How does steam explosion affect the methane yield of woody and herbaceous biomass?","¿Cómo afecta la explosión de vapor al rendimiento de metano de biomasa leñosa y herbácea?",tratamientos
+Q05,"How do ultrasound and microwave pretreatments affect the methane yield of organic wastes?","¿Cómo afectan los pretratamientos con ultrasonidos y microondas al rendimiento de metano de residuos orgánicos?",tratamientos
+Q06,"Does mechanical size reduction increase the methane yield of agricultural residues?","¿Aumenta la reducción mecánica de tamaño el rendimiento de metano de residuos agrícolas?",tratamientos
+Q07,"Should a digester treating animal manure run at thermophilic or mesophilic temperature to maximise methane yield?","¿Debe un digestor de estiércol trabajar en termófilo o mesófilo para maximizar el rendimiento de metano?",temperatura
+Q08,"How does the lignin content of a substrate affect its biochemical methane potential?","¿Cómo afecta el contenido de lignina de un sustrato a su potencial bioquímico de metano?",composicion
+Q09,"How do the lipid and protein contents of a substrate affect its methane yield and production rate?","¿Cómo afectan los contenidos de lípidos y proteína al rendimiento y a la velocidad de producción de metano?",composicion
+Q10,"How does the inoculum-to-substrate ratio affect methane yield and production rate in BMP tests?","¿Cómo afecta la relación inóculo/sustrato al rendimiento y a la velocidad de producción de metano en ensayos BMP?",operacion
+Q11,"How does hydraulic retention time affect methane yield in continuous digesters?","¿Cómo afecta el tiempo de retención hidráulico al rendimiento de metano en digestores continuos?",operacion
+Q12,"How does the organic loading rate affect methane yield and process stability?","¿Cómo afecta la carga orgánica al rendimiento de metano y a la estabilidad del proceso?",operacion
+Q13,"How does acid pretreatment affect the hemicellulose content and methane yield of crop residues?","¿Cómo afecta el pretratamiento ácido a la hemicelulosa y al rendimiento de metano de residuos de cultivo?",tratamientos
+Q14,"Which treatments or conditions increase the anaerobic biodegradability of lignocellulosic substrates?","¿Qué tratamientos o condiciones aumentan la biodegradabilidad anaerobia de sustratos lignocelulósicos?",tratamientos
+Q15,"How can the lag phase of methane production be shortened for slowly degradable substrates?","¿Cómo se puede acortar la fase de latencia de la producción de metano en sustratos de degradación lenta?",mixto
+Q16,"How does ammonia affect the methane production rate and the lag phase, and how can its effect be reduced?","¿Cómo afecta el amoníaco a la velocidad de producción de metano y a la latencia, y cómo se reduce su efecto?",inhibicion
+Q17,"How does co-digestion of manure with food waste affect methane yield?","¿Cómo afecta la codigestión de estiércol con residuos de comida al rendimiento de metano?",fuera (codigestion)
+Q18,"Does biochar addition improve methane production in anaerobic digestion?","¿Mejora la adición de biochar la producción de metano?",fuera (pocos datos)
+Q19,"How does enzymatic pretreatment affect the methane yield of lignocellulosic biomass?","¿Cómo afecta el pretratamiento enzimático al rendimiento de metano de biomasa lignocelulósica?",tratamientos
+Q20,"How does operating temperature affect the methane production rate and the lag phase?","¿Cómo afecta la temperatura de operación a la velocidad de producción de metano y a la latencia?",temperatura

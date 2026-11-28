@@ -1,0 +1,74 @@
+# documents left out of the graph (kg_corpus_select.py, min-ad 1.0); delete a line to keep it
+10.1002_ese3.9                           # off_topic: 0.67 AD terms per 1000 words | Advances on waste valorization: new horizons for a more
+10.1007_bf02732750                       # off_topic: 0.0 AD terms per 1000 words | Estuaries Vol. 28, No. 1, p. 3-27 February 2005
+10.1007_s00253-008-1391-8                # off_topic: 0.19 AD terms per 1000 words | ApplMicrobiolBiotechnol(2008)78:1045–1055
+10.1007_s10661-011-2090-y                # off_topic: 0.28 AD terms per 1000 words | EnvironMonitAssess(2012)184:1929–1952
+10.1007_s13205-013-0167-8                # off_topic: 0.61 AD terms per 1000 words | 3 Biotech (2013) 3:415–431
+10.1038_nature08883                      # off_topic: 0.0 AD terms per 1000 words | | |Vol 464 25 March 2010 doi:10.1038/nature08883
+10.1038_ncomms4242                       # off_topic: 0.21 AD terms per 1000 words | Received 10 Sep 2013 | Accepted 10 Jan 2014 | Published 30 Jan 2014 DO
+10.1073_pnas.1417719112                  # off_topic: 0.17 AD terms per 1000 words | High-yield hydrogen production from biomass by
+10.1186_1754-6834-4-54                   # off_topic: 0.22 AD terms per 1000 words | Chemical and morphological characterization of
+10.1264_jsme2.23.118                     # off_topic: 0.79 AD terms per 1000 words | Microbes Environ. Vol. 23, No. 2, 118–127, 2008
+10.1371_journal.pone.0018814             # off_topic: 0.12 AD terms per 1000 words | The Complete Genome Sequence of Fibrobacter
+10.1371_journal.pone.0113888             # off_topic: 0.0 AD terms per 1000 words | RESEARCH ARTICLE
+10.15376_biores.8.2.3157-3176            # off_topic: 0.0 AD terms per 1000 words | PEER-REVIEWED REVIEW ARTICLE
+10.5194_bg-6-2433-2009                   # off_topic: 0.05 AD terms per 1000 words | Biogeosciences, 6, 2433–2459, 2009
+W1651791465                              # off_topic: 0.0 AD terms per 1000 words | JOURNALOFGEOPHYSICALRESEARCH:ATMOSPHERES,VOL.118,4974–4990,doi:10.1002
+W1810147918                              # duplicate: duplicate of 10.1007_s11157-015-9375-5 | Rev Environ Sci Biotechnol (2015) 14:681–702
+W1896105787                              # off_topic: 0.0 AD terms per 1000 words | Journal of Geophysical Research: Atmospheres
+W1964805664                              # duplicate: duplicate of 10.1371_journal.pone.0014519 | Comparative and Joint Analysis of Two Metagenomic
+W1979754465                              # duplicate: duplicate of 10.1002_jctb.2622 | NRC Publications Archive
+W1987872806                              # duplicate: duplicate of 10.1007_s10661-011-2090-y | EnvironMonitAssess(2012)184:1929–1952
+W1988722504                              # off_topic: 0.0 AD terms per 1000 words | J. Dairy Sci. 9 4 :3081–3093
+W2000257455                              # duplicate: duplicate of 10.1264_jsme2.23.118 | Microbes Environ. Vol. 23, No. 2, 118–127, 2008
+W2000266235                              # duplicate: duplicate of 10.1002_ese3.9 | Advances on waste valorization: new horizons for a more
+W2004456849                              # off_topic: 0.0 AD terms per 1000 words | J. Dairy Sci. 94 :4028–4038
+W2006731068                              # off_topic: 0.17 AD terms per 1000 words | This is an open access article published under an ACS AuthorChoice Lic
+W2022400765                              # duplicate: duplicate of 10.1007_s13205-013-0167-8 | 3 Biotech (2013) 3:415–431
+W2024302723                              # duplicate: duplicate of 10.1371_journal.pone.0018814 | The Complete Genome Sequence of Fibrobacter
+W2029965868                              # duplicate: duplicate of 10.1038_ismej.2014.50 | The ISME Journal (2014) 8, 2015–2028
+W2032079425                              # duplicate: duplicate of 10.1371_journal.pone.0093801 | Comparison of Seven Chemical Pretreatments of Corn
+W2035187492                              # duplicate: duplicate of 10.1186_1754-6834-4-54 | Chemical and morphological characterization of
+W2042898341                              # duplicate: duplicate of 10.1007_bf02732750 | Estuaries Vol. 28, No. 1, p. 3-27 February 2005
+W2045335258                              # off_topic: 0.21 AD terms per 1000 words | Review of US and EU initiatives
+W2056257661                              # duplicate: duplicate of 10.1038_nature08883 | | |Vol 464 25 March 2010 doi:10.1038/nature08883
+W2057322172                              # duplicate: duplicate of 10.15376_biores.8.2.3157-3176 | PEER-REVIEWED REVIEW ARTICLE
+W2085079481                              # duplicate: duplicate of 10.1073_pnas.1417719112 | High-yield hydrogen production from biomass by
+W2091250208                              # off_topic: 0.0 AD terms per 1000 words | INTERNATIONAL JOURNAL OF ENERGY RESEARCH
+W2095746737                              # duplicate: duplicate of 10.2174_1874829501205010001 | The Open Environmental Engineering Journal, 2012, 5, 1-8 1
+W2102453467                              # duplicate: duplicate of 10.1186_s12934-015-0218-4 | et al. Microbial Cell FactoriesGuo  (2015) 14:33
+W2104747505                              # off_topic: 0.65 AD terms per 1000 words | A E M , May 1997, p. 2016–2021 Vol. 63, No. 5PPLIED AND NVIRONMENTAL I
+W2107726661                              # off_topic: 0.15 AD terms per 1000 words | British Journal of Nutrition (2012), 107, 388–397 doi:10.1017/S0007114
+W2108383788                              # duplicate: duplicate of 10.1186_s13068-015-0309-9 | Goux et al. Biotechnol Biofuels (2015) 8:122
+W2111167715                              # duplicate: duplicate of 10.5194_bg-6-2433-2009 | Biogeosciences, 6, 2433–2459, 2009
+W2111225889                              # duplicate: duplicate of 10.3389_fpls.2013.00174 | published: 03 June 2013
+W2115000932                              # duplicate: duplicate of 10.1007_s00253-008-1391-8 | ApplMicrobiolBiotechnol(2008)78:1045–1055
+W2123373906                              # off_topic: 0.16 AD terms per 1000 words | Ann. Zootech. 49 (2000) 231–253 231
+W2144823073                              # off_topic: 0.0 AD terms per 1000 words | African Journal of Biotechnology Vol. 2 (12), pp. 602-619, December 20
+W2145651012                              # off_topic: 0.14 AD terms per 1000 words | SEE CORRECTION FOR THIS ARTICLE
+W2147434934                              # off_topic: 0.44 AD terms per 1000 words | J. Dairy Sci. 93 :1266–1282
+W2152132141                              # off_topic: 0.39 AD terms per 1000 words | RESEARCH AND ANALYSI S
+W2154282591                              # off_topic: 0.91 AD terms per 1000 words | published: 21 February 2012
+W2157918818                              # off_topic: 0.58 AD terms per 1000 words | 4GCB Bioenergy (2012) , 372–391, doi: 10.1111/j.1757-1707.2011.01116.x
+W2164618978                              # off_topic: 0.21 AD terms per 1000 words | Yangetal.BiotechnologyforBiofuels2012,5:13
+W2427928079                              # off_topic: 0.07 AD terms per 1000 words | Earth Syst. Sci. Data, 8, 697–751, 2016
+W2513235882                              # off_topic: 0.8 AD terms per 1000 words | WasteBiomassValor(2017)8:1011–1025
+W2606506370                              # off_topic: 0.29 AD terms per 1000 words | Farzad et al. Biotechnol Biofuels (2017) 10:87 Biotechnology for Biofu
+W2724734232                              # off_topic: 0.0 AD terms per 1000 words | JOURNAL OF ENVIRONMENTAL ENGINEERING AND LANDSCAPE MANAGEMENT
+W2766224787                              # off_topic: 0.0 AD terms per 1000 words | Rice straw as a feedstock for biofuels: Availability, recalcitrance an
+W2774398282                              # off_topic: 0.76 AD terms per 1000 words | i An update to this article is included at the end
+W2781556871                              # off_topic: 0.58 AD terms per 1000 words | RESEARCH ARTICLE
+W2783134428                              # off_topic: 0.24 AD terms per 1000 words | www.nature.com/scientificreports
+W2794092466                              # off_topic: 0.28 AD terms per 1000 words | Biofuel Research Journal 17 (2018) 759-779
+W2969740895                              # off_topic: 0.37 AD terms per 1000 words | | |Received: 10 August 2017 Revised: 15 December 2017 Accepted: 29 Jan
+W2980702156                              # off_topic: 0.04 AD terms per 1000 words | Bhardwaj et al. Bioresour. Bioprocess. (2019) 6:40
+W3011789684                              # off_topic: 0.07 AD terms per 1000 words | Downloaded from orbit.dtu.dk on: Jul 01, 2026
+W3081280451                              # off_topic: 0.95 AD terms per 1000 words | Biomass Conversion and Biorefinery (2023) 13:8383–8401
+W3138463162                              # off_topic: 0.13 AD terms per 1000 words | RESEARCH ARTICLE
+W3170643337                              # off_topic: 0.48 AD terms per 1000 words | published: 10 June 2021
+W3199548066                              # off_topic: 0.91 AD terms per 1000 words | Ajala et al. Bioresour. Bioprocess. (2021) 8:87
+W4213138979                              # off_topic: 0.13 AD terms per 1000 words | Carbon-negative production of acetone and
+W4296266727                              # off_topic: 0.68 AD terms per 1000 words | Waste and Biomass Valorization (2023) 14:553–582
+W4306774309                              # off_topic: 0.24 AD terms per 1000 words | Invited review: Current enteric methane mitigation options
+W4385765874                              # off_topic: 0.09 AD terms per 1000 words | Nair et al. Bioresources and Bioprocessing (2023) 10:50 Bioresources a
+calibration_goux_ts                      # duplicate: duplicate of 10.1186_s13068-015-0309-9 | Goux et al. Biotechnol Biofuels (2015) 8:122

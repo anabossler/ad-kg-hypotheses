@@ -1,0 +1,49 @@
+{
+  "documents": {
+    "fulltext": 134
+  },
+  "chunks": 1238,
+  "chunks_missing": 0,
+  "edges_proposed": 23113,
+  "edges_kept": 20237,
+  "kept_by_evidence_match": {
+    "gapped": 8336,
+    "exact": 4753,
+    "near": 6764,
+    "squashed": 384
+  },
+  "rejected": {
+    "evidence_table_or_short": 920,
+    "evidence_not_in_text": 1924,
+    "bad_node": 30,
+    "incomplete": 2
+  },
+  "relations_mapped_to_other": {
+    "enhances": 192,
+    "affects": 169,
+    "reduces": 160,
+    "influences": 122,
+    "promotes": 66,
+    "contributes_to": 58,
+    "uses": 54,
+    "involved_in": 53,
+    "dominates": 51,
+    "provides": 48,
+    "determines": 47,
+    "prevents": 46,
+    "achieves": 46,
+    "contains": 45,
+    "removes": 45
+  },
+  "nodes": 18931,
+  "distinct_edges": 19461,
+  "model": "google/gemini-2.5-flash",
+  "usage_this_run": {
+    "prompt_tokens": 1804,
+    "completion_tokens": 5808,
+    "total_tokens": 7612,
+    "cost": 0.0150612,
+    "is_byok": false
+  },
+  "errors_this_run": {}
+}

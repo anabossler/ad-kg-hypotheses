@@ -1,0 +1,279 @@
+{
+  "source": "heldout",
+  "alpha": 0.1,
+  "selftest": {
+    "claims": 1626,
+    "reproduced": 1626,
+    "agreement": 1.0
+  },
+  "units": 93,
+  "studies": 8,
+  "by_config": {
+    "llm": {
+      "units": 16,
+      "clear": 7,
+      "agree": 0.5714285714285714,
+      "agree_ci95": [
+        0.5,
+        0.667
+      ],
+      "clear_alpha": 1,
+      "agree_alpha": 1.0,
+      "agree_alpha_ci95": [
+        1.0,
+        1.0
+      ],
+      "units_per_question": 0.05,
+      "units_per_question_ci95": [
+        0.0,
+        0.15
+      ],
+      "graded_claims": {
+        "supported_strong": 0,
+        "supported_weak": 4,
+        "contradicted_strong": 0,
+        "contradicted_weak": 0,
+        "indeterminate": 30,
+        "no_data": 207
+      }
+    },
+    "rag": {
+      "units": 17,
+      "clear": 7,
+      "agree": 0.5714285714285714,
+      "agree_ci95": [
+        0.333,
+        1.0
+      ],
+      "clear_alpha": 2,
+      "agree_alpha": 1.0,
+      "agree_alpha_ci95": [
+        1.0,
+        1.0
+      ],
+      "units_per_question": 0.15,
+      "units_per_question_ci95": [
+        0.0,
+        0.3
+      ],
+      "graded_claims": {
+        "supported_strong": 0,
+        "supported_weak": 8,
+        "contradicted_strong": 0,
+        "contradicted_weak": 0,
+        "indeterminate": 31,
+        "no_data": 176
+      }
+    },
+    "graph": {
+      "units": 13,
+      "clear": 7,
+      "agree": 0.7142857142857143,
+      "agree_ci95": [
+        0.25,
+        1.0
+      ],
+      "clear_alpha": 3,
+      "agree_alpha": 1.0,
+      "agree_alpha_ci95": [
+        1.0,
+        1.0
+      ],
+      "units_per_question": 0.2,
+      "units_per_question_ci95": [
+        0.0,
+        0.45
+      ],
+      "graded_claims": {
+        "supported_strong": 0,
+        "supported_weak": 11,
+        "contradicted_strong": 0,
+        "contradicted_weak": 0,
+        "indeterminate": 31,
+        "no_data": 271
+      }
+    },
+    "graph_concrete": {
+      "units": 12,
+      "clear": 5,
+      "agree": 0.6,
+      "agree_ci95": [
+        0.2,
+        1.0
+      ],
+      "clear_alpha": 2,
+      "agree_alpha": 1.0,
+      "agree_alpha_ci95": [
+        1.0,
+        1.0
+      ],
+      "units_per_question": 0.1,
+      "units_per_question_ci95": [
+        0.0,
+        0.25
+      ],
+      "graded_claims": {
+        "supported_strong": 0,
+        "supported_weak": 6,
+        "contradicted_strong": 0,
+        "contradicted_weak": 0,
+        "indeterminate": 26,
+        "no_data": 252
+      }
+    },
+    "llm_concrete": {
+      "units": 21,
+      "clear": 12,
+      "agree": 0.6666666666666666,
+      "agree_ci95": [
+        0.522,
+        1.0
+      ],
+      "clear_alpha": 3,
+      "agree_alpha": 1.0,
+      "agree_alpha_ci95": [
+        1.0,
+        1.0
+      ],
+      "units_per_question": 0.2,
+      "units_per_question_ci95": [
+        0.0,
+        0.45
+      ],
+      "graded_claims": {
+        "supported_strong": 0,
+        "supported_weak": 10,
+        "contradicted_strong": 0,
+        "contradicted_weak": 0,
+        "indeterminate": 38,
+        "no_data": 281
+      }
+    },
+    "graph_agent": {
+      "units": 14,
+      "clear": 5,
+      "agree": 0.6,
+      "agree_ci95": [
+        0.167,
+        1.0
+      ],
+      "clear_alpha": 2,
+      "agree_alpha": 0.5,
+      "agree_alpha_ci95": [
+        0.0,
+        1.0
+      ],
+      "units_per_question": 0.1,
+      "units_per_question_ci95": [
+        0.0,
+        0.25
+      ],
+      "graded_claims": {
+        "supported_strong": 0,
+        "supported_weak": 6,
+        "contradicted_strong": 0,
+        "contradicted_weak": 1,
+        "indeterminate": 25,
+        "no_data": 212
+      }
+    }
+  },
+  "paired": {
+    "graph_agent - llm_concrete": {
+      "units_per_question": {
+        "diff": -0.1,
+        "ci95": [
+          -0.35,
+          0.1
+        ]
+      },
+      "agreement_points": {
+        "diff": -50.0,
+        "ci95": [
+          -100.0,
+          0.0
+        ]
+      }
+    },
+    "graph_agent - graph_concrete": {
+      "units_per_question": {
+        "diff": 0.0,
+        "ci95": [
+          -0.15,
+          0.15
+        ]
+      },
+      "agreement_points": {
+        "diff": -50.0,
+        "ci95": [
+          -100.0,
+          0.0
+        ]
+      }
+    },
+    "graph_agent - graph": {
+      "units_per_question": {
+        "diff": -0.1,
+        "ci95": [
+          -0.35,
+          0.1
+        ]
+      },
+      "agreement_points": {
+        "diff": -50.0,
+        "ci95": [
+          -100.0,
+          0.0
+        ]
+      }
+    },
+    "graph_concrete - llm_concrete": {
+      "units_per_question": {
+        "diff": -0.1,
+        "ci95": [
+          -0.3,
+          0.0
+        ]
+      },
+      "agreement_points": {
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "graph - llm": {
+      "units_per_question": {
+        "diff": 0.15,
+        "ci95": [
+          0.0,
+          0.4
+        ]
+      },
+      "agreement_points": {
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "llm_concrete - llm": {
+      "units_per_question": {
+        "diff": 0.15,
+        "ci95": [
+          0.0,
+          0.4
+        ]
+      },
+      "agreement_points": {
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+}

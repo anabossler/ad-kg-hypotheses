@@ -1,0 +1,132 @@
+{
+  "agent_nograph - llm_concrete": {
+    "checkable": {
+      "diff_points": -18.1,
+      "ci95": [
+        -27.5,
+        -9.0
+      ],
+      "questions": 20
+    },
+    "with_data": {
+      "diff_points": -15.7,
+      "ci95": [
+        -24.1,
+        -8.9
+      ],
+      "questions": 20
+    },
+    "supported_of_decided": {
+      "diff_points": -0.5,
+      "ci95": [
+        -6.4,
+        5.2
+      ],
+      "questions": 15
+    }
+  },
+  "agent_nograph - graph_concrete": {
+    "checkable": {
+      "diff_points": -10.9,
+      "ci95": [
+        -20.9,
+        -0.8
+      ],
+      "questions": 20
+    },
+    "with_data": {
+      "diff_points": -5.5,
+      "ci95": [
+        -16.7,
+        4.9
+      ],
+      "questions": 20
+    },
+    "supported_of_decided": {
+      "diff_points": -0.4,
+      "ci95": [
+        -11.3,
+        10.3
+      ],
+      "questions": 14
+    }
+  },
+  "graph_concrete - llm_concrete": {
+    "checkable": {
+      "diff_points": -7.2,
+      "ci95": [
+        -13.8,
+        -0.8
+      ],
+      "questions": 20
+    },
+    "with_data": {
+      "diff_points": -10.2,
+      "ci95": [
+        -18.2,
+        -2.7
+      ],
+      "questions": 20
+    },
+    "supported_of_decided": {
+      "diff_points": -0.1,
+      "ci95": [
+        -10.3,
+        9.3
+      ],
+      "questions": 15
+    }
+  },
+  "agent_nograph - graph": {
+    "checkable": {
+      "diff_points": 4.2,
+      "ci95": [
+        -4.0,
+        12.2
+      ],
+      "questions": 20
+    },
+    "with_data": {
+      "diff_points": 11.5,
+      "ci95": [
+        4.3,
+        19.9
+      ],
+      "questions": 20
+    },
+    "supported_of_decided": {
+      "diff_points": 3.5,
+      "ci95": [
+        -8.8,
+        16.7
+      ],
+      "questions": 16
+    }
+  },
+  "graph_agent - agent_nograph": {
+    "checkable": {
+      "diff_points": -2.4,
+      "ci95": [
+        -15.2,
+        12.0
+      ],
+      "questions": 20
+    },
+    "with_data": {
+      "diff_points": -4.0,
+      "ci95": [
+        -16.1,
+        9.8
+      ],
+      "questions": 20
+    },
+    "supported_of_decided": {
+      "diff_points": -0.9,
+      "ci95": [
+        -8.3,
+        7.5
+      ],
+      "questions": 16
+    }
+  }
+}
