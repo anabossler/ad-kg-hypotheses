@@ -139,3 +139,36 @@ Correlations are not used for magnitude.
    lung, cancer, colitis, inflammation, faecal microbiota, mice, rats, dental, periodontal), and each query is filled
    up to 300 with the next most cited works. Rumen works are kept. The decision used only the sources, not any
    result of the new configurations.
+
+
+## Clarifications of the analysis (2026-11-28, written with kg_protocolo.py before it was run on any real output)
+
+These fix details that sections 3-6 leave open. None of them changes a rule above.
+
+1. Compared groups of a unit = the checker's detail body for that study (group labels and record subset), as in v1.
+2. A unit claimed from several questions: in each bootstrap resample its question factor is the mean multiplicity
+   of its questions (equal to the question's multiplicity when it has one question; 1 in the data), and its majority
+   direction is recomputed from the claims of the drawn questions, weighted by their multiplicity.
+3. Resampled studies: those with at least one clear unit in the level set analysed. Questions: all 20.
+   p-values: two-sided percentile bootstrap (twice the smaller share of resampled differences <= 0 or >= 0).
+4. The primary contrast is tested alone at alpha 0.05, without adjustment. Holm is applied to the three secondary
+   contrasts, separately for agreement and for units per question. The v1 pairs re-analysed with the new rules form
+   a separate exploratory family, with its own Holm adjustment.
+5. Units per question = decided clear units of a configuration per question, a unit counting once for each question
+   that claimed it.
+6. Magnitude: one observation per claim x study; levels direct + indirect only. "N-fold" is turned into
+   (N - 1) x 100 % (an N-fold drop into -(1 - 1/N) x 100 %) before the interval rules are applied. The sign comes
+   from the text ("+", "-", "decrease", "increase"...) or, if absent, from the claim's direction. Magnitudes in
+   absolute units (e.g. mL/g) are counted as not parsable. The midpoint of an open interval is its bound. The log
+   ratio is computed only when observed and claimed change have the same sign; the share with opposite sign or
+   zero change is reported.
+
+## Notes on the runs (facts, not deviations)
+
+- Broad graph: 4 of 4,793 abstract chunks could not be extracted (the model's answer was not valid JSON) and are
+  missing from the graph.
+- kg_agente_full.py: the embedding batch size was lowered from 128 to 16 so that it fits in the memory of the laptop
+  used. Embeddings, and therefore retrieval and outputs, do not depend on the batch size.
+- The broad extraction and the full agent run were each started twice by mistake; the duplicate processes were
+  stopped and each step was run again once from the start. The model-call cache made the rerun repeat the same
+  answers; the outputs used are those of the single complete run.
