@@ -51,6 +51,25 @@ Rules:
 TEXT:
 """ % (", ".join(NODE_TYPES), ", ".join(RELATIONS))
 
+# --scope broad: the second, broad graph (graph_agent_full).  Same schema and rules, but the text comes from fields
+# next to anaerobic digestion, and the relations kept are those that could inform it.  The default PROMPT (and its
+# cache) is unchanged.
+PROMPT_BROAD = PROMPT.replace(
+    "You extract a knowledge graph about anaerobic digestion from a scientific text.",
+    "You extract a knowledge graph from a scientific text in a field next to anaerobic digestion\n"
+    "(anaerobic microbiology, lignocellulose chemistry, thermochemical conversion and char, fermentation,\n"
+    "waste and wastewater treatment).").replace(
+    """- Only relations about anaerobic digestion and biogas/methane production: substrates and their
+  composition, pretreatments, inocula, reactors and operating conditions, microbiology,
+  inhibition, additives, process outcomes and measurement methods. Skip unrelated background
+  (policy, climate, markets, other bioprocesses or products), bibliography entries and table rows.""",
+    """- Only relations that could inform anaerobic digestion: composition and structure of biomass and wastes,
+  pretreatments and what they change (lignin, cellulose, crystallinity, particle size, solubilisation),
+  microorganisms and their metabolism, syntrophy and electron transfer, inhibitors and toxicity, additives
+  and materials (char, conductive materials, trace elements), fermentation products and operating conditions.
+  Skip policy, climate, markets, economics, bibliography entries and table rows.""")
+assert "field next to anaerobic digestion" in PROMPT_BROAD and "could inform anaerobic digestion" in PROMPT_BROAD
+
 
 # ---------------------------------------------------------------- input
 def norm_doi(d):
@@ -305,9 +324,15 @@ def main():
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--limit", type=int, default=0, help="first N documents only")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--scope", choices=["ad", "broad"], default="ad",
+                    help="ad: anaerobic-digestion graph (default); broad: the second graph from neighbouring fields")
     ap.add_argument("--price-in", type=float, default=0.30, help="USD per million input tokens")
     ap.add_argument("--price-out", type=float, default=2.50, help="USD per million output tokens")
     a = ap.parse_args()
+    if a.scope == "broad":
+        global PROMPT
+        PROMPT = PROMPT_BROAD
+        print("scope: broad (prompt for neighbouring fields)")
 
     out = Path(a.out).expanduser(); cache = out / "cache"; cache.mkdir(parents=True, exist_ok=True)
     docs = load_docs(a)

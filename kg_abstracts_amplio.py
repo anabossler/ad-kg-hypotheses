@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""Abstracts for the second, broad knowledge graph (graph_agent_full), from OpenAlex.
+
+GraphAgents pairs a domain graph (full texts) with a broad graph built from abstracts that brings knowledge from
+neighbouring fields. Here the broad graph covers fields next to anaerobic digestion: anaerobic microbiology and
+syntrophy, lignocellulose chemistry, thermochemical conversion and char, fermentation and process engineering, and
+waste and wastewater treatment. The queries leave out works that name anaerobic digestion, so that the broad graph
+adds knowledge instead of repeating the domain graph.
+
+Left out before anything is extracted (protocol v2, section 2):
+  - works published in 2025 or later (the held-out period);
+  - the DOIs in heldout.txt and corpus_exclude.txt;
+  - every study of the verified database (by DOI and by normalized title), so that the broad graph cannot carry the
+    results of a study the checker uses.
+
+Usage:
+  python3 kg_abstracts_amplio.py --dry-run               # counts per query, nothing written
+  python3 kg_abstracts_amplio.py --per-query 300          # about 4,500 abstracts -> abstracts_amplio.jsonl
+Output lines: {"id", "doi", "title", "year", "abstract", "source", "query", "area"}, the format kg_construir.py reads
+with --abstracts.
+"""
+import argparse
+import json
+import os
+import re
+import sqlite3
+import sys
+import time
+from pathlib import Path
+
+import requests
+
+API = "https://api.openalex.org/works"
+NOT_AD = ' NOT "anaerobic digestion" NOT "biogas"'
+QUERIES = [
+    ("microbiology", '"methanogenic archaea"'),
+    ("microbiology", '"syntrophic" bacteria propionate'),
+    ("microbiology", '"interspecies electron transfer"'),
+    ("microbiology", '"cellulolytic bacteria" hydrolysis'),
+    ("lignocellulose", '"lignin" removal pretreatment cellulose'),
+    ("lignocellulose", '"white-rot fungi" lignin degradation'),
+    ("lignocellulose", '"enzymatic hydrolysis" lignocellulosic biomass'),
+    ("thermochemical", '"hydrothermal carbonization" biomass'),
+    ("thermochemical", '"biochar" properties surface'),
+    ("thermochemical", '"steam explosion" biomass'),
+    ("process", '"dark fermentation" hydrogen'),
+    ("process", '"volatile fatty acids" production fermentation'),
+    ("process", '"ammonia" stripping recovery'),
+    ("waste", '"waste activated sludge" disintegration'),
+    ("waste", '"food waste" valorization fermentation'),
+    ("waste", '"composting" lignocellulosic'),
+]
+
+
+def rebuild(inv):
+    if not inv:
+        return None
+    pos = {}
+    for word, idx in inv.items():
+        for i in idx:
+            pos[i] = word
+    return " ".join(pos[i] for i in sorted(pos))
+
+
+def norm_doi(d):
+    return re.sub(r"^https?://(dx\.)?doi\.org/", "", (d or "").strip().lower())
+
+
+def norm_title(t):
+    return re.sub(r"[^a-z0-9]+", " ", (t or "").lower()).strip()
+
+
+def excluded(a):
+    dois, titles = set(), set()
+    for fn in a.exclude:
+        if Path(fn).exists():
+            dois |= {norm_doi(l.split("#")[0]) for l in open(fn) if l.split("#")[0].strip()}
+    if a.db and Path(a.db).exists():
+        con = sqlite3.connect(a.db)
+        for doi, title in con.execute("select doi, title from studies"):
+            if doi:
+                dois.add(norm_doi(doi))
+            if title and len(norm_title(title)) > 20:
+                titles.add(norm_title(title))
+    else:
+        sys.exit(f"database not found: {a.db} (needed to leave out its studies)")
+    return dois, titles
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="abstracts_amplio.jsonl")
+    ap.add_argument("--per-query", type=int, default=300)
+    ap.add_argument("--to-year", type=int, default=2024, help="last year kept (2025 onwards is held out)")
+    ap.add_argument("--exclude", nargs="*", default=["heldout.txt", "corpus_exclude.txt"])
+    ap.add_argument("--db", default="../agriwaste_derivadas_20260919.db")
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args()
+
+    dois, titles = excluded(a)
+    print(f"left out: {len(dois)} DOIs and {len(titles)} titles (exclusion lists and database studies), "
+          f"and everything after {a.to_year}")
+    out = Path(a.out)
+    seen = set()
+    if out.exists() and not a.dry_run:
+        for line in out.open(encoding="utf-8"):
+            try:
+                seen.add(json.loads(line)["id"])
+            except (ValueError, KeyError):
+                pass
+    s = requests.Session()
+    mail = os.getenv("OPENALEX_MAILTO")
+    dropped = {"excluded": 0, "short": 0}
+    fh = None if a.dry_run else out.open("a", encoding="utf-8")
+    total = len(seen)
+    for area, q in QUERIES:
+        params = {"search": q + NOT_AD,
+                  "filter": f"type:article,has_abstract:true,to_publication_date:{a.to_year}-12-31",
+                  "per-page": 200, "cursor": "*", "sort": "cited_by_count:desc",
+                  "select": "id,doi,title,publication_year,abstract_inverted_index"}
+        if mail:
+            params["mailto"] = mail
+        r = s.get(API, params={**params, "per-page": 1, "cursor": None}, timeout=60)
+        r.raise_for_status()
+        count = r.json()["meta"]["count"]
+        print(f"[{area}] {q}: {count} works", flush=True)
+        if a.dry_run or count == 0:
+            continue
+        kept = 0
+        while kept < a.per_query:
+            r = s.get(API, params=params, timeout=60)
+            if r.status_code == 429:
+                time.sleep(5); continue
+            r.raise_for_status()
+            d = r.json()
+            for w in d["results"]:
+                wid = w["id"].rsplit("/", 1)[-1]
+                if wid in seen:
+                    continue
+                doi = norm_doi(w.get("doi"))
+                if doi in dois or norm_title(w.get("title")) in titles:
+                    dropped["excluded"] += 1; continue
+                ab = rebuild(w.get("abstract_inverted_index"))
+                if not ab or len(ab) < 300:
+                    dropped["short"] += 1; continue
+                seen.add(wid); kept += 1; total += 1
+                fh.write(json.dumps({"id": wid, "doi": doi, "title": w.get("title"), "year": w.get("publication_year"),
+                                     "abstract": ab, "source": "openalex", "query": q, "area": area},
+                                    ensure_ascii=False) + "\n")
+                if kept >= a.per_query:
+                    break
+            nxt = d["meta"].get("next_cursor")
+            if not nxt or not d["results"]:
+                break
+            params["cursor"] = nxt
+            time.sleep(0.15)
+        print(f"  kept {kept}; total {total}", flush=True)
+    if fh:
+        fh.close()
+    print(f"done: {total} abstracts in {out}; dropped {dropped}")
+
+
+if __name__ == "__main__":
+    main()
