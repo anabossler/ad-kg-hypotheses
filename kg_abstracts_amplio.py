@@ -7,11 +7,14 @@ syntrophy, lignocellulose chemistry, thermochemical conversion and char, ferment
 waste and wastewater treatment. The queries leave out works that name anaerobic digestion, so that the broad graph
 adds knowledge instead of repeating the domain graph.
 
-Left out before anything is extracted (protocol v2, section 2):
+Left out before anything is extracted (protocol v2, section 2, and deviation 2):
   - works published in 2025 or later (the held-out period);
   - the DOIs in heldout.txt and corpus_exclude.txt;
   - every study of the verified database (by DOI and by normalized title), so that the broad graph cannot carry the
-    results of a study the checker uses.
+    results of a study the checker uses;
+  - clinical and animal-model works (CLINICAL below: patients, human gut, mice, ...), which the queries brought in and
+    which say nothing about engineered anaerobic systems; rumen works are kept (anaerobic microbiology). Each query is
+    still filled up to --per-query with the next most cited works.
 
 OpenAlex needs a free API key since February 2026 (openalex.org/settings/api); it is read from OPENALEX_API_KEY
 and never printed.
@@ -53,6 +56,11 @@ QUERIES = [
     ("waste", '"food waste" valorization fermentation'),
     ("waste", '"composting" lignocellulosic'),
 ]
+
+
+CLINICAL = re.compile(r"\b(patients?|clinical|disease|human gut|intestin\w*|infant|obes\w*|oral cavity|pulmonary|lung|"
+                      r"cancer|colitis|inflammat\w*|faecal microbiota|fecal microbiota|mice|mouse|rats?\b|dental|"
+                      r"periodont\w*)\b", re.I)
 
 
 def rebuild(inv):
@@ -133,7 +141,7 @@ def main():
         sys.exit("no OPENALEX_API_KEY: get a free key at openalex.org/settings/api and enter it with read -s")
     s = requests.Session()
     mail = os.getenv("OPENALEX_MAILTO")
-    dropped = {"excluded": 0, "short": 0}
+    dropped = {"excluded": 0, "short": 0, "clinical": 0}
     fh = None if a.dry_run else out.open("a", encoding="utf-8")
     total = len(seen)
     for area, q in QUERIES:
@@ -160,6 +168,8 @@ def main():
                 ab = rebuild(w.get("abstract_inverted_index"))
                 if not ab or len(ab) < 300:
                     dropped["short"] += 1; continue
+                if CLINICAL.search((w.get("title") or "") + " " + ab):
+                    dropped["clinical"] += 1; continue
                 seen.add(wid); kept += 1; total += 1
                 fh.write(json.dumps({"id": wid, "doi": doi, "title": w.get("title"), "year": w.get("publication_year"),
                                      "abstract": ab, "source": "openalex", "query": q, "area": area},

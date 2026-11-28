@@ -131,3 +131,11 @@ Correlations are not used for magnitude.
 1. 2026-11-28, before any new run: kg_abstracts_amplio.py could not reach OpenAlex, which requires a free API key
    since February 2026 (HTTP 429 without one). The script now sends the key (environment variable OPENALEX_API_KEY,
    never printed or stored) and retries failed requests. Queries, filters, exclusions and numbers are unchanged.
+2. 2026-11-28, before any agent run and before the broad graph was extracted: a paid test on the first 50 abstracts
+   and a free count by query showed that the queries had brought in clinical and animal-model works (473 of 4,790
+   abstracts, 10 %; 187 of 300 for "volatile fatty acids", which retrieved gut short-chain fatty acid physiology).
+   They are now left out when the abstracts are downloaded, with a fixed term list (CLINICAL in
+   kg_abstracts_amplio.py: patients, clinical, disease, human gut, intestine, infant, obesity, oral cavity, pulmonary,
+   lung, cancer, colitis, inflammation, faecal microbiota, mice, rats, dental, periodontal), and each query is filled
+   up to 300 with the next most cited works. Rumen works are kept. The decision used only the sources, not any
+   result of the new configurations.
