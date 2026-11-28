@@ -1,0 +1,455 @@
+{
+  "selftest": {
+    "rechecked": 2542,
+    "reproduced": 2540,
+    "agreement": 0.999213217938631
+  },
+  "heldout_db": {
+    "studies": 12,
+    "records": 62
+  },
+  "by_config": {
+    "llm": {
+      "claims": 453,
+      "checkable": 241,
+      "with_heldout_data": 34,
+      "verdicts": {
+        "supported": 7,
+        "contradicted": 2,
+        "mixed": 2,
+        "no_effect": 23,
+        "no_data": 207
+      },
+      "supported_of_decided": 0.778,
+      "supported_of_decided_ci95": [
+        0.6,
+        1.0
+      ],
+      "questions_with_decided": 2,
+      "with_data_ci95": [
+        0.027,
+        0.132
+      ]
+    },
+    "rag": {
+      "claims": 483,
+      "checkable": 215,
+      "with_heldout_data": 39,
+      "verdicts": {
+        "supported": 9,
+        "contradicted": 3,
+        "mixed": 3,
+        "no_effect": 24,
+        "no_data": 176
+      },
+      "supported_of_decided": 0.75,
+      "supported_of_decided_ci95": [
+        0.333,
+        1.0
+      ],
+      "questions_with_decided": 5,
+      "with_data_ci95": [
+        0.02,
+        0.161
+      ]
+    },
+    "graph": {
+      "claims": 630,
+      "checkable": 313,
+      "with_heldout_data": 42,
+      "verdicts": {
+        "supported": 15,
+        "contradicted": 5,
+        "mixed": 1,
+        "no_effect": 21,
+        "no_data": 271
+      },
+      "supported_of_decided": 0.75,
+      "supported_of_decided_ci95": [
+        0.5,
+        1.0
+      ],
+      "questions_with_decided": 4,
+      "with_data_ci95": [
+        0.017,
+        0.13
+      ]
+    },
+    "graph_concrete": {
+      "claims": 434,
+      "checkable": 284,
+      "with_heldout_data": 32,
+      "verdicts": {
+        "supported": 11,
+        "contradicted": 2,
+        "mixed": 0,
+        "no_effect": 19,
+        "no_data": 252
+      },
+      "supported_of_decided": 0.846,
+      "supported_of_decided_ci95": [
+        0.833,
+        1.0
+      ],
+      "questions_with_decided": 3,
+      "with_data_ci95": [
+        0.016,
+        0.146
+      ]
+    },
+    "llm_concrete": {
+      "claims": 444,
+      "checkable": 329,
+      "with_heldout_data": 48,
+      "verdicts": {
+        "supported": 19,
+        "contradicted": 5,
+        "mixed": 3,
+        "no_effect": 21,
+        "no_data": 281
+      },
+      "supported_of_decided": 0.792,
+      "supported_of_decided_ci95": [
+        0.636,
+        1.0
+      ],
+      "questions_with_decided": 4,
+      "with_data_ci95": [
+        0.027,
+        0.212
+      ]
+    },
+    "graph_agent": {
+      "claims": 461,
+      "checkable": 244,
+      "with_heldout_data": 32,
+      "verdicts": {
+        "supported": 12,
+        "contradicted": 3,
+        "mixed": 0,
+        "no_effect": 17,
+        "no_data": 212
+      },
+      "supported_of_decided": 0.8,
+      "supported_of_decided_ci95": [
+        0.0,
+        1.0
+      ],
+      "questions_with_decided": 4,
+      "with_data_ci95": [
+        0.021,
+        0.131
+      ]
+    },
+    "agent_nograph": {
+      "claims": 469,
+      "checkable": 257,
+      "with_heldout_data": 34,
+      "verdicts": {
+        "supported": 13,
+        "contradicted": 2,
+        "mixed": 3,
+        "no_effect": 16,
+        "no_data": 223
+      },
+      "supported_of_decided": 0.867,
+      "supported_of_decided_ci95": [
+        0.75,
+        1.0
+      ],
+      "questions_with_decided": 2,
+      "with_data_ci95": [
+        0.015,
+        0.146
+      ]
+    },
+    "dense_rag": {
+      "claims": 475,
+      "checkable": 205,
+      "with_heldout_data": 41,
+      "verdicts": {
+        "supported": 15,
+        "contradicted": 9,
+        "mixed": 2,
+        "no_effect": 15,
+        "no_data": 164
+      },
+      "supported_of_decided": 0.625,
+      "supported_of_decided_ci95": [
+        0.519,
+        1.0
+      ],
+      "questions_with_decided": 4,
+      "with_data_ci95": [
+        0.021,
+        0.186
+      ]
+    },
+    "graph_agent_full": {
+      "claims": 484,
+      "checkable": 229,
+      "with_heldout_data": 31,
+      "verdicts": {
+        "supported": 13,
+        "contradicted": 4,
+        "mixed": 2,
+        "no_effect": 12,
+        "no_data": 196
+      },
+      "supported_of_decided": 0.765,
+      "supported_of_decided_ci95": [
+        0.0,
+        1.0
+      ],
+      "questions_with_decided": 4,
+      "with_data_ci95": [
+        0.018,
+        0.121
+      ]
+    },
+    "agent_full_nograph": {
+      "claims": 461,
+      "checkable": 225,
+      "with_heldout_data": 37,
+      "verdicts": {
+        "supported": 14,
+        "contradicted": 4,
+        "mixed": 3,
+        "no_effect": 16,
+        "no_data": 188
+      },
+      "supported_of_decided": 0.778,
+      "supported_of_decided_ci95": [
+        0.625,
+        1.0
+      ],
+      "questions_with_decided": 3,
+      "with_data_ci95": [
+        0.016,
+        0.158
+      ]
+    }
+  },
+  "paired": {
+    "graph_agent_full - agent_full_nograph": {
+      "with_heldout_data": {
+        "diff_points": -1.6,
+        "ci95": [
+          -4.264,
+          0.385
+        ],
+        "valid_resamples": 2000
+      },
+      "supported_of_decided": {
+        "diff_points": -1.3,
+        "ci95": [
+          -33.333,
+          14.286
+        ],
+        "valid_resamples": 1923
+      }
+    },
+    "dense_rag - rag": {
+      "with_heldout_data": {
+        "diff_points": 0.6,
+        "ci95": [
+          -3.627,
+          4.99
+        ],
+        "valid_resamples": 2000
+      },
+      "supported_of_decided": {
+        "diff_points": -12.5,
+        "ci95": [
+          -27.059,
+          41.667
+        ],
+        "valid_resamples": 1970
+      }
+    },
+    "graph_agent_full - graph_agent": {
+      "with_heldout_data": {
+        "diff_points": -0.5,
+        "ci95": [
+          -3.025,
+          2.266
+        ],
+        "valid_resamples": 2000
+      },
+      "supported_of_decided": {
+        "diff_points": -3.5,
+        "ci95": [
+          -38.889,
+          50.0
+        ],
+        "valid_resamples": 1955
+      }
+    },
+    "agent_full_nograph - agent_nograph": {
+      "with_heldout_data": {
+        "diff_points": 0.8,
+        "ci95": [
+          -0.906,
+          2.827
+        ],
+        "valid_resamples": 2000
+      },
+      "supported_of_decided": {
+        "diff_points": -8.9,
+        "ci95": [
+          -14.286,
+          3.571
+        ],
+        "valid_resamples": 1736
+      }
+    },
+    "graph_agent - llm_concrete": {
+      "with_heldout_data": {
+        "diff_points": -3.9,
+        "ci95": [
+          -9.567,
+          0.528
+        ],
+        "valid_resamples": 2000
+      },
+      "supported_of_decided": {
+        "diff_points": 0.8,
+        "ci95": [
+          -100.0,
+          33.333
+        ],
+        "valid_resamples": 1956
+      }
+    },
+    "graph_agent - graph_concrete": {
+      "with_heldout_data": {
+        "diff_points": -0.4,
+        "ci95": [
+          -3.221,
+          1.684
+        ],
+        "valid_resamples": 2000
+      },
+      "supported_of_decided": {
+        "diff_points": -4.6,
+        "ci95": [
+          -50.0,
+          16.667
+        ],
+        "valid_resamples": 1903
+      }
+    },
+    "graph_agent - graph": {
+      "with_heldout_data": {
+        "diff_points": 0.3,
+        "ci95": [
+          -2.293,
+          3.062
+        ],
+        "valid_resamples": 2000
+      },
+      "supported_of_decided": {
+        "diff_points": 5.0,
+        "ci95": [
+          -100.0,
+          26.407
+        ],
+        "valid_resamples": 1952
+      }
+    },
+    "graph_concrete - llm_concrete": {
+      "with_heldout_data": {
+        "diff_points": -3.4,
+        "ci95": [
+          -6.875,
+          -0.694
+        ],
+        "valid_resamples": 2000
+      },
+      "supported_of_decided": {
+        "diff_points": 5.4,
+        "ci95": [
+          -8.333,
+          19.697
+        ],
+        "valid_resamples": 1923
+      }
+    },
+    "graph - llm": {
+      "with_heldout_data": {
+        "diff_points": -0.8,
+        "ci95": [
+          -3.337,
+          1.689
+        ],
+        "valid_resamples": 2000
+      },
+      "supported_of_decided": {
+        "diff_points": -2.8,
+        "ci95": [
+          -50.0,
+          40.0
+        ],
+        "valid_resamples": 1736
+      }
+    },
+    "llm_concrete - llm": {
+      "with_heldout_data": {
+        "diff_points": 3.3,
+        "ci95": [
+          -0.658,
+          8.075
+        ],
+        "valid_resamples": 2000
+      },
+      "supported_of_decided": {
+        "diff_points": 1.4,
+        "ci95": [
+          -10.0,
+          15.0
+        ],
+        "valid_resamples": 1736
+      }
+    },
+    "graph_agent - agent_nograph": {
+      "with_heldout_data": {
+        "diff_points": -0.3,
+        "ci95": [
+          -3.28,
+          2.1
+        ],
+        "valid_resamples": 2000
+      },
+      "supported_of_decided": {
+        "diff_points": -6.7,
+        "ci95": [
+          -37.5,
+          8.333
+        ],
+        "valid_resamples": 1736
+      }
+    }
+  },
+  "carry_over": {
+    "table": {
+      "supported->supported": 50,
+      "supported->contradicted": 10,
+      "supported->mixed": 12,
+      "supported->no_effect": 83,
+      "contradicted->supported": 30,
+      "contradicted->contradicted": 1,
+      "contradicted->mixed": 4,
+      "contradicted->no_effect": 53,
+      "mixed->supported": 13,
+      "mixed->contradicted": 27,
+      "mixed->mixed": 3,
+      "mixed->no_effect": 41,
+      "no_effect->supported": 35,
+      "no_effect->contradicted": 1,
+      "no_effect->mixed": 0,
+      "no_effect->no_effect": 7
+    },
+    "decided_both": 91,
+    "same_direction": 51
+  }
+}
