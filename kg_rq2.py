@@ -26,6 +26,11 @@ from kg_checker import CheckDB
 CONFIGS = ["llm", "rag", "graph", "graph_concrete", "llm_concrete", "graph_agent"]
 PAIRS = [("graph_agent", "llm_concrete"), ("graph_agent", "graph_concrete"), ("graph_agent", "graph"),
          ("graph_concrete", "llm_concrete"), ("graph", "llm"), ("llm_concrete", "llm")]
+# --claims <one claims.csv>: all ten configurations of the confirmatory run (protocol v2), with its contrasts
+CONFIGS_V2 = ["llm", "rag", "graph", "graph_concrete", "llm_concrete", "graph_agent", "agent_nograph", "dense_rag",
+              "graph_agent_full", "agent_full_nograph"]
+PAIRS_V2 = [("graph_agent_full", "agent_full_nograph"), ("dense_rag", "rag"), ("graph_agent_full", "graph_agent"),
+            ("agent_full_nograph", "agent_nograph")] + PAIRS + [("graph_agent", "agent_nograph")]
 VERDICTS = ["supported", "contradicted", "mixed", "no_effect"]
 H_FIELDS = ["h_status", "h_level", "h_test", "h_verdict", "h_n_studies", "h_votes_for", "h_votes_against",
             "h_details"]
@@ -89,12 +94,19 @@ def main():
     ap.add_argument("--heldout", default="heldout.txt")
     ap.add_argument("--base", default="agentes_v2", help="claims.csv of the five generator configs")
     ap.add_argument("--agent", default="agentes_v3", help="claims.csv of graph_agent")
+    ap.add_argument("--claims", help="one claims.csv with every configuration (e.g. agentes_v5/claims.csv); "
+                                     "replaces --base/--agent and checks all ten configurations")
     ap.add_argument("--out", default="rq2")
     ap.add_argument("--boot", type=int, default=2000)
     ap.add_argument("--seed", type=int, default=20261127)
     a = ap.parse_args()
 
-    rows = load_claims(a.base, a.agent)
+    global CONFIGS, PAIRS
+    if a.claims:
+        CONFIGS, PAIRS = CONFIGS_V2, PAIRS_V2
+        rows = [r for r in csv.DictReader(open(a.claims, encoding="utf-8")) if r["config"] in CONFIGS]
+    else:
+        rows = load_claims(a.base, a.agent)
     print(f"{len(rows)} claims; per config: {dict(Counter(r['config'] for r in rows))}")
     todo = [r for r in rows if r["status"] == "checked"]
     print(f"{len(todo)} were checkable on the known studies (status 'checked'); only those are re-checked")
