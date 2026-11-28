@@ -1,0 +1,144 @@
+claims per configuration (file):
+  llm                    453  agentes_v5/claims.csv
+  rag                    483  agentes_v5/claims.csv
+  graph                  630  agentes_v5/claims.csv
+  graph_concrete         434  agentes_v5/claims.csv
+  llm_concrete           444  agentes_v5/claims.csv
+  graph_agent            461  agentes_v5/claims.csv
+  agent_nograph          469  agentes_v5/claims.csv
+  dense_rag              475  agentes_v5/claims.csv
+  graph_agent_full       484  agentes_v5/claims.csv
+  agent_full_nograph     461  agentes_v5/claims.csv
+
+==================== primary_direct_indirect: 29 studies with clear units, 20 questions
+
+config              units ties  agree           95% CI always+ LOSO maj units/q   agree - majority (points, 95% CI, units with a majority)
+llm                    30    1  0.833   [0.538, 1.000]   0.633    0.750    2.05   7.1 [-15.4, 34.3]
+rag                    30    0  0.767   [0.402, 1.000]   0.567    0.821    2.05   -7.1 [-51.9, 28.6]
+graph                  19    0  0.632   [0.167, 1.000]   0.526    0.842    1.20   -21.1 [-69.2, 0.0]
+graph_concrete         28    0  0.786   [0.456, 1.000]   0.500    0.741    1.75   3.7 [-21.8, 32.1]
+llm_concrete           34    1  0.735   [0.405, 1.000]   0.529    0.700    2.30   3.3 [-29.5, 35.3]
+graph_agent            31    0  0.710   [0.414, 0.972]   0.516    0.759    2.70   -6.9 [-31.6, 0.0]
+agent_nograph          38    0  0.763   [0.474, 0.973]   0.579    0.812    2.60   6.2 [-17.6, 32.0]
+dense_rag              22    0  0.864   [0.534, 1.000]   0.591    0.810    1.50   4.8 [0.0, 38.1]
+graph_agent_full       33    1  0.848   [0.596, 1.000]   0.515    0.800    2.70   3.3 [-24.1, 33.1]
+agent_full_nograph     31    1  0.806   [0.500, 1.000]   0.516    0.786    1.95   7.1 [-16.0, 33.3]
+
+PRIMARY CONTRAST graph_agent_full - agent_full_nograph (agreement, points; two-sided, alpha 0.05, not adjusted)
+  +4.2 points, 95 % CI [-15.6, 27.5], p =  0.669  ->  inconclusive
+  units per question +0.75, 95 % CI [-0.6, 2.5], p =  0.287
+
+SECONDARY CONTRASTS (Holm within agreement and within units per question)
+  difference                               agree             95% CI      p   Holm   units/q           95% CI      p   Holm
+  dense_rag - rag                           +9.7     [-19.4, +50.0]  0.630  1.000     -0.55   [-2.10, +0.75]  0.515  1.000
+  graph_agent_full - graph_agent           +13.9     [-12.9, +43.8]  0.263  0.790     +0.00   [-1.55, +1.45]  1.000  1.000
+  agent_full_nograph - agent_nograph        +4.3     [-20.0, +29.0]  0.723  1.000     -0.65   [-2.15, +0.80]  0.378  1.000
+
+v1 PAIRS RE-ANALYSED (exploratory family, Holm within it)
+  difference                               agree             95% CI      p   Holm   units/q           95% CI      p   Holm
+  graph_agent - llm_concrete                -2.6     [-35.3, +33.4]  0.759  1.000     +0.40   [-1.00, +2.05]  0.640  1.000
+  graph_agent - graph_concrete              -7.6     [-34.9, +25.0]  0.585  1.000     +0.95   [-0.30, +2.70]  0.181  1.000
+  graph_agent - graph                       +7.8     [-33.3, +54.2]  0.832  1.000     +1.50   [+0.35, +3.20]  0.002  0.013
+  graph_concrete - llm_concrete             +5.0     [-25.0, +29.0]  0.737  1.000     -0.55   [-1.65, +0.30]  0.266  1.000
+  graph - llm                              -20.2     [-71.4, +20.7]  0.467  1.000     -0.85   [-1.90, +0.10]  0.083  0.580
+  llm_concrete - llm                        -9.8     [-46.6, +19.4]  0.611  1.000     +0.25   [-0.85, +1.35]  0.611  1.000
+  graph_agent - agent_nograph               -5.3     [-36.3, +29.1]  0.710  1.000     +0.10   [-1.30, +1.70]  0.945  1.000
+  agent_nograph - llm_concrete              +2.8     [-25.6, +26.4]  0.876  1.000     +0.30   [-0.75, +1.40]  0.577  1.000
+
+==================== sensitivity_direct: 9 studies with clear units, 20 questions
+
+config              units ties  agree           95% CI always+ LOSO maj units/q   agree - majority (points, 95% CI, units with a majority)
+llm                     2    0  1.000   [1.000, 1.000]   1.000    1.000    0.10   0.0 [0.0, 0.0]
+rag                     4    0  1.000   [1.000, 1.000]   0.500    1.000    0.20   0.0 [0.0, 0.0]
+graph                   0    0    -                        -        -      0.00   None None
+graph_concrete          4    0  1.000   [1.000, 1.000]   0.000      -      0.20   None None
+llm_concrete            3    0  1.000   [1.000, 1.000]   0.667    1.000    0.15   0.0 [0.0, 0.0]
+graph_agent             2    0  0.500   [0.000, 1.000]   0.500    1.000    0.10   0.0 [0.0, 0.0]
+agent_nograph           1    0  1.000   [1.000, 1.000]   1.000    1.000    0.05   0.0 [0.0, 0.0]
+dense_rag               4    0  0.750   [0.000, 1.000]   0.750    1.000    0.20   -33.3 [-100.0, 0.0]
+graph_agent_full       10    0  1.000   [1.000, 1.000]   0.400    1.000    0.55   0.0 [0.0, 0.0]
+agent_full_nograph      8    0  1.000   [1.000, 1.000]   0.750    1.000    0.40   0.0 [0.0, 0.0]
+
+PRIMARY CONTRAST graph_agent_full - agent_full_nograph (agreement, points; two-sided, alpha 0.05, not adjusted)
+  +0.0 points, 95 % CI [0.0, 0.0], p =  1.000  ->  no effect larger than 10 points (95 % CI inside [-10, +10])
+  units per question +0.15, 95 % CI [-0.3, 0.7], p =  0.620
+
+SECONDARY CONTRASTS (Holm within agreement and within units per question)
+  difference                               agree             95% CI      p   Holm   units/q           95% CI      p   Holm
+  dense_rag - rag                          -25.0      [-66.7, +0.0]  1.000  1.000     +0.00   [-0.25, +0.30]  1.000  1.000
+  graph_agent_full - graph_agent           +50.0     [+0.0, +100.0]  0.734  1.000     +0.45   [+0.05, +1.00]  0.028  0.085
+  agent_full_nograph - agent_nograph        +0.0       [+0.0, +0.0]  1.000  1.000     +0.35   [-0.05, +0.90]  0.145  0.290
+
+v1 PAIRS RE-ANALYSED (exploratory family, Holm within it)
+  difference                               agree             95% CI      p   Holm   units/q           95% CI      p   Holm
+  graph_agent - llm_concrete               -50.0     [-100.0, +0.0]  0.734  1.000     -0.05   [-0.30, +0.00]  1.000  1.000
+  graph_agent - graph_concrete             -50.0     [-100.0, +0.0]  0.492  1.000     -0.10   [-0.65, +0.20]  1.000  1.000
+  graph_concrete - llm_concrete             +0.0       [+0.0, +0.0]  1.000  1.000     +0.05   [-0.35, +0.60]  1.000  1.000
+  llm_concrete - llm                        +0.0       [+0.0, +0.0]  1.000  1.000     +0.05   [+0.00, +0.30]  1.000  1.000
+  graph_agent - agent_nograph              -50.0      [-80.0, +0.0]  1.000  1.000     +0.05   [+0.00, +0.30]  1.000  1.000
+  agent_nograph - llm_concrete              +0.0       [+0.0, +0.0]  1.000  1.000     -0.10   [-0.40, +0.00]  0.641  1.000
+
+==================== general_all: 36 studies with clear units, 20 questions
+
+config              units ties  agree           95% CI always+ LOSO maj units/q   agree - majority (points, 95% CI, units with a majority)
+llm                    29    1  0.621   [0.375, 1.000]   0.690    0.786    1.45   -17.9 [-47.1, 0.0]
+rag                    42    1  0.810   [0.591, 1.000]   0.690    0.805    2.55   0.0 [-21.4, 19.5]
+graph                  54    0  0.759   [0.507, 0.938]   0.667    0.750    3.30   7.5 [-12.5, 36.2]
+graph_concrete         32    0  0.656   [0.318, 0.929]   0.594    0.731    1.90   -3.8 [-25.0, 0.0]
+llm_concrete           38    1  0.763   [0.486, 0.961]   0.658    0.824    1.95   -2.9 [-31.6, 20.8]
+graph_agent            51    0  0.784   [0.568, 0.953]   0.549    0.762    3.45   9.5 [-10.0, 34.4]
+agent_nograph          27    0  0.667   [0.319, 1.000]   0.741    0.800    1.50   -10.0 [-39.2, 0.0]
+dense_rag              43    5  0.814   [0.570, 1.000]   0.698    0.737    2.75   13.2 [-10.4, 38.0]
+graph_agent_full       48    0  0.833   [0.583, 1.000]   0.688    0.775    2.45   10.0 [0.0, 42.1]
+agent_full_nograph     45    0  0.800   [0.556, 1.000]   0.711    0.727    2.35   9.1 [0.0, 33.6]
+
+PRIMARY CONTRAST graph_agent_full - agent_full_nograph (agreement, points; two-sided, alpha 0.05, not adjusted)
+  +3.3 points, 95 % CI [-16.1, 22.4], p =  0.699  ->  inconclusive
+  units per question +0.10, 95 % CI [-1.35, 1.4], p =  0.867
+
+SECONDARY CONTRASTS (Holm within agreement and within units per question)
+  difference                               agree             95% CI      p   Holm   units/q           95% CI      p   Holm
+  dense_rag - rag                           +0.4     [-25.6, +23.9]  0.967  1.000     +0.20   [-1.60, +1.85]  0.912  0.998
+  graph_agent_full - graph_agent            +4.9     [-16.1, +27.9]  0.625  1.000     -1.00   [-3.20, +1.15]  0.376  0.998
+  agent_full_nograph - agent_nograph       +13.3     [-14.2, +45.9]  0.330  0.990     +0.85   [-0.65, +2.95]  0.333  0.998
+
+v1 PAIRS RE-ANALYSED (exploratory family, Holm within it)
+  difference                               agree             95% CI      p   Holm   units/q           95% CI      p   Holm
+  graph_agent - llm_concrete                +2.1     [-25.0, +30.0]  0.823  1.000     +1.50   [-0.60, +3.75]  0.183  0.913
+  graph_agent - graph_concrete             +12.8     [-18.8, +48.6]  0.472  1.000     +1.55   [-0.40, +3.75]  0.119  0.777
+  graph_agent - graph                       +2.5     [-16.5, +23.9]  0.733  1.000     +0.15   [-2.00, +2.35]  0.930  1.000
+  graph_concrete - llm_concrete            -10.7     [-44.9, +15.1]  0.525  1.000     -0.05   [-1.50, +1.20]  0.871  1.000
+  graph - llm                              +13.9     [-31.4, +42.9]  0.540  1.000     +1.85   [-0.45, +4.25]  0.111  0.777
+  llm_concrete - llm                       +14.2     [-39.6, +44.4]  0.517  1.000     +0.50   [-0.80, +2.15]  0.426  1.000
+  graph_agent - agent_nograph              +11.8     [-17.2, +46.0]  0.446  1.000     +1.95   [+0.15, +4.25]  0.035  0.283
+  agent_nograph - llm_concrete              -9.7     [-42.2, +20.7]  0.516  1.000     -0.45   [-1.95, +0.35]  0.308  1.000
+
+VERDICT SHARES OVER ALL GENERATED CLAIMS (not testable = any status other than checked)
+  config              claims    supported contradicted        mixed    no_effect      no_data not_testable
+  llm                    453        0.225        0.031        0.108        0.071        0.097        0.468
+  rag                    483        0.195        0.027        0.075        0.077        0.072        0.555
+  graph                  630        0.189        0.021        0.084        0.054        0.149        0.503
+  graph_concrete         434        0.267        0.035        0.111        0.081        0.161        0.346
+  llm_concrete           444        0.322        0.059        0.158        0.079        0.124        0.259
+  graph_agent            461        0.254        0.050        0.072        0.048        0.106        0.471
+  agent_nograph          469        0.237        0.032        0.109        0.070        0.100        0.452
+  dense_rag              475        0.196        0.034        0.107        0.023        0.072        0.568
+  graph_agent_full       484        0.205        0.025        0.074        0.062        0.107        0.527
+  agent_full_nograph     461        0.217        0.028        0.091        0.052        0.100        0.512
+
+v1 rule for comparison (directional units, every level, unweighted): llm 0.632 (57), rag 0.743 (70), graph 0.691 (68), graph_concrete 0.702 (47), llm_concrete 0.629 (70), graph_agent 0.746 (67), agent_nograph 0.712 (59), dense_rag 0.747 (71), graph_agent_full 0.794 (63), agent_full_nograph 0.743 (70)
+
+MAGNITUDE (section 6; treatment and temperature tests, direct + indirect levels, claim x study pairs)
+  config              claims unparsed  pairs  inside opp/zero med|log r|
+  llm                     67        1    226   0.159    0.350      0.783
+  rag                     32        6     60   0.233    0.300      0.889
+  graph                   19        3     46   0.370    0.457      0.646
+  graph_concrete          68        0    190   0.237    0.295      0.539
+  llm_concrete            91        3    305   0.138    0.331      0.738
+  graph_agent             29        1     63   0.365    0.191      0.662
+  agent_nograph           61        9    187   0.171    0.326      0.612
+  dense_rag               30        5     78   0.346    0.256      0.629
+  graph_agent_full        44        2     76   0.316    0.263      0.448
+  agent_full_nograph      44        1     64   0.344    0.359      0.361
+
+written: protocolo/summary.json, units_*.csv, magnitude_pairs.csv
