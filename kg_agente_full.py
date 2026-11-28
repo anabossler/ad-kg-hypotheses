@@ -140,7 +140,7 @@ class Embedder:
             return np.load(f)
         print(f"embedding {len(texts)} {label} with {self.name} (once; cached in {f})", flush=True)
         with self.lock:
-            M = self._model().encode(texts, batch_size=128, normalize_embeddings=True, show_progress_bar=True)
+            M = self._model().encode(texts, batch_size=16, normalize_embeddings=True, show_progress_bar=True)
         M = np.asarray(M, dtype=np.float32); np.save(f, M)
         return M
 
