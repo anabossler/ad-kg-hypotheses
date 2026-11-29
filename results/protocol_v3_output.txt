@@ -1,0 +1,82 @@
+claims per configuration (file):
+  llm_concrete                   444  agentes_v5/claims.csv
+  graph_agent_full               484  agentes_v5/claims.csv
+  agent_full_nograph             461  agentes_v5/claims.csv
+  llama_llm_concrete             427  agentes_llama/claims.csv
+  llama_graph_agent_full         397  agentes_llama/claims.csv
+  llama_agent_full_nograph       384  agentes_llama/claims.csv
+
+==================== primary_direct_indirect: 27 studies with clear units, 20 questions
+config                       units ties  agree           95% CI units/q
+llm_concrete                    34    1  0.735    [0.4194, 1.0]    2.30
+graph_agent_full                33    1  0.848    [0.5979, 1.0]    2.70
+agent_full_nograph              31    1  0.806       [0.5, 1.0]    1.95
+llama_llm_concrete              32    0  0.812    [0.5455, 1.0]    1.85
+llama_graph_agent_full          33    1  0.788 [0.4828, 0.9787]    2.70
+llama_agent_full_nograph        39    0  0.769 [0.5759, 0.9528]    3.15
+
+contrasts (agreement in points; units per question)
+  primary: graph within Llama                            +1.9    [-27.4, 24.6] p= 0.939  -> inconclusive   units/q -0.45 [-1.65, 0.85]
+  interaction generator x graph                          -2.3    [-40.2, 26.6] p= 0.822 Holm= 1.000   units/q -1.20 [-3.5, 0.75]
+  full pipeline with graph - model alone (Llama)         -2.5    [-38.4, 24.2] p= 0.794 Holm= 1.000   units/q +0.85 [-0.4, 2.6]
+  generator, model alone (Llama - Gemini)                +7.7    [-19.7, 45.7] p= 0.689 Holm= 1.000   units/q -0.45 [-1.6, 0.5]
+  graph within Gemini (PROTOCOL_v2 primary)              +4.2    [-15.6, 27.3] p= 0.661   units/q +0.75 [-0.55, 2.45]
+
+agreement minus database baselines on the same units (points, 95% CI)
+  llm_concrete                 majority_vt: 0.762 / 0.0 [-38.4, 36.4]   logistic: 0.594 / 12.5 [-15.1, 44.8]
+  graph_agent_full             majority_vt: 0.87 / 0.0 [-32.2, 31.9]   logistic: 0.645 / 19.4 [-9.9, 55.3]
+  agent_full_nograph           majority_vt: 0.842 / 0.0 [-40.3, 40.5]   logistic: 0.567 / 23.3 [-5.3, 58.3]
+  llama_llm_concrete           majority_vt: 0.714 / 14.3 [0.0, 54.2]   logistic: 0.677 / 12.9 [-18.2, 44.2]
+  llama_graph_agent_full       majority_vt: 0.792 / 0.0 [-22.4, 25.3]   logistic: 0.688 / 9.4 [-25.0, 44.5]
+  llama_agent_full_nograph     majority_vt: 0.767 / 3.3 [-23.4, 33.3]   logistic: 0.632 / 13.2 [-10.3, 34.3]
+
+==================== sensitivity_direct: 10 studies with clear units, 20 questions
+config                       units ties  agree           95% CI units/q
+llm_concrete                     3    0  1.000       [1.0, 1.0]    0.15
+graph_agent_full                10    0  1.000       [1.0, 1.0]    0.55
+agent_full_nograph               8    0  1.000       [1.0, 1.0]    0.40
+llama_llm_concrete               4    0  0.750       [0.0, 1.0]    0.20
+llama_graph_agent_full           6    0  0.833       [0.0, 1.0]    0.30
+llama_agent_full_nograph         6    0  1.000       [1.0, 1.0]    0.35
+
+contrasts (agreement in points; units per question)
+  primary: graph within Llama                           -16.7    [-100.0, 0.0] p= 1.000  -> inconclusive   units/q -0.05 [-0.6, 0.55]
+  interaction generator x graph                         -16.7    [-100.0, 0.0] p= 1.000 Holm= 1.000   units/q -0.20 [-0.8, 0.45]
+  full pipeline with graph - model alone (Llama)         +8.3  [-100.0, 100.0] p= 1.000 Holm= 1.000   units/q +0.10 [-0.35, 0.65]
+  generator, model alone (Llama - Gemini)               -25.0    [-100.0, 0.0] p= 0.865 Holm= 1.000   units/q +0.05 [-0.2, 0.6]
+  graph within Gemini (PROTOCOL_v2 primary)              +0.0       [0.0, 0.0] p= 1.000   units/q +0.15 [-0.3, 0.7]
+
+==================== general_all: 31 studies with clear units, 20 questions
+config                       units ties  agree           95% CI units/q
+llm_concrete                    38    1  0.763 [0.4872, 0.9615]    1.95
+graph_agent_full                48    0  0.833    [0.5714, 1.0]    2.45
+agent_full_nograph              45    0  0.800    [0.5424, 1.0]    2.35
+llama_llm_concrete              25    0  0.680    [0.2857, 1.0]    1.35
+llama_graph_agent_full          24    0  0.833    [0.5384, 1.0]    1.55
+llama_agent_full_nograph        26    1  0.846       [0.5, 1.0]    1.95
+
+contrasts (agreement in points; units per question)
+  primary: graph within Llama                            -1.3    [-27.8, 29.4] p= 0.974  -> inconclusive   units/q -0.40 [-2.2, 1.0]
+  interaction generator x graph                          -4.6    [-42.1, 34.3] p= 0.892 Holm= 1.000   units/q -0.50 [-2.7, 1.65]
+  full pipeline with graph - model alone (Llama)        +15.3    [-32.2, 58.1] p= 0.469 Holm= 1.000   units/q +0.20 [-1.2, 1.55]
+  generator, model alone (Llama - Gemini)                -8.3    [-52.4, 41.9] p= 0.759 Holm= 1.000   units/q -0.60 [-2.4, 0.85]
+  graph within Gemini (PROTOCOL_v2 primary)              +3.3    [-15.7, 23.1] p= 0.696   units/q +0.10 [-1.4, 1.4]
+
+judges ['deepseek/deepseek-chat', 'openai/gpt-4o-mini', 'qwen/qwen-2.5-72b-instruct'] (mean of judges, per-question means, paired over questions)
+  primary: graph within Llama                          specificity  -0.001 [-0.031, 0.029] p=0.9276 Holm=0.9276 q=20
+  primary: graph within Llama                          plausibility -0.043 [-0.109, 0.014] p=0.1654 Holm=0.3308 q=20
+  primary: graph within Llama                          novelty      +0.032 [-0.007, 0.069] p=0.1002 Holm=0.3006 q=20
+  interaction generator x graph                        specificity  +0.100 [0.006, 0.208] p=0.0368 Holm=0.099 q=20
+  interaction generator x graph                        plausibility -0.073 [-0.147, -0.006] p=0.033 Holm=0.099 q=20
+  interaction generator x graph                        novelty      +0.026 [-0.022, 0.072] p=0.2882 Holm=0.2882 q=20
+  full pipeline with graph - model alone (Llama)       specificity  -0.062 [-0.099, -0.031] p=0.0 Holm=0.0 q=20
+  full pipeline with graph - model alone (Llama)       plausibility -0.071 [-0.148, -0.003] p=0.039 Holm=0.078 q=20
+  full pipeline with graph - model alone (Llama)       novelty      -0.022 [-0.069, 0.024] p=0.3502 Holm=0.3502 q=20
+  generator, model alone (Llama - Gemini)              specificity  +0.002 [-0.007, 0.012] p=0.7404 Holm=0.7404 q=20
+  generator, model alone (Llama - Gemini)              plausibility -0.262 [-0.328, -0.198] p=0.0 Holm=0.0 q=20
+  generator, model alone (Llama - Gemini)              novelty      -0.029 [-0.066, 0.008] p=0.1218 Holm=0.2436 q=20
+  graph within Gemini (PROTOCOL_v2 primary)            specificity  -0.101 [-0.203, -0.012] p=0.0218 Holm=0.0654 q=20
+  graph within Gemini (PROTOCOL_v2 primary)            plausibility +0.030 [-0.013, 0.076] p=0.1716 Holm=0.3432 q=20
+  graph within Gemini (PROTOCOL_v2 primary)            novelty      +0.007 [-0.027, 0.036] p=0.6382 Holm=0.6382 q=20
+
+written: protocolo_v3/summary_v3.json

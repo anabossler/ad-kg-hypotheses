@@ -1,0 +1,749 @@
+{
+  "set": "todas",
+  "items": 900,
+  "judges": [
+    "openai/gpt-4o-mini",
+    "qwen/qwen-2.5-72b-instruct",
+    "deepseek/deepseek-chat"
+  ],
+  "calls": {
+    "openai/gpt-4o-mini": {
+      "api": 900
+    },
+    "qwen/qwen-2.5-72b-instruct": {
+      "api": 900
+    },
+    "deepseek/deepseek-chat": {
+      "api": 900
+    }
+  },
+  "usage": {
+    "openai/gpt-4o-mini": {
+      "prompt_tokens": 386164,
+      "completion_tokens": 60972,
+      "total_tokens": 447136,
+      "cost": 0.0945078,
+      "is_byok": 0
+    },
+    "qwen/qwen-2.5-72b-instruct": {
+      "prompt_tokens": 398987,
+      "completion_tokens": 64299,
+      "total_tokens": 463286,
+      "cost": 0.1693549200000001,
+      "is_byok": 0
+    },
+    "deepseek/deepseek-chat": {
+      "prompt_tokens": 377235,
+      "completion_tokens": 56957,
+      "total_tokens": 434192,
+      "cost": 0.16383751659999984,
+      "is_byok": 0
+    }
+  },
+  "by_config": {
+    "openai/gpt-4o-mini": {
+      "llama_llm_concrete": {
+        "plausibility": 4.563,
+        "novelty": 3.03,
+        "specificity": 4.997,
+        "relevance": 5.0,
+        "useful": 1.0
+      },
+      "llama_graph_agent_full": {
+        "plausibility": 4.523,
+        "novelty": 3.027,
+        "specificity": 4.96,
+        "relevance": 4.987,
+        "useful": 0.997
+      },
+      "llama_agent_full_nograph": {
+        "plausibility": 4.553,
+        "novelty": 3.013,
+        "specificity": 4.95,
+        "relevance": 4.993,
+        "useful": 1.0
+      }
+    },
+    "qwen/qwen-2.5-72b-instruct": {
+      "llama_llm_concrete": {
+        "plausibility": 4.003,
+        "novelty": 3.027,
+        "specificity": 4.983,
+        "relevance": 4.993,
+        "useful": 1.0
+      },
+      "llama_graph_agent_full": {
+        "plausibility": 3.893,
+        "novelty": 3.037,
+        "specificity": 4.88,
+        "relevance": 4.893,
+        "useful": 0.99
+      },
+      "llama_agent_full_nograph": {
+        "plausibility": 3.957,
+        "novelty": 3.013,
+        "specificity": 4.89,
+        "relevance": 4.92,
+        "useful": 0.993
+      }
+    },
+    "deepseek/deepseek-chat": {
+      "llama_llm_concrete": {
+        "plausibility": 4.17,
+        "novelty": 2.923,
+        "specificity": 4.99,
+        "relevance": 5.0,
+        "useful": 1.0
+      },
+      "llama_graph_agent_full": {
+        "plausibility": 4.107,
+        "novelty": 2.85,
+        "specificity": 4.943,
+        "relevance": 4.797,
+        "useful": 0.987
+      },
+      "llama_agent_full_nograph": {
+        "plausibility": 4.143,
+        "novelty": 2.79,
+        "specificity": 4.947,
+        "relevance": 4.813,
+        "useful": 0.993
+      }
+    },
+    "mean_of_judges": {
+      "llama_llm_concrete": {
+        "plausibility": 4.246,
+        "novelty": 2.993,
+        "specificity": 4.99,
+        "relevance": 4.998,
+        "useful": 1.0
+      },
+      "llama_graph_agent_full": {
+        "plausibility": 4.174,
+        "novelty": 2.971,
+        "specificity": 4.928,
+        "relevance": 4.892,
+        "useful": 0.991
+      },
+      "llama_agent_full_nograph": {
+        "plausibility": 4.218,
+        "novelty": 2.939,
+        "specificity": 4.929,
+        "relevance": 4.909,
+        "useful": 0.996
+      }
+    }
+  },
+  "paired": {
+    "openai/gpt-4o-mini": {
+      "llama_llm_concrete - llama_graph_agent_full": {
+        "plausibility": {
+          "diff": 0.04,
+          "ci95": [
+            -0.047,
+            0.133
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.003,
+          "ci95": [
+            -0.047,
+            0.053
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.037,
+          "ci95": [
+            0.01,
+            0.067
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.013,
+          "ci95": [
+            0.0,
+            0.04
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.003,
+          "ci95": [
+            0.0,
+            0.01
+          ],
+          "questions": 20
+        }
+      },
+      "llama_llm_concrete - llama_agent_full_nograph": {
+        "plausibility": {
+          "diff": 0.01,
+          "ci95": [
+            -0.073,
+            0.097
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.017,
+          "ci95": [
+            -0.03,
+            0.063
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.047,
+          "ci95": [
+            0.017,
+            0.097
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.007,
+          "ci95": [
+            0.0,
+            0.02
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "questions": 20
+        }
+      },
+      "llama_graph_agent_full - llama_agent_full_nograph": {
+        "plausibility": {
+          "diff": -0.03,
+          "ci95": [
+            -0.107,
+            0.043
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.013,
+          "ci95": [
+            -0.033,
+            0.06
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.01,
+          "ci95": [
+            -0.023,
+            0.043
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.007,
+          "ci95": [
+            -0.04,
+            0.02
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": -0.003,
+          "ci95": [
+            -0.01,
+            0.0
+          ],
+          "questions": 20
+        }
+      }
+    },
+    "qwen/qwen-2.5-72b-instruct": {
+      "llama_llm_concrete - llama_graph_agent_full": {
+        "plausibility": {
+          "diff": 0.11,
+          "ci95": [
+            0.04,
+            0.183
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": -0.01,
+          "ci95": [
+            -0.053,
+            0.033
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.103,
+          "ci95": [
+            0.053,
+            0.163
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.1,
+          "ci95": [
+            0.043,
+            0.16
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.01,
+          "ci95": [
+            0.0,
+            0.02
+          ],
+          "questions": 20
+        }
+      },
+      "llama_llm_concrete - llama_agent_full_nograph": {
+        "plausibility": {
+          "diff": 0.047,
+          "ci95": [
+            -0.007,
+            0.097
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.013,
+          "ci95": [
+            -0.007,
+            0.033
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.093,
+          "ci95": [
+            0.047,
+            0.15
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.073,
+          "ci95": [
+            0.027,
+            0.123
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.007,
+          "ci95": [
+            0.0,
+            0.017
+          ],
+          "questions": 20
+        }
+      },
+      "llama_graph_agent_full - llama_agent_full_nograph": {
+        "plausibility": {
+          "diff": -0.063,
+          "ci95": [
+            -0.123,
+            -0.003
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.023,
+          "ci95": [
+            -0.027,
+            0.07
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.01,
+          "ci95": [
+            -0.053,
+            0.033
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.027,
+          "ci95": [
+            -0.09,
+            0.04
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": -0.003,
+          "ci95": [
+            -0.017,
+            0.01
+          ],
+          "questions": 20
+        }
+      }
+    },
+    "deepseek/deepseek-chat": {
+      "llama_llm_concrete - llama_graph_agent_full": {
+        "plausibility": {
+          "diff": 0.063,
+          "ci95": [
+            -0.037,
+            0.173
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.073,
+          "ci95": [
+            -0.0,
+            0.153
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.047,
+          "ci95": [
+            0.02,
+            0.077
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.203,
+          "ci95": [
+            0.1,
+            0.323
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.013,
+          "ci95": [
+            0.0,
+            0.03
+          ],
+          "questions": 20
+        }
+      },
+      "llama_llm_concrete - llama_agent_full_nograph": {
+        "plausibility": {
+          "diff": 0.027,
+          "ci95": [
+            -0.063,
+            0.107
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.133,
+          "ci95": [
+            0.077,
+            0.19
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.043,
+          "ci95": [
+            0.01,
+            0.08
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.187,
+          "ci95": [
+            0.103,
+            0.281
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.007,
+          "ci95": [
+            0.0,
+            0.017
+          ],
+          "questions": 20
+        }
+      },
+      "llama_graph_agent_full - llama_agent_full_nograph": {
+        "plausibility": {
+          "diff": -0.037,
+          "ci95": [
+            -0.127,
+            0.043
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.06,
+          "ci95": [
+            0.01,
+            0.113
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.003,
+          "ci95": [
+            -0.027,
+            0.02
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.016,
+          "ci95": [
+            -0.103,
+            0.064
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": -0.007,
+          "ci95": [
+            -0.023,
+            0.007
+          ],
+          "questions": 20
+        }
+      }
+    },
+    "mean_of_judges": {
+      "llama_llm_concrete - llama_graph_agent_full": {
+        "plausibility": {
+          "diff": 0.071,
+          "ci95": [
+            0.004,
+            0.146
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.022,
+          "ci95": [
+            -0.024,
+            0.07
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.062,
+          "ci95": [
+            0.03,
+            0.1
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.106,
+          "ci95": [
+            0.054,
+            0.166
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.009,
+          "ci95": [
+            0.002,
+            0.018
+          ],
+          "questions": 20
+        }
+      },
+      "llama_llm_concrete - llama_agent_full_nograph": {
+        "plausibility": {
+          "diff": 0.028,
+          "ci95": [
+            -0.024,
+            0.079
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.054,
+          "ci95": [
+            0.024,
+            0.087
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": 0.061,
+          "ci95": [
+            0.027,
+            0.104
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": 0.089,
+          "ci95": [
+            0.048,
+            0.137
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": 0.004,
+          "ci95": [
+            0.0,
+            0.01
+          ],
+          "questions": 20
+        }
+      },
+      "llama_graph_agent_full - llama_agent_full_nograph": {
+        "plausibility": {
+          "diff": -0.043,
+          "ci95": [
+            -0.111,
+            0.014
+          ],
+          "questions": 20
+        },
+        "novelty": {
+          "diff": 0.032,
+          "ci95": [
+            -0.006,
+            0.07
+          ],
+          "questions": 20
+        },
+        "specificity": {
+          "diff": -0.001,
+          "ci95": [
+            -0.03,
+            0.03
+          ],
+          "questions": 20
+        },
+        "relevance": {
+          "diff": -0.017,
+          "ci95": [
+            -0.07,
+            0.036
+          ],
+          "questions": 20
+        },
+        "useful": {
+          "diff": -0.004,
+          "ci95": [
+            -0.014,
+            0.004
+          ],
+          "questions": 20
+        }
+      }
+    }
+  },
+  "agreement": {
+    "openai/gpt-4o-mini vs qwen/qwen-2.5-72b-instruct": {
+      "plausibility": {
+        "spearman": 0.371,
+        "n": 900,
+        "within_1": 0.991,
+        "exact": 0.407
+      },
+      "novelty": {
+        "spearman": 0.454,
+        "n": 900,
+        "within_1": 0.999,
+        "exact": 0.934
+      },
+      "specificity": {
+        "spearman": 0.466,
+        "n": 900,
+        "within_1": 0.998,
+        "exact": 0.938
+      },
+      "relevance": {
+        "spearman": 0.222,
+        "n": 900,
+        "within_1": 0.992,
+        "exact": 0.954
+      },
+      "useful": {
+        "spearman": 0.446,
+        "n": 900,
+        "within_1": 1.0,
+        "exact": 0.996
+      }
+    },
+    "openai/gpt-4o-mini vs deepseek/deepseek-chat": {
+      "plausibility": {
+        "spearman": 0.444,
+        "n": 900,
+        "within_1": 0.988,
+        "exact": 0.551
+      },
+      "novelty": {
+        "spearman": 0.367,
+        "n": 900,
+        "within_1": 1.0,
+        "exact": 0.789
+      },
+      "specificity": {
+        "spearman": 0.572,
+        "n": 900,
+        "within_1": 1.0,
+        "exact": 0.969
+      },
+      "relevance": {
+        "spearman": 0.186,
+        "n": 898,
+        "within_1": 0.961,
+        "exact": 0.932
+      },
+      "useful": {
+        "spearman": 0.407,
+        "n": 900,
+        "within_1": 1.0,
+        "exact": 0.994
+      }
+    },
+    "qwen/qwen-2.5-72b-instruct vs deepseek/deepseek-chat": {
+      "plausibility": {
+        "spearman": 0.517,
+        "n": 900,
+        "within_1": 0.998,
+        "exact": 0.734
+      },
+      "novelty": {
+        "spearman": 0.401,
+        "n": 900,
+        "within_1": 1.0,
+        "exact": 0.796
+      },
+      "specificity": {
+        "spearman": 0.507,
+        "n": 900,
+        "within_1": 0.999,
+        "exact": 0.939
+      },
+      "relevance": {
+        "spearman": 0.552,
+        "n": 898,
+        "within_1": 0.976,
+        "exact": 0.925
+      },
+      "useful": {
+        "spearman": 0.361,
+        "n": 900,
+        "within_1": 1.0,
+        "exact": 0.992
+      }
+    }
+  }
+}

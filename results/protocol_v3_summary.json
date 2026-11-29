@@ -1,0 +1,786 @@
+{
+ "protocol": "PROTOCOL_v3.md",
+ "files": {
+  "llama_graph_agent_full": "agentes_llama/claims.csv",
+  "llama_llm_concrete": "agentes_llama/claims.csv",
+  "llama_agent_full_nograph": "agentes_llama/claims.csv",
+  "llm_concrete": "agentes_v5/claims.csv",
+  "agent_full_nograph": "agentes_v5/claims.csv",
+  "graph_agent_full": "agentes_v5/claims.csv"
+ },
+ "configs": [
+  "llm_concrete",
+  "graph_agent_full",
+  "agent_full_nograph",
+  "llama_llm_concrete",
+  "llama_graph_agent_full",
+  "llama_agent_full_nograph"
+ ],
+ "alpha": 0.1,
+ "boot": 10000,
+ "seed": 20261129,
+ "level_sets": {
+  "primary_direct_indirect": {
+   "studies": 27,
+   "configs": {
+    "llm_concrete": {
+     "units_decided": 34,
+     "ties_dropped": 1,
+     "agree": 0.735,
+     "agree_ci95": [
+      0.4194,
+      1.0
+     ],
+     "units_per_question": 2.3
+    },
+    "graph_agent_full": {
+     "units_decided": 33,
+     "ties_dropped": 1,
+     "agree": 0.848,
+     "agree_ci95": [
+      0.5979,
+      1.0
+     ],
+     "units_per_question": 2.7
+    },
+    "agent_full_nograph": {
+     "units_decided": 31,
+     "ties_dropped": 1,
+     "agree": 0.806,
+     "agree_ci95": [
+      0.5,
+      1.0
+     ],
+     "units_per_question": 1.95
+    },
+    "llama_llm_concrete": {
+     "units_decided": 32,
+     "ties_dropped": 0,
+     "agree": 0.812,
+     "agree_ci95": [
+      0.5455,
+      1.0
+     ],
+     "units_per_question": 1.85
+    },
+    "llama_graph_agent_full": {
+     "units_decided": 33,
+     "ties_dropped": 1,
+     "agree": 0.788,
+     "agree_ci95": [
+      0.4828,
+      0.9787
+     ],
+     "units_per_question": 2.7
+    },
+    "llama_agent_full_nograph": {
+     "units_decided": 39,
+     "ties_dropped": 0,
+     "agree": 0.769,
+     "agree_ci95": [
+      0.5759,
+      0.9528
+     ],
+     "units_per_question": 3.15
+    }
+   },
+   "contrasts": {
+    "primary: graph within Llama": {
+     "terms": "+llama_graph_agent_full -llama_agent_full_nograph",
+     "agreement": 1.9,
+     "agreement_ci95": [
+      -27.4,
+      24.6
+     ],
+     "p_agreement": 0.939,
+     "units_per_question": -0.45,
+     "units_per_question_ci95": [
+      -1.65,
+      0.85
+     ],
+     "p_units": 0.5414,
+     "interpretation": "inconclusive"
+    },
+    "interaction generator x graph": {
+     "terms": "+llama_graph_agent_full -llama_agent_full_nograph -graph_agent_full +agent_full_nograph",
+     "agreement": -2.3,
+     "agreement_ci95": [
+      -40.2,
+      26.6
+     ],
+     "p_agreement": 0.8219643928785757,
+     "units_per_question": -1.2,
+     "units_per_question_ci95": [
+      -3.5,
+      0.75
+     ],
+     "p_units": 0.2484,
+     "holm_agreement": 1.0,
+     "holm_units": 0.5856
+    },
+    "full pipeline with graph - model alone (Llama)": {
+     "terms": "+llama_graph_agent_full -llama_llm_concrete",
+     "agreement": -2.5,
+     "agreement_ci95": [
+      -38.4,
+      24.2
+     ],
+     "p_agreement": 0.7938,
+     "units_per_question": 0.85,
+     "units_per_question_ci95": [
+      -0.4,
+      2.6
+     ],
+     "p_units": 0.1952,
+     "holm_agreement": 1.0,
+     "holm_units": 0.5856
+    },
+    "generator, model alone (Llama - Gemini)": {
+     "terms": "+llama_llm_concrete -llm_concrete",
+     "agreement": 7.7,
+     "agreement_ci95": [
+      -19.7,
+      45.7
+     ],
+     "p_agreement": 0.6894,
+     "units_per_question": -0.45,
+     "units_per_question_ci95": [
+      -1.6,
+      0.5
+     ],
+     "p_units": 0.3916,
+     "holm_agreement": 1.0,
+     "holm_units": 0.5856
+    },
+    "graph within Gemini (PROTOCOL_v2 primary)": {
+     "terms": "+graph_agent_full -agent_full_nograph",
+     "agreement": 4.2,
+     "agreement_ci95": [
+      -15.6,
+      27.3
+     ],
+     "p_agreement": 0.6607321464292859,
+     "units_per_question": 0.75,
+     "units_per_question_ci95": [
+      -0.55,
+      2.45
+     ],
+     "p_units": 0.2724
+    }
+   },
+   "baselines": {
+    "llm_concrete": {
+     "majority_vt": {
+      "baseline": 0.762,
+      "diff_points": 0.0,
+      "diff_ci95": [
+       -38.4,
+       36.4
+      ]
+     },
+     "logistic": {
+      "baseline": 0.594,
+      "diff_points": 12.5,
+      "diff_ci95": [
+       -15.1,
+       44.8
+      ]
+     }
+    },
+    "graph_agent_full": {
+     "majority_vt": {
+      "baseline": 0.87,
+      "diff_points": 0.0,
+      "diff_ci95": [
+       -32.2,
+       31.9
+      ]
+     },
+     "logistic": {
+      "baseline": 0.645,
+      "diff_points": 19.4,
+      "diff_ci95": [
+       -9.9,
+       55.3
+      ]
+     }
+    },
+    "agent_full_nograph": {
+     "majority_vt": {
+      "baseline": 0.842,
+      "diff_points": 0.0,
+      "diff_ci95": [
+       -40.3,
+       40.5
+      ]
+     },
+     "logistic": {
+      "baseline": 0.567,
+      "diff_points": 23.3,
+      "diff_ci95": [
+       -5.3,
+       58.3
+      ]
+     }
+    },
+    "llama_llm_concrete": {
+     "majority_vt": {
+      "baseline": 0.714,
+      "diff_points": 14.3,
+      "diff_ci95": [
+       0.0,
+       54.2
+      ]
+     },
+     "logistic": {
+      "baseline": 0.677,
+      "diff_points": 12.9,
+      "diff_ci95": [
+       -18.2,
+       44.2
+      ]
+     }
+    },
+    "llama_graph_agent_full": {
+     "majority_vt": {
+      "baseline": 0.792,
+      "diff_points": 0.0,
+      "diff_ci95": [
+       -22.4,
+       25.3
+      ]
+     },
+     "logistic": {
+      "baseline": 0.688,
+      "diff_points": 9.4,
+      "diff_ci95": [
+       -25.0,
+       44.5
+      ]
+     }
+    },
+    "llama_agent_full_nograph": {
+     "majority_vt": {
+      "baseline": 0.767,
+      "diff_points": 3.3,
+      "diff_ci95": [
+       -23.4,
+       33.3
+      ]
+     },
+     "logistic": {
+      "baseline": 0.632,
+      "diff_points": 13.2,
+      "diff_ci95": [
+       -10.3,
+       34.3
+      ]
+     }
+    }
+   }
+  },
+  "sensitivity_direct": {
+   "studies": 10,
+   "configs": {
+    "llm_concrete": {
+     "units_decided": 3,
+     "ties_dropped": 0,
+     "agree": 1.0,
+     "agree_ci95": [
+      1.0,
+      1.0
+     ],
+     "units_per_question": 0.15
+    },
+    "graph_agent_full": {
+     "units_decided": 10,
+     "ties_dropped": 0,
+     "agree": 1.0,
+     "agree_ci95": [
+      1.0,
+      1.0
+     ],
+     "units_per_question": 0.55
+    },
+    "agent_full_nograph": {
+     "units_decided": 8,
+     "ties_dropped": 0,
+     "agree": 1.0,
+     "agree_ci95": [
+      1.0,
+      1.0
+     ],
+     "units_per_question": 0.4
+    },
+    "llama_llm_concrete": {
+     "units_decided": 4,
+     "ties_dropped": 0,
+     "agree": 0.75,
+     "agree_ci95": [
+      0.0,
+      1.0
+     ],
+     "units_per_question": 0.2
+    },
+    "llama_graph_agent_full": {
+     "units_decided": 6,
+     "ties_dropped": 0,
+     "agree": 0.833,
+     "agree_ci95": [
+      0.0,
+      1.0
+     ],
+     "units_per_question": 0.3
+    },
+    "llama_agent_full_nograph": {
+     "units_decided": 6,
+     "ties_dropped": 0,
+     "agree": 1.0,
+     "agree_ci95": [
+      1.0,
+      1.0
+     ],
+     "units_per_question": 0.35
+    }
+   },
+   "contrasts": {
+    "primary: graph within Llama": {
+     "terms": "+llama_graph_agent_full -llama_agent_full_nograph",
+     "agreement": -16.7,
+     "agreement_ci95": [
+      -100.0,
+      0.0
+     ],
+     "p_agreement": 1.0,
+     "units_per_question": -0.05,
+     "units_per_question_ci95": [
+      -0.6,
+      0.55
+     ],
+     "p_units": 0.8954,
+     "interpretation": "inconclusive"
+    },
+    "interaction generator x graph": {
+     "terms": "+llama_graph_agent_full -llama_agent_full_nograph -graph_agent_full +agent_full_nograph",
+     "agreement": -16.7,
+     "agreement_ci95": [
+      -100.0,
+      0.0
+     ],
+     "p_agreement": 1.0,
+     "units_per_question": -0.2,
+     "units_per_question_ci95": [
+      -0.8,
+      0.45
+     ],
+     "p_units": 0.4958,
+     "holm_agreement": 1.0,
+     "holm_units": 1.0
+    },
+    "full pipeline with graph - model alone (Llama)": {
+     "terms": "+llama_graph_agent_full -llama_llm_concrete",
+     "agreement": 8.3,
+     "agreement_ci95": [
+      -100.0,
+      100.0
+     ],
+     "p_agreement": 1.0,
+     "units_per_question": 0.1,
+     "units_per_question_ci95": [
+      -0.35,
+      0.65
+     ],
+     "p_units": 0.7932,
+     "holm_agreement": 1.0,
+     "holm_units": 1.0
+    },
+    "generator, model alone (Llama - Gemini)": {
+     "terms": "+llama_llm_concrete -llm_concrete",
+     "agreement": -25.0,
+     "agreement_ci95": [
+      -100.0,
+      0.0
+     ],
+     "p_agreement": 0.864996614759648,
+     "units_per_question": 0.05,
+     "units_per_question_ci95": [
+      -0.2,
+      0.6
+     ],
+     "p_units": 1.0,
+     "holm_agreement": 1.0,
+     "holm_units": 1.0
+    },
+    "graph within Gemini (PROTOCOL_v2 primary)": {
+     "terms": "+graph_agent_full -agent_full_nograph",
+     "agreement": 0.0,
+     "agreement_ci95": [
+      0.0,
+      0.0
+     ],
+     "p_agreement": 1.0,
+     "units_per_question": 0.15,
+     "units_per_question_ci95": [
+      -0.3,
+      0.7
+     ],
+     "p_units": 0.6212
+    }
+   }
+  },
+  "general_all": {
+   "studies": 31,
+   "configs": {
+    "llm_concrete": {
+     "units_decided": 38,
+     "ties_dropped": 1,
+     "agree": 0.763,
+     "agree_ci95": [
+      0.4872,
+      0.9615
+     ],
+     "units_per_question": 1.95
+    },
+    "graph_agent_full": {
+     "units_decided": 48,
+     "ties_dropped": 0,
+     "agree": 0.833,
+     "agree_ci95": [
+      0.5714,
+      1.0
+     ],
+     "units_per_question": 2.45
+    },
+    "agent_full_nograph": {
+     "units_decided": 45,
+     "ties_dropped": 0,
+     "agree": 0.8,
+     "agree_ci95": [
+      0.5424,
+      1.0
+     ],
+     "units_per_question": 2.35
+    },
+    "llama_llm_concrete": {
+     "units_decided": 25,
+     "ties_dropped": 0,
+     "agree": 0.68,
+     "agree_ci95": [
+      0.2857,
+      1.0
+     ],
+     "units_per_question": 1.35
+    },
+    "llama_graph_agent_full": {
+     "units_decided": 24,
+     "ties_dropped": 0,
+     "agree": 0.833,
+     "agree_ci95": [
+      0.5384,
+      1.0
+     ],
+     "units_per_question": 1.55
+    },
+    "llama_agent_full_nograph": {
+     "units_decided": 26,
+     "ties_dropped": 1,
+     "agree": 0.846,
+     "agree_ci95": [
+      0.5,
+      1.0
+     ],
+     "units_per_question": 1.95
+    }
+   },
+   "contrasts": {
+    "primary: graph within Llama": {
+     "terms": "+llama_graph_agent_full -llama_agent_full_nograph",
+     "agreement": -1.3,
+     "agreement_ci95": [
+      -27.8,
+      29.4
+     ],
+     "p_agreement": 0.9738921676502951,
+     "units_per_question": -0.4,
+     "units_per_question_ci95": [
+      -2.2,
+      1.0
+     ],
+     "p_units": 0.6068,
+     "interpretation": "inconclusive"
+    },
+    "interaction generator x graph": {
+     "terms": "+llama_graph_agent_full -llama_agent_full_nograph -graph_agent_full +agent_full_nograph",
+     "agreement": -4.6,
+     "agreement_ci95": [
+      -42.1,
+      34.3
+     ],
+     "p_agreement": 0.8924677403220966,
+     "units_per_question": -0.5,
+     "units_per_question_ci95": [
+      -2.7,
+      1.65
+     ],
+     "p_units": 0.5964,
+     "holm_agreement": 1.0,
+     "holm_units": 1.0
+    },
+    "full pipeline with graph - model alone (Llama)": {
+     "terms": "+llama_graph_agent_full -llama_llm_concrete",
+     "agreement": 15.3,
+     "agreement_ci95": [
+      -32.2,
+      58.1
+     ],
+     "p_agreement": 0.4685840264555567,
+     "units_per_question": 0.2,
+     "units_per_question_ci95": [
+      -1.2,
+      1.55
+     ],
+     "p_units": 0.8644,
+     "holm_agreement": 1.0,
+     "holm_units": 1.0
+    },
+    "generator, model alone (Llama - Gemini)": {
+     "terms": "+llama_llm_concrete -llm_concrete",
+     "agreement": -8.3,
+     "agreement_ci95": [
+      -52.4,
+      41.9
+     ],
+     "p_agreement": 0.7587934662791863,
+     "units_per_question": -0.6,
+     "units_per_question_ci95": [
+      -2.4,
+      0.85
+     ],
+     "p_units": 0.4108,
+     "holm_agreement": 1.0,
+     "holm_units": 1.0
+    },
+    "graph within Gemini (PROTOCOL_v2 primary)": {
+     "terms": "+graph_agent_full -agent_full_nograph",
+     "agreement": 3.3,
+     "agreement_ci95": [
+      -15.7,
+      23.1
+     ],
+     "p_agreement": 0.696,
+     "units_per_question": 0.1,
+     "units_per_question_ci95": [
+      -1.4,
+      1.4
+     ],
+     "p_units": 0.8826
+    }
+   }
+  }
+ },
+ "judges": {
+  "judges": [
+   "deepseek/deepseek-chat",
+   "openai/gpt-4o-mini",
+   "qwen/qwen-2.5-72b-instruct"
+  ],
+  "files": [
+   "agentes_v5/juez/scores.csv",
+   "agentes_llama/juez/scores.csv"
+  ],
+  "contrasts": {
+   "primary: graph within Llama": {
+    "specificity": {
+     "diff": -0.001,
+     "ci95": [
+      -0.031,
+      0.029
+     ],
+     "p": 0.9276,
+     "questions": 20,
+     "holm": 0.9276
+    },
+    "plausibility": {
+     "diff": -0.043,
+     "ci95": [
+      -0.109,
+      0.014
+     ],
+     "p": 0.1654,
+     "questions": 20,
+     "holm": 0.3308
+    },
+    "novelty": {
+     "diff": 0.032,
+     "ci95": [
+      -0.007,
+      0.069
+     ],
+     "p": 0.1002,
+     "questions": 20,
+     "holm": 0.3006
+    }
+   },
+   "interaction generator x graph": {
+    "specificity": {
+     "diff": 0.1,
+     "ci95": [
+      0.006,
+      0.208
+     ],
+     "p": 0.0368,
+     "questions": 20,
+     "holm": 0.099
+    },
+    "plausibility": {
+     "diff": -0.073,
+     "ci95": [
+      -0.147,
+      -0.006
+     ],
+     "p": 0.033,
+     "questions": 20,
+     "holm": 0.099
+    },
+    "novelty": {
+     "diff": 0.026,
+     "ci95": [
+      -0.022,
+      0.072
+     ],
+     "p": 0.2882,
+     "questions": 20,
+     "holm": 0.2882
+    }
+   },
+   "full pipeline with graph - model alone (Llama)": {
+    "specificity": {
+     "diff": -0.062,
+     "ci95": [
+      -0.099,
+      -0.031
+     ],
+     "p": 0.0,
+     "questions": 20,
+     "holm": 0.0
+    },
+    "plausibility": {
+     "diff": -0.071,
+     "ci95": [
+      -0.148,
+      -0.003
+     ],
+     "p": 0.039,
+     "questions": 20,
+     "holm": 0.078
+    },
+    "novelty": {
+     "diff": -0.022,
+     "ci95": [
+      -0.069,
+      0.024
+     ],
+     "p": 0.3502,
+     "questions": 20,
+     "holm": 0.3502
+    }
+   },
+   "generator, model alone (Llama - Gemini)": {
+    "specificity": {
+     "diff": 0.002,
+     "ci95": [
+      -0.007,
+      0.012
+     ],
+     "p": 0.7404,
+     "questions": 20,
+     "holm": 0.7404
+    },
+    "plausibility": {
+     "diff": -0.262,
+     "ci95": [
+      -0.328,
+      -0.198
+     ],
+     "p": 0.0,
+     "questions": 20,
+     "holm": 0.0
+    },
+    "novelty": {
+     "diff": -0.029,
+     "ci95": [
+      -0.066,
+      0.008
+     ],
+     "p": 0.1218,
+     "questions": 20,
+     "holm": 0.2436
+    }
+   },
+   "graph within Gemini (PROTOCOL_v2 primary)": {
+    "specificity": {
+     "diff": -0.101,
+     "ci95": [
+      -0.203,
+      -0.012
+     ],
+     "p": 0.0218,
+     "questions": 20,
+     "holm": 0.0654
+    },
+    "plausibility": {
+     "diff": 0.03,
+     "ci95": [
+      -0.013,
+      0.076
+     ],
+     "p": 0.1716,
+     "questions": 20,
+     "holm": 0.3432
+    },
+    "novelty": {
+     "diff": 0.007,
+     "ci95": [
+      -0.027,
+      0.036
+     ],
+     "p": 0.6382,
+     "questions": 20,
+     "holm": 0.6382
+    }
+   }
+  },
+  "means": {
+   "llm_concrete": {
+    "specificity": 4.988,
+    "plausibility": 4.508,
+    "novelty": 3.022
+   },
+   "graph_agent_full": {
+    "specificity": 4.149,
+    "plausibility": 4.574,
+    "novelty": 3.022
+   },
+   "agent_full_nograph": {
+    "specificity": 4.25,
+    "plausibility": 4.544,
+    "novelty": 3.016
+   },
+   "llama_llm_concrete": {
+    "specificity": 4.99,
+    "plausibility": 4.246,
+    "novelty": 2.993
+   },
+   "llama_graph_agent_full": {
+    "specificity": 4.928,
+    "plausibility": 4.174,
+    "novelty": 2.971
+   },
+   "llama_agent_full_nograph": {
+    "specificity": 4.929,
+    "plausibility": 4.218,
+    "novelty": 2.939
+   }
+  }
+ }
+}

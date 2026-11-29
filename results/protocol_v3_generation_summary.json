@@ -1,0 +1,90 @@
+{
+  "protocol": "PROTOCOL_v3.md",
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "extract_model": "google/gemini-2.5-flash",
+  "temperature": 0.7,
+  "questions": 20,
+  "runs": 5,
+  "configs": [
+    "llama_llm_concrete",
+    "llama_graph_agent_full",
+    "llama_agent_full_nograph"
+  ],
+  "tasks": 300,
+  "done": 300,
+  "failed": [],
+  "stopped": null,
+  "spent_usd": 0.0969,
+  "cost_estimated_from_tokens": 0,
+  "json_retries": {
+    "meta-llama/llama-3.3-70b-instruct": 3,
+    "google/gemini-2.5-flash": 0
+  },
+  "calls": {
+    "meta-llama/llama-3.3-70b-instruct": {
+      "cached": 856,
+      "api": 44
+    },
+    "google/gemini-2.5-flash": {
+      "cached": 276,
+      "api": 24
+    }
+  },
+  "usage": {
+    "meta-llama/llama-3.3-70b-instruct": {
+      "prompt_tokens": 118953,
+      "completion_tokens": 18205,
+      "total_tokens": 137158,
+      "cost": 0.060648114999999996,
+      "is_byok": 0
+    },
+    "google/gemini-2.5-flash": {
+      "prompt_tokens": 21030,
+      "completion_tokens": 11973,
+      "total_tokens": 33003,
+      "cost": 0.036241499999999996,
+      "is_byok": 0
+    }
+  },
+  "by_config": {
+    "llama_agent_full_nograph": {
+      "tasks": 100,
+      "hypotheses": 300,
+      "claims": 384,
+      "checkable": 291,
+      "verdicts": {
+        "mixed": 52,
+        "no_effect": 20,
+        "supported": 130,
+        "no_data": 68,
+        "contradicted": 21
+      }
+    },
+    "llama_graph_agent_full": {
+      "tasks": 100,
+      "hypotheses": 300,
+      "claims": 397,
+      "checkable": 252,
+      "verdicts": {
+        "no_data": 66,
+        "mixed": 56,
+        "no_effect": 24,
+        "supported": 97,
+        "contradicted": 9
+      }
+    },
+    "llama_llm_concrete": {
+      "tasks": 100,
+      "hypotheses": 300,
+      "claims": 427,
+      "checkable": 311,
+      "verdicts": {
+        "mixed": 48,
+        "no_data": 71,
+        "supported": 153,
+        "no_effect": 23,
+        "contradicted": 16
+      }
+    }
+  }
+}
