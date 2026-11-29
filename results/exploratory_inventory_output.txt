@@ -1,0 +1,44 @@
+
+===== known studies: 146 studies, 1298 records
+
+  level all (pooled substrates): 590 comparisons from 72 studies (median 4 per study, max 40)
+    treatment       37 comparisons,   17 studies
+    temperature     19 comparisons,    9 studies
+    correlation    534 comparisons,   57 studies
+    by outcome: bmp_ultimate_ml_g_vs 238, bmp_rmax_ml_g_vs_d 81, biodegradability_apparent 76, ch4_content_pct 61, vs_removal_pct 59, bmp_lag_days 49, cod_removal_pct 26
+    most frequent: correlation: vs_pct 81; correlation: cn_ratio 58; correlation: lignin_pct 48; correlation: C_pct 48; correlation: N_pct 46; correlation: protein_pct 46; correlation: cellulose_pct 41; correlation: hemicellulose_pct 41; correlation: carbohydrate_pct 33; correlation: lipid_pct 28; correlation: isr 22; correlation: olr 17; correlation: hrt_days 14; temperature: thermophilic vs mesophilic 13; treatment: thermal 13
+
+  level class: 514 comparisons from 63 studies (median 4 per study, max 48)
+    treatment       38 comparisons,   17 studies
+    temperature     22 comparisons,    9 studies
+    correlation    454 comparisons,   47 studies
+    by outcome: bmp_ultimate_ml_g_vs 209, bmp_rmax_ml_g_vs_d 72, biodegradability_apparent 58, vs_removal_pct 57, ch4_content_pct 52, bmp_lag_days 41, cod_removal_pct 25
+
+  level substrate: 125 comparisons from 34 studies (median 3 per study, max 24)
+    treatment       20 comparisons,   10 studies
+    temperature     19 comparisons,    8 studies
+    correlation     86 comparisons,   21 studies
+    by outcome: bmp_ultimate_ml_g_vs 61, vs_removal_pct 15, cod_removal_pct 14, ch4_content_pct 12, biodegradability_apparent 11, bmp_rmax_ml_g_vs_d 7, bmp_lag_days 5
+
+===== heldout studies: 12 studies, 62 records
+
+  level all (pooled substrates): 84 comparisons from 7 studies (median 9 per study, max 35)
+    treatment        0 comparisons,    0 studies
+    temperature      3 comparisons,    1 studies
+    correlation     81 comparisons,    7 studies
+    by outcome: bmp_ultimate_ml_g_vs 28, biodegradability_apparent 17, ch4_content_pct 12, vs_removal_pct 12, bmp_rmax_ml_g_vs_d 8, bmp_lag_days 7
+    most frequent: correlation: vs_pct 10; correlation: C_pct 9; correlation: N_pct 9; correlation: carbohydrate_pct 9; correlation: cn_ratio 9; correlation: lipid_pct 9; correlation: protein_pct 9; correlation: olr 4; correlation: isr 3; temperature: psychrophilic vs mesophilic 3; correlation: hrt_days 2; correlation: temperature_c 2; correlation: cellulose_pct 2; correlation: hemicellulose_pct 2; correlation: lignin_pct 2
+
+  level class: 66 comparisons from 6 studies (median 11 per study, max 35)
+    treatment        0 comparisons,    0 studies
+    temperature      5 comparisons,    1 studies
+    correlation     61 comparisons,    6 studies
+    by outcome: bmp_ultimate_ml_g_vs 18, ch4_content_pct 13, vs_removal_pct 13, bmp_rmax_ml_g_vs_d 8, biodegradability_apparent 7, bmp_lag_days 7
+
+  level substrate: 11 comparisons from 1 studies (median 11 per study, max 11)
+    treatment        0 comparisons,    0 studies
+    temperature      5 comparisons,    1 studies
+    correlation      6 comparisons,    1 studies
+    by outcome: ch4_content_pct 5, vs_removal_pct 5, bmp_ultimate_ml_g_vs 1
+
+written: exploratorio/inventory.json (counts only)

@@ -1,0 +1,301 @@
+{
+ "known": {
+  "studies": 146,
+  "records": 1298,
+  "all (pooled substrates)": {
+   "comparisons": 590,
+   "studies": 72,
+   "by_type": {
+    "treatment": {
+     "comparisons": 37,
+     "studies": 17
+    },
+    "temperature": {
+     "comparisons": 19,
+     "studies": 9
+    },
+    "correlation": {
+     "comparisons": 534,
+     "studies": 57
+    }
+   },
+   "by_outcome": {
+    "bmp_ultimate_ml_g_vs": 238,
+    "bmp_rmax_ml_g_vs_d": 81,
+    "biodegradability_apparent": 76,
+    "ch4_content_pct": 61,
+    "vs_removal_pct": 59,
+    "bmp_lag_days": 49,
+    "cod_removal_pct": 26
+   },
+   "by_label": {
+    "correlation: vs_pct": 81,
+    "correlation: cn_ratio": 58,
+    "correlation: lignin_pct": 48,
+    "correlation: C_pct": 48,
+    "correlation: N_pct": 46,
+    "correlation: protein_pct": 46,
+    "correlation: cellulose_pct": 41,
+    "correlation: hemicellulose_pct": 41,
+    "correlation: carbohydrate_pct": 33,
+    "correlation: lipid_pct": 28,
+    "correlation: isr": 22,
+    "correlation: olr": 17,
+    "correlation: hrt_days": 14,
+    "temperature: thermophilic vs mesophilic": 13,
+    "treatment: thermal": 13,
+    "correlation: temperature_c": 11,
+    "temperature: psychrophilic vs mesophilic": 6,
+    "treatment: steam_explosion": 6,
+    "treatment: mechanical": 6,
+    "treatment: alkaline": 5,
+    "treatment: enzymatic": 3,
+    "treatment: microwave": 1,
+    "treatment: ultrasound": 1,
+    "treatment: biological": 1,
+    "treatment: acid": 1
+   },
+   "comparisons_per_study": {
+    "median": 4,
+    "max": 40
+   }
+  },
+  "class": {
+   "comparisons": 514,
+   "studies": 63,
+   "by_type": {
+    "treatment": {
+     "comparisons": 38,
+     "studies": 17
+    },
+    "temperature": {
+     "comparisons": 22,
+     "studies": 9
+    },
+    "correlation": {
+     "comparisons": 454,
+     "studies": 47
+    }
+   },
+   "by_outcome": {
+    "bmp_ultimate_ml_g_vs": 209,
+    "bmp_rmax_ml_g_vs_d": 72,
+    "biodegradability_apparent": 58,
+    "vs_removal_pct": 57,
+    "ch4_content_pct": 52,
+    "bmp_lag_days": 41,
+    "cod_removal_pct": 25
+   },
+   "by_label": {
+    "correlation: vs_pct": 64,
+    "correlation: cn_ratio": 47,
+    "correlation: lignin_pct": 45,
+    "correlation: C_pct": 39,
+    "correlation: N_pct": 39,
+    "correlation: cellulose_pct": 38,
+    "correlation: hemicellulose_pct": 38,
+    "correlation: protein_pct": 38,
+    "correlation: carbohydrate_pct": 23,
+    "correlation: isr": 20,
+    "correlation: lipid_pct": 20,
+    "correlation: olr": 17,
+    "temperature: thermophilic vs mesophilic": 16,
+    "correlation: hrt_days": 14,
+    "treatment: thermal": 13,
+    "correlation: temperature_c": 12,
+    "temperature: psychrophilic vs mesophilic": 6,
+    "treatment: steam_explosion": 6,
+    "treatment: mechanical": 6,
+    "treatment: alkaline": 5,
+    "treatment: enzymatic": 3,
+    "treatment: ultrasound": 2,
+    "treatment: microwave": 1,
+    "treatment: biological": 1,
+    "treatment: acid": 1
+   },
+   "comparisons_per_study": {
+    "median": 4,
+    "max": 48
+   }
+  },
+  "substrate": {
+   "comparisons": 125,
+   "studies": 34,
+   "by_type": {
+    "treatment": {
+     "comparisons": 20,
+     "studies": 10
+    },
+    "temperature": {
+     "comparisons": 19,
+     "studies": 8
+    },
+    "correlation": {
+     "comparisons": 86,
+     "studies": 21
+    }
+   },
+   "by_outcome": {
+    "bmp_ultimate_ml_g_vs": 61,
+    "vs_removal_pct": 15,
+    "cod_removal_pct": 14,
+    "ch4_content_pct": 12,
+    "biodegradability_apparent": 11,
+    "bmp_rmax_ml_g_vs_d": 7,
+    "bmp_lag_days": 5
+   },
+   "by_label": {
+    "correlation: isr": 18,
+    "temperature: thermophilic vs mesophilic": 16,
+    "correlation: cn_ratio": 14,
+    "correlation: temperature_c": 12,
+    "correlation: olr": 12,
+    "treatment: thermal": 11,
+    "correlation: hrt_days": 9,
+    "correlation: vs_pct": 8,
+    "correlation: C_pct": 5,
+    "correlation: N_pct": 5,
+    "temperature: psychrophilic vs mesophilic": 3,
+    "treatment: enzymatic": 3,
+    "treatment: ultrasound": 3,
+    "treatment: alkaline": 2,
+    "correlation: cellulose_pct": 1,
+    "correlation: hemicellulose_pct": 1,
+    "correlation: lignin_pct": 1,
+    "treatment: biological": 1
+   },
+   "comparisons_per_study": {
+    "median": 3,
+    "max": 24
+   }
+  }
+ },
+ "heldout": {
+  "studies": 12,
+  "records": 62,
+  "all (pooled substrates)": {
+   "comparisons": 84,
+   "studies": 7,
+   "by_type": {
+    "treatment": {
+     "comparisons": 0,
+     "studies": 0
+    },
+    "temperature": {
+     "comparisons": 3,
+     "studies": 1
+    },
+    "correlation": {
+     "comparisons": 81,
+     "studies": 7
+    }
+   },
+   "by_outcome": {
+    "bmp_ultimate_ml_g_vs": 28,
+    "biodegradability_apparent": 17,
+    "ch4_content_pct": 12,
+    "vs_removal_pct": 12,
+    "bmp_rmax_ml_g_vs_d": 8,
+    "bmp_lag_days": 7
+   },
+   "by_label": {
+    "correlation: vs_pct": 10,
+    "correlation: C_pct": 9,
+    "correlation: N_pct": 9,
+    "correlation: carbohydrate_pct": 9,
+    "correlation: cn_ratio": 9,
+    "correlation: lipid_pct": 9,
+    "correlation: protein_pct": 9,
+    "correlation: olr": 4,
+    "correlation: isr": 3,
+    "temperature: psychrophilic vs mesophilic": 3,
+    "correlation: hrt_days": 2,
+    "correlation: temperature_c": 2,
+    "correlation: cellulose_pct": 2,
+    "correlation: hemicellulose_pct": 2,
+    "correlation: lignin_pct": 2
+   },
+   "comparisons_per_study": {
+    "median": 9,
+    "max": 35
+   }
+  },
+  "class": {
+   "comparisons": 66,
+   "studies": 6,
+   "by_type": {
+    "treatment": {
+     "comparisons": 0,
+     "studies": 0
+    },
+    "temperature": {
+     "comparisons": 5,
+     "studies": 1
+    },
+    "correlation": {
+     "comparisons": 61,
+     "studies": 6
+    }
+   },
+   "by_outcome": {
+    "bmp_ultimate_ml_g_vs": 18,
+    "ch4_content_pct": 13,
+    "vs_removal_pct": 13,
+    "bmp_rmax_ml_g_vs_d": 8,
+    "biodegradability_apparent": 7,
+    "bmp_lag_days": 7
+   },
+   "by_label": {
+    "correlation: vs_pct": 8,
+    "correlation: C_pct": 7,
+    "correlation: N_pct": 7,
+    "correlation: carbohydrate_pct": 7,
+    "correlation: cn_ratio": 7,
+    "correlation: lipid_pct": 7,
+    "correlation: protein_pct": 7,
+    "temperature: psychrophilic vs mesophilic": 5,
+    "correlation: olr": 4,
+    "correlation: isr": 3,
+    "correlation: hrt_days": 2,
+    "correlation: temperature_c": 2
+   },
+   "comparisons_per_study": {
+    "median": 11,
+    "max": 35
+   }
+  },
+  "substrate": {
+   "comparisons": 11,
+   "studies": 1,
+   "by_type": {
+    "treatment": {
+     "comparisons": 0,
+     "studies": 0
+    },
+    "temperature": {
+     "comparisons": 5,
+     "studies": 1
+    },
+    "correlation": {
+     "comparisons": 6,
+     "studies": 1
+    }
+   },
+   "by_outcome": {
+    "ch4_content_pct": 5,
+    "vs_removal_pct": 5,
+    "bmp_ultimate_ml_g_vs": 1
+   },
+   "by_label": {
+    "temperature: psychrophilic vs mesophilic": 5,
+    "correlation: hrt_days": 2,
+    "correlation: olr": 2,
+    "correlation: temperature_c": 2
+   },
+   "comparisons_per_study": {
+    "median": 11,
+    "max": 11
+   }
+  }
+ }
+}
