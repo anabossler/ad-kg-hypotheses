@@ -1,0 +1,23 @@
+146 clear database comparisons (study x class) from 45 studies: {'correlation': 82, 'treatment': 32, 'temperature_regime': 32}
+
+leave-one-study-out accuracy on the database comparisons (n per type: {'all': 146, 'correlation': 82, 'treatment': 32, 'temperature_regime': 32})
+  always_plus  all 0.555  correlation 0.463  treatment 0.906  temperature_regime 0.438
+  majority_vt  all 0.493  correlation 0.415  treatment 0.844  temperature_regime 0.344
+  backoff      all 0.555  correlation 0.512  treatment 0.906  temperature_regime 0.312
+  logistic     all 0.651  correlation 0.549  treatment 0.875  temperature_regime 0.688
+
+primary units: 65 distinct, 2 without recoverable features (left out of the baseline rows)
+
+config              units  agree   majority_vt: base / agree-base (95% CI)   backoff: base / agree-base (95% CI)   logistic: base / agree-base (95% CI)
+llm                    31  0.833   0.8 / 10.0 [-20.6, 40.9]   0.733 / 10.0 [-17.2, 40.0]   0.633 / 20.0 [-12.3, 51.6]
+rag                    30  0.767   0.783 / 0.0 [-54.5, 55.2]   0.8 / -3.3 [-48.3, 45.8]   0.733 / 3.3 [-47.1, 46.2]
+graph                  19  0.632   0.923 / -30.8 [-76.2, 0.0]   0.895 / -26.3 [-72.4, 0.0]   0.684 / -5.3 [-70.0, 60.0]
+graph_concrete         28  0.786   0.842 / -5.3 [-42.9, 22.4]   0.741 / 3.7 [-27.3, 39.1]   0.556 / 22.2 [-5.3, 58.3]
+llm_concrete           35  0.735   0.762 / 0.0 [-39.8, 37.5]   0.719 / 0.0 [-28.2, 30.0]   0.594 / 12.5 [-16.4, 47.1]
+graph_agent            31  0.710   0.9 / -10.0 [-41.1, 0.0]   0.774 / -6.5 [-31.3, 18.2]   0.645 / 6.5 [-18.5, 34.5]
+agent_nograph          38  0.763   0.885 / -3.8 [-36.9, 26.3]   0.703 / 5.4 [-16.6, 30.0]   0.649 / 10.8 [-18.7, 39.7]
+dense_rag              22  0.864   0.833 / 8.3 [0.0, 55.2]   0.762 / 9.5 [-23.5, 40.0]   0.571 / 28.6 [-11.8, 66.7]
+graph_agent_full       34  0.848   0.87 / 0.0 [-31.9, 31.5]   0.774 / 6.5 [-23.9, 45.8]   0.645 / 19.4 [-10.5, 55.4]
+agent_full_nograph     32  0.806   0.842 / 0.0 [-40.0, 40.0]   0.633 / 16.7 [-14.7, 50.0]   0.567 / 23.3 [-4.6, 59.2]
+
+written: exploratorio/ml_baseline.json

@@ -1,0 +1,375 @@
+{
+ "note": "exploratory, post hoc; not part of PROTOCOL_v2",
+ "alpha": 0.1,
+ "min_n": 3,
+ "boot": 10000,
+ "seed": 20261128,
+ "db_comparisons": 146,
+ "db_studies": 45,
+ "by_type": {
+  "all": 146,
+  "correlation": 82,
+  "treatment": 32,
+  "temperature_regime": 32
+ },
+ "loso_accuracy": {
+  "always_plus": {
+   "all": 0.555,
+   "correlation": 0.463,
+   "treatment": 0.906,
+   "temperature_regime": 0.438
+  },
+  "majority_vt": {
+   "all": 0.493,
+   "correlation": 0.415,
+   "treatment": 0.844,
+   "temperature_regime": 0.344
+  },
+  "backoff": {
+   "all": 0.555,
+   "correlation": 0.512,
+   "treatment": 0.906,
+   "temperature_regime": 0.312
+  },
+  "logistic": {
+   "all": 0.651,
+   "correlation": 0.549,
+   "treatment": 0.875,
+   "temperature_regime": 0.688
+  }
+ },
+ "primary_units": 65,
+ "units_without_features": 2,
+ "configs": {
+  "llm": {
+   "agree": 0.833,
+   "majority_vt": {
+    "baseline": 0.8,
+    "agree_on_same_units": 0.9,
+    "diff_points": 10.0,
+    "diff_ci95": [
+     -20.6,
+     40.9
+    ],
+    "units": 20
+   },
+   "backoff": {
+    "baseline": 0.733,
+    "agree_on_same_units": 0.833,
+    "diff_points": 10.0,
+    "diff_ci95": [
+     -17.2,
+     40.0
+    ],
+    "units": 30
+   },
+   "logistic": {
+    "baseline": 0.633,
+    "agree_on_same_units": 0.833,
+    "diff_points": 20.0,
+    "diff_ci95": [
+     -12.3,
+     51.6
+    ],
+    "units": 30
+   }
+  },
+  "rag": {
+   "agree": 0.767,
+   "majority_vt": {
+    "baseline": 0.783,
+    "agree_on_same_units": 0.783,
+    "diff_points": 0.0,
+    "diff_ci95": [
+     -54.5,
+     55.2
+    ],
+    "units": 23
+   },
+   "backoff": {
+    "baseline": 0.8,
+    "agree_on_same_units": 0.767,
+    "diff_points": -3.3,
+    "diff_ci95": [
+     -48.3,
+     45.8
+    ],
+    "units": 30
+   },
+   "logistic": {
+    "baseline": 0.733,
+    "agree_on_same_units": 0.767,
+    "diff_points": 3.3,
+    "diff_ci95": [
+     -47.1,
+     46.2
+    ],
+    "units": 30
+   }
+  },
+  "graph": {
+   "agree": 0.632,
+   "majority_vt": {
+    "baseline": 0.923,
+    "agree_on_same_units": 0.615,
+    "diff_points": -30.8,
+    "diff_ci95": [
+     -76.2,
+     0.0
+    ],
+    "units": 13
+   },
+   "backoff": {
+    "baseline": 0.895,
+    "agree_on_same_units": 0.632,
+    "diff_points": -26.3,
+    "diff_ci95": [
+     -72.4,
+     0.0
+    ],
+    "units": 19
+   },
+   "logistic": {
+    "baseline": 0.684,
+    "agree_on_same_units": 0.632,
+    "diff_points": -5.3,
+    "diff_ci95": [
+     -70.0,
+     60.0
+    ],
+    "units": 19
+   }
+  },
+  "graph_concrete": {
+   "agree": 0.786,
+   "majority_vt": {
+    "baseline": 0.842,
+    "agree_on_same_units": 0.789,
+    "diff_points": -5.3,
+    "diff_ci95": [
+     -42.9,
+     22.4
+    ],
+    "units": 19
+   },
+   "backoff": {
+    "baseline": 0.741,
+    "agree_on_same_units": 0.778,
+    "diff_points": 3.7,
+    "diff_ci95": [
+     -27.3,
+     39.1
+    ],
+    "units": 27
+   },
+   "logistic": {
+    "baseline": 0.556,
+    "agree_on_same_units": 0.778,
+    "diff_points": 22.2,
+    "diff_ci95": [
+     -5.3,
+     58.3
+    ],
+    "units": 27
+   }
+  },
+  "llm_concrete": {
+   "agree": 0.735,
+   "majority_vt": {
+    "baseline": 0.762,
+    "agree_on_same_units": 0.762,
+    "diff_points": 0.0,
+    "diff_ci95": [
+     -39.8,
+     37.5
+    ],
+    "units": 21
+   },
+   "backoff": {
+    "baseline": 0.719,
+    "agree_on_same_units": 0.719,
+    "diff_points": 0.0,
+    "diff_ci95": [
+     -28.2,
+     30.0
+    ],
+    "units": 32
+   },
+   "logistic": {
+    "baseline": 0.594,
+    "agree_on_same_units": 0.719,
+    "diff_points": 12.5,
+    "diff_ci95": [
+     -16.4,
+     47.1
+    ],
+    "units": 32
+   }
+  },
+  "graph_agent": {
+   "agree": 0.71,
+   "majority_vt": {
+    "baseline": 0.9,
+    "agree_on_same_units": 0.8,
+    "diff_points": -10.0,
+    "diff_ci95": [
+     -41.1,
+     0.0
+    ],
+    "units": 20
+   },
+   "backoff": {
+    "baseline": 0.774,
+    "agree_on_same_units": 0.71,
+    "diff_points": -6.5,
+    "diff_ci95": [
+     -31.3,
+     18.2
+    ],
+    "units": 31
+   },
+   "logistic": {
+    "baseline": 0.645,
+    "agree_on_same_units": 0.71,
+    "diff_points": 6.5,
+    "diff_ci95": [
+     -18.5,
+     34.5
+    ],
+    "units": 31
+   }
+  },
+  "agent_nograph": {
+   "agree": 0.763,
+   "majority_vt": {
+    "baseline": 0.885,
+    "agree_on_same_units": 0.846,
+    "diff_points": -3.8,
+    "diff_ci95": [
+     -36.9,
+     26.3
+    ],
+    "units": 26
+   },
+   "backoff": {
+    "baseline": 0.703,
+    "agree_on_same_units": 0.757,
+    "diff_points": 5.4,
+    "diff_ci95": [
+     -16.6,
+     30.0
+    ],
+    "units": 37
+   },
+   "logistic": {
+    "baseline": 0.649,
+    "agree_on_same_units": 0.757,
+    "diff_points": 10.8,
+    "diff_ci95": [
+     -18.7,
+     39.7
+    ],
+    "units": 37
+   }
+  },
+  "dense_rag": {
+   "agree": 0.864,
+   "majority_vt": {
+    "baseline": 0.833,
+    "agree_on_same_units": 0.917,
+    "diff_points": 8.3,
+    "diff_ci95": [
+     0.0,
+     55.2
+    ],
+    "units": 12
+   },
+   "backoff": {
+    "baseline": 0.762,
+    "agree_on_same_units": 0.857,
+    "diff_points": 9.5,
+    "diff_ci95": [
+     -23.5,
+     40.0
+    ],
+    "units": 21
+   },
+   "logistic": {
+    "baseline": 0.571,
+    "agree_on_same_units": 0.857,
+    "diff_points": 28.6,
+    "diff_ci95": [
+     -11.8,
+     66.7
+    ],
+    "units": 21
+   }
+  },
+  "graph_agent_full": {
+   "agree": 0.848,
+   "majority_vt": {
+    "baseline": 0.87,
+    "agree_on_same_units": 0.87,
+    "diff_points": 0.0,
+    "diff_ci95": [
+     -31.9,
+     31.5
+    ],
+    "units": 23
+   },
+   "backoff": {
+    "baseline": 0.774,
+    "agree_on_same_units": 0.839,
+    "diff_points": 6.5,
+    "diff_ci95": [
+     -23.9,
+     45.8
+    ],
+    "units": 31
+   },
+   "logistic": {
+    "baseline": 0.645,
+    "agree_on_same_units": 0.839,
+    "diff_points": 19.4,
+    "diff_ci95": [
+     -10.5,
+     55.4
+    ],
+    "units": 31
+   }
+  },
+  "agent_full_nograph": {
+   "agree": 0.806,
+   "majority_vt": {
+    "baseline": 0.842,
+    "agree_on_same_units": 0.842,
+    "diff_points": 0.0,
+    "diff_ci95": [
+     -40.0,
+     40.0
+    ],
+    "units": 19
+   },
+   "backoff": {
+    "baseline": 0.633,
+    "agree_on_same_units": 0.8,
+    "diff_points": 16.7,
+    "diff_ci95": [
+     -14.7,
+     50.0
+    ],
+    "units": 30
+   },
+   "logistic": {
+    "baseline": 0.567,
+    "agree_on_same_units": 0.8,
+    "diff_points": 23.3,
+    "diff_ci95": [
+     -4.6,
+     59.2
+    ],
+    "units": 30
+   }
+  }
+ }
+}
