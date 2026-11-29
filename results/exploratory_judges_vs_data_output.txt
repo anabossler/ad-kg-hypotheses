@@ -1,0 +1,53 @@
+judges ['deepseek/deepseek-chat', 'openai/gpt-4o-mini', 'qwen/qwen-2.5-72b-instruct']; hypotheses scored by every judge: 3000 (left out 0); configurations ['agent_full_nograph', 'agent_nograph', 'dense_rag', 'graph', 'graph_agent', 'graph_agent_full', 'graph_concrete', 'llm', 'llm_concrete', 'rag']
+h offset 0: 2946 judged hypotheses have claims
+  agent_full_nograph  judged  300  with claims  297  agentes_v5/claims.csv
+  agent_nograph       judged  300  with claims  299  agentes_v5/claims.csv
+  dense_rag           judged  300  with claims  290  agentes_v5/claims.csv
+  graph               judged  300  with claims  288  agentes_v5/claims.csv
+  graph_agent         judged  300  with claims  297  agentes_v5/claims.csv
+  graph_agent_full    judged  300  with claims  293  agentes_v5/claims.csv
+  graph_concrete      judged  300  with claims  296  agentes_v5/claims.csv
+  llm                 judged  300  with claims  299  agentes_v5/claims.csv
+  llm_concrete        judged  300  with claims  300  agentes_v5/claims.csv
+  rag                 judged  300  with claims  287  agentes_v5/claims.csv
+  claim groups with no judged hypothesis: 0
+
+hypotheses: 3000; with a testable claim 1566; with a decided claim 1085; with a clear direct/indirect vote 643
+
+Spearman, judge criterion vs outcome (95 % CI, bootstrap over 20 questions, 2000 resamples)
+  criterion     outcome        pooled            95% CI  within config            95% CI
+  plausibility  any_testable   +0.072   [-0.072, 0.245]         +0.072   [-0.075, 0.243]   n=3000
+  plausibility  sup_share      +0.152    [0.043, 0.256]         +0.147    [0.032, 0.251]   n=1085
+  plausibility  vote_agree     +0.083   [-0.068, 0.238]         +0.084   [-0.091, 0.252]   n=643
+  novelty       any_testable   -0.115   [-0.225, 0.004]         -0.125  [-0.236, -0.006]   n=3000
+  novelty       sup_share      +0.046   [-0.072, 0.157]         +0.048    [-0.07, 0.154]   n=1085
+  novelty       vote_agree     -0.050   [-0.219, 0.121]         -0.052   [-0.206, 0.116]   n=643
+  specificity   any_testable   +0.123    [0.056, 0.194]         +0.076    [0.013, 0.141]   n=3000
+  specificity   sup_share      -0.009   [-0.103, 0.099]         +0.015   [-0.097, 0.152]   n=1085
+  specificity   vote_agree     +0.076   [-0.087, 0.222]         +0.030    [-0.094, 0.17]   n=643
+  relevance     any_testable   +0.077    [0.022, 0.142]         +0.058    [0.002, 0.122]   n=3000
+  relevance     sup_share      -0.033   [-0.107, 0.073]         -0.048   [-0.123, 0.038]   n=1085
+  relevance     vote_agree     +0.059   [-0.036, 0.137]         +0.081   [-0.029, 0.176]   n=643
+  useful        any_testable   +0.021   [-0.011, 0.052]         +0.029   [-0.026, 0.087]   n=3000
+  useful        sup_share        +nan              None           +nan              None   n=1085
+  useful        vote_agree     +0.052    [0.039, 0.094]         +0.134    [0.063, 0.256]   n=643
+
+by tertile of the judges' score (pooled; claim-weighted supported/decided, vote-weighted agreement)
+  plausibility (cuts [4.33, 4.67]): T1 n=1419 testable 0.495 sup/dec 0.816 (555) votes 0.74 (653); T2 n=786 testable 0.543 sup/dec 0.904 (366) votes 0.746 (582); T3 n=795 testable 0.548 sup/dec 0.931 (333) votes 0.842 (570)
+  specificity (cuts [4.0, 5.0]): T1 n=1311 testable 0.461 sup/dec 0.903 (453) votes 0.732 (426); T2 n=1689 testable 0.57 sup/dec 0.855 (801) votes 0.787 (1379); T3 n=0 testable None sup/dec None (0) votes None (0)
+  novelty (cuts [3.0, 3.0]): T1 n=2720 testable 0.539 sup/dec 0.866 (1177) votes 0.77 (1732); T2 n=0 testable None sup/dec None (0) votes None (0); T3 n=280 testable 0.361 sup/dec 0.974 (77) votes 0.863 (73)
+
+configuration level (judge means; claim-level supported/decided; protocol agreement, direct+indirect)
+  agent_full_nograph  plaus 4.54 novel 3.02 speci 4.25 relev 4.94 usefu 1.00  sup/dec 0.885  protocol 0.806
+  agent_nograph       plaus 4.58 novel 3.03 speci 4.81 relev 5.00 usefu 1.00  sup/dec 0.881  protocol 0.763
+  dense_rag           plaus 4.39 novel 2.97 speci 3.75 relev 4.94 usefu 1.00  sup/dec 0.853  protocol 0.864
+  graph               plaus 4.49 novel 2.96 speci 3.25 relev 4.91 usefu 1.00  sup/dec 0.902  protocol 0.632
+  graph_agent         plaus 4.44 novel 3.00 speci 4.03 relev 4.89 usefu 0.99  sup/dec 0.836  protocol 0.71
+  graph_agent_full    plaus 4.57 novel 3.02 speci 4.15 relev 4.97 usefu 1.00  sup/dec 0.892  protocol 0.848
+  graph_concrete      plaus 4.46 novel 3.01 speci 4.66 relev 4.99 usefu 1.00  sup/dec 0.885  protocol 0.786
+  llm                 plaus 4.54 novel 3.04 speci 4.80 relev 5.00 usefu 1.00  sup/dec 0.879  protocol 0.833
+  llm_concrete        plaus 4.51 novel 3.02 speci 4.99 relev 5.00 usefu 1.00  sup/dec 0.846  protocol 0.735
+  rag                 plaus 4.40 novel 3.03 speci 3.65 relev 4.90 usefu 1.00  sup/dec 0.879  protocol 0.767
+  Kendall tau over configurations: plausibility~sup_share 0.349 (n=10), plausibility~protocol_agree 0.067 (n=10), novelty~sup_share -0.095 (n=10), novelty~protocol_agree 0.182 (n=10), specificity~sup_share -0.256 (n=10), specificity~protocol_agree -0.022 (n=10), relevance~sup_share -0.073 (n=10), relevance~protocol_agree 0.116 (n=10), useful~sup_share 0.2 (n=10), useful~protocol_agree 0.188 (n=10)
+
+written: exploratorio/judges_vs_data.json, exploratorio/judges_vs_data_hypotheses.csv

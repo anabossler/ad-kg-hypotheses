@@ -1,0 +1,40 @@
+{
+ "note": "exploratory, post hoc; not part of PROTOCOL_v2",
+ "files": {
+  "graph": "agentes_v5/claims.csv",
+  "dense_rag": "agentes_v5/claims.csv",
+  "graph_agent": "agentes_v5/claims.csv",
+  "rag": "agentes_v5/claims.csv",
+  "llm": "agentes_v5/claims.csv",
+  "llm_concrete": "agentes_v5/claims.csv",
+  "graph_concrete": "agentes_v5/claims.csv",
+  "agent_full_nograph": "agentes_v5/claims.csv",
+  "graph_agent_full": "agentes_v5/claims.csv",
+  "agent_nograph": "agentes_v5/claims.csv"
+ },
+ "sample": 400,
+ "seed": 20261128,
+ "verdict_mix": {
+  "mixed": 97,
+  "supported": 266,
+  "contradicted": 37
+ },
+ "results": {
+  "selftest": {
+   "reproduced": 399,
+   "differs": 1
+  },
+  "direction": {
+   "as expected": 399
+  },
+  "substrate": {
+   "other evidence at the substrate or class level": 53,
+   "verdict changed": 50,
+   "moved to the general level": 171,
+   "verdict same": 174
+  },
+  "nonsense": {
+   "not anchored / no verdict": 399
+  }
+ }
+}

@@ -1,0 +1,8 @@
+1723 claims with a verdict on the known studies; sample 400 (seed 20261128)
+
+0. self-test: {'reproduced': 399, 'differs': 1}
+1. direction inverted: {'as expected': 399}
+2. substrate of another class: {'other evidence at the substrate or class level': 53, 'verdict changed': 50, 'moved to the general level': 171, 'verdict same': 174}
+3. factor that names nothing: {'not anchored / no verdict': 399}
+
+written: exploratorio/checker_controls.json, exploratorio/checker_controls_cases.csv

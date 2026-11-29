@@ -1,0 +1,55 @@
+65 distinct clear comparisons, 29 studies, 20 questions
+observed (no flips, 1000 resamples): primary +4.2 points, 95 % CI [-16.0, 25.8] -> inconclusive
+
+f = 0.05: 3 comparisons flipped per draw, 200 draws
+  primary contrast {'mean': 3.9, 'p2_5': -1.9, 'p97_5': 7.8}  (expected +3.8 = observed x 0.90)
+  its 95 % CI, low end {'mean': -16.6, 'p2_5': -24.4, 'p97_5': -9.2}, high end {'mean': 26.2, 'p2_5': 19.7, 'p97_5': 32.7}
+  interpretations over draws: {'inconclusive': 200}
+  if the observed data already contain errors at this rate: perfect-checker contrast +4.7, CI [-17.8, 28.7] -> inconclusive
+  config                               agree               LOSO maj       agree-maj (points)
+  llm                   0.802 [0.733, 0.867]   0.696 [0.571, 0.793]          9.3 [0.0, 19.2]
+  rag                   0.741 [0.667, 0.801]    0.738 [0.56, 0.857]       -1.6 [-14.3, 11.6]
+  graph                  0.62 [0.526, 0.684]   0.769 [0.588, 0.895]       -13.4 [-22.2, 5.9]
+  graph_concrete        0.759 [0.679, 0.821]   0.688 [0.538, 0.815]         6.7 [-3.8, 20.9]
+  llm_concrete          0.714 [0.647, 0.794]     0.645 [0.5, 0.743]         7.8 [-3.3, 23.1]
+  graph_agent           0.688 [0.613, 0.742]     0.697 [0.535, 0.8]       -1.9 [-10.3, 13.8]
+  agent_nograph         0.741 [0.684, 0.816]   0.748 [0.645, 0.849]          8.6 [0.0, 20.7]
+  dense_rag             0.829 [0.727, 0.909]   0.757 [0.571, 0.857]         6.6 [-4.8, 23.8]
+  graph_agent_full      0.818 [0.758, 0.879]   0.738 [0.607, 0.833]         7.8 [-3.3, 22.2]
+  agent_full_nograph     0.779 [0.71, 0.839]   0.726 [0.583, 0.828]        10.4 [-3.5, 24.0]
+
+f = 0.10: 6 comparisons flipped per draw, 200 draws
+  primary contrast {'mean': 3.8, 'p2_5': -4.9, 'p97_5': 11.0}  (expected +3.4 = observed x 0.80)
+  its 95 % CI, low end {'mean': -17.5, 'p2_5': -28.8, 'p97_5': -7.4}, high end {'mean': 26.4, 'p2_5': 17.5, 'p97_5': 34.6}
+  interpretations over draws: {'inconclusive': 200}
+  if the observed data already contain errors at this rate: perfect-checker contrast +5.3, CI [-20.0, 32.2] -> inconclusive
+  config                               agree               LOSO maj       agree-maj (points)
+  llm                     0.775 [0.7, 0.868]    0.664 [0.48, 0.794]          9.9 [0.0, 23.1]
+  rag                   0.721 [0.633, 0.833]   0.696 [0.517, 0.834]        1.1 [-13.3, 17.9]
+  graph                 0.606 [0.474, 0.737]      0.72 [0.5, 0.895]       -9.7 [-22.2, 11.1]
+  graph_concrete        0.737 [0.643, 0.821]   0.662 [0.461, 0.852]         7.2 [-7.4, 25.0]
+  llm_concrete          0.694 [0.618, 0.765]   0.621 [0.423, 0.774]         8.6 [-3.4, 26.9]
+  graph_agent           0.673 [0.581, 0.774]   0.664 [0.461, 0.828]        0.2 [-10.3, 17.3]
+  agent_nograph         0.712 [0.632, 0.789]   0.705 [0.531, 0.848]         8.3 [-8.6, 22.6]
+  dense_rag             0.798 [0.682, 0.909]   0.716 [0.499, 0.857]         7.8 [-4.8, 23.8]
+  graph_agent_full      0.788 [0.697, 0.879]   0.703 [0.519, 0.834]         8.6 [-3.3, 25.9]
+  agent_full_nograph     0.75 [0.677, 0.839]     0.684 [0.5, 0.822]        11.2 [-3.5, 26.9]
+
+f = 0.20: 13 comparisons flipped per draw, 200 draws
+  primary contrast {'mean': 2.2, 'p2_5': -10.6, 'p97_5': 11.6}  (expected +2.5 = observed x 0.60)
+  its 95 % CI, low end {'mean': -21.0, 'p2_5': -34.3, 'p97_5': -9.5}, high end {'mean': 26.3, 'p2_5': 12.4, 'p97_5': 38.0}
+  interpretations over draws: {'inconclusive': 200}
+  if the observed data already contain errors at this rate: perfect-checker contrast +7.0, CI [-26.7, 43.0] -> inconclusive
+  config                               agree               LOSO maj       agree-maj (points)
+  llm                   0.703 [0.567, 0.833]   0.611 [0.423, 0.778]         8.6 [-7.1, 23.1]
+  rag                   0.662 [0.533, 0.768]     0.624 [0.433, 0.8]        3.0 [-17.2, 27.6]
+  graph                 0.572 [0.368, 0.737]   0.637 [0.389, 0.842]       -5.3 [-27.8, 17.7]
+  graph_concrete        0.677 [0.536, 0.821]    0.61 [0.416, 0.778]         6.3 [-8.0, 24.0]
+  llm_concrete          0.645 [0.529, 0.765]   0.582 [0.385, 0.767]         7.2 [-7.0, 25.0]
+  graph_agent           0.625 [0.515, 0.742]   0.614 [0.423, 0.786]        1.3 [-12.0, 19.3]
+  agent_nograph         0.662 [0.526, 0.763]   0.642 [0.469, 0.794]         6.6 [-9.1, 25.0]
+  dense_rag             0.715 [0.591, 0.864]     0.632 [0.4, 0.857]         7.9 [-5.4, 30.0]
+  graph_agent_full      0.713 [0.606, 0.818]   0.638 [0.444, 0.793]        7.3 [-10.0, 24.2]
+  agent_full_nograph    0.691 [0.548, 0.839]   0.626 [0.434, 0.822]        9.3 [-10.3, 26.9]
+
+written: exploratorio/checker_sensitivity.json

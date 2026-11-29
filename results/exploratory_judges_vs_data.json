@@ -1,0 +1,507 @@
+{
+ "note": "exploratory, post hoc; not part of PROTOCOL_v2",
+ "judges": [
+  "deepseek/deepseek-chat",
+  "openai/gpt-4o-mini",
+  "qwen/qwen-2.5-72b-instruct"
+ ],
+ "h_offset": 0,
+ "match": {
+  "agent_full_nograph": {
+   "judged": 300,
+   "with_claims": 297,
+   "file": "agentes_v5/claims.csv"
+  },
+  "agent_nograph": {
+   "judged": 300,
+   "with_claims": 299,
+   "file": "agentes_v5/claims.csv"
+  },
+  "dense_rag": {
+   "judged": 300,
+   "with_claims": 290,
+   "file": "agentes_v5/claims.csv"
+  },
+  "graph": {
+   "judged": 300,
+   "with_claims": 288,
+   "file": "agentes_v5/claims.csv"
+  },
+  "graph_agent": {
+   "judged": 300,
+   "with_claims": 297,
+   "file": "agentes_v5/claims.csv"
+  },
+  "graph_agent_full": {
+   "judged": 300,
+   "with_claims": 293,
+   "file": "agentes_v5/claims.csv"
+  },
+  "graph_concrete": {
+   "judged": 300,
+   "with_claims": 296,
+   "file": "agentes_v5/claims.csv"
+  },
+  "llm": {
+   "judged": 300,
+   "with_claims": 299,
+   "file": "agentes_v5/claims.csv"
+  },
+  "llm_concrete": {
+   "judged": 300,
+   "with_claims": 300,
+   "file": "agentes_v5/claims.csv"
+  },
+  "rag": {
+   "judged": 300,
+   "with_claims": 287,
+   "file": "agentes_v5/claims.csv"
+  }
+ },
+ "alpha": 0.1,
+ "boot": 2000,
+ "seed": 20261128,
+ "hypotheses": 3000,
+ "correlations": {
+  "plausibility~any_testable": {
+   "n": 3000,
+   "pooled": 0.072,
+   "pooled_ci95": [
+    -0.072,
+    0.245
+   ],
+   "within_config": 0.072,
+   "within_config_ci95": [
+    -0.075,
+    0.243
+   ]
+  },
+  "plausibility~sup_share": {
+   "n": 1085,
+   "pooled": 0.152,
+   "pooled_ci95": [
+    0.043,
+    0.256
+   ],
+   "within_config": 0.147,
+   "within_config_ci95": [
+    0.032,
+    0.251
+   ]
+  },
+  "plausibility~vote_agree": {
+   "n": 643,
+   "pooled": 0.083,
+   "pooled_ci95": [
+    -0.068,
+    0.238
+   ],
+   "within_config": 0.084,
+   "within_config_ci95": [
+    -0.091,
+    0.252
+   ]
+  },
+  "novelty~any_testable": {
+   "n": 3000,
+   "pooled": -0.115,
+   "pooled_ci95": [
+    -0.225,
+    0.004
+   ],
+   "within_config": -0.125,
+   "within_config_ci95": [
+    -0.236,
+    -0.006
+   ]
+  },
+  "novelty~sup_share": {
+   "n": 1085,
+   "pooled": 0.046,
+   "pooled_ci95": [
+    -0.072,
+    0.157
+   ],
+   "within_config": 0.048,
+   "within_config_ci95": [
+    -0.07,
+    0.154
+   ]
+  },
+  "novelty~vote_agree": {
+   "n": 643,
+   "pooled": -0.05,
+   "pooled_ci95": [
+    -0.219,
+    0.121
+   ],
+   "within_config": -0.052,
+   "within_config_ci95": [
+    -0.206,
+    0.116
+   ]
+  },
+  "specificity~any_testable": {
+   "n": 3000,
+   "pooled": 0.123,
+   "pooled_ci95": [
+    0.056,
+    0.194
+   ],
+   "within_config": 0.076,
+   "within_config_ci95": [
+    0.013,
+    0.141
+   ]
+  },
+  "specificity~sup_share": {
+   "n": 1085,
+   "pooled": -0.009,
+   "pooled_ci95": [
+    -0.103,
+    0.099
+   ],
+   "within_config": 0.015,
+   "within_config_ci95": [
+    -0.097,
+    0.152
+   ]
+  },
+  "specificity~vote_agree": {
+   "n": 643,
+   "pooled": 0.076,
+   "pooled_ci95": [
+    -0.087,
+    0.222
+   ],
+   "within_config": 0.03,
+   "within_config_ci95": [
+    -0.094,
+    0.17
+   ]
+  },
+  "relevance~any_testable": {
+   "n": 3000,
+   "pooled": 0.077,
+   "pooled_ci95": [
+    0.022,
+    0.142
+   ],
+   "within_config": 0.058,
+   "within_config_ci95": [
+    0.002,
+    0.122
+   ]
+  },
+  "relevance~sup_share": {
+   "n": 1085,
+   "pooled": -0.033,
+   "pooled_ci95": [
+    -0.107,
+    0.073
+   ],
+   "within_config": -0.048,
+   "within_config_ci95": [
+    -0.123,
+    0.038
+   ]
+  },
+  "relevance~vote_agree": {
+   "n": 643,
+   "pooled": 0.059,
+   "pooled_ci95": [
+    -0.036,
+    0.137
+   ],
+   "within_config": 0.081,
+   "within_config_ci95": [
+    -0.029,
+    0.176
+   ]
+  },
+  "useful~any_testable": {
+   "n": 3000,
+   "pooled": 0.021,
+   "pooled_ci95": [
+    -0.011,
+    0.052
+   ],
+   "within_config": 0.029,
+   "within_config_ci95": [
+    -0.026,
+    0.087
+   ]
+  },
+  "useful~sup_share": {
+   "n": 1085,
+   "pooled": null,
+   "pooled_ci95": null,
+   "within_config": null,
+   "within_config_ci95": null
+  },
+  "useful~vote_agree": {
+   "n": 643,
+   "pooled": 0.052,
+   "pooled_ci95": [
+    0.039,
+    0.094
+   ],
+   "within_config": 0.134,
+   "within_config_ci95": [
+    0.063,
+    0.256
+   ]
+  }
+ },
+ "tertiles": {
+  "plausibility": {
+   "cuts": [
+    4.33,
+    4.67
+   ],
+   "groups": [
+    {
+     "tertile": 1,
+     "hypotheses": 1419,
+     "any_testable": 0.495,
+     "decided": 555,
+     "sup_share": 0.816,
+     "clear_votes": 653,
+     "vote_agree": 0.74
+    },
+    {
+     "tertile": 2,
+     "hypotheses": 786,
+     "any_testable": 0.543,
+     "decided": 366,
+     "sup_share": 0.904,
+     "clear_votes": 582,
+     "vote_agree": 0.746
+    },
+    {
+     "tertile": 3,
+     "hypotheses": 795,
+     "any_testable": 0.548,
+     "decided": 333,
+     "sup_share": 0.931,
+     "clear_votes": 570,
+     "vote_agree": 0.842
+    }
+   ]
+  },
+  "specificity": {
+   "cuts": [
+    4.0,
+    5.0
+   ],
+   "groups": [
+    {
+     "tertile": 1,
+     "hypotheses": 1311,
+     "any_testable": 0.461,
+     "decided": 453,
+     "sup_share": 0.903,
+     "clear_votes": 426,
+     "vote_agree": 0.732
+    },
+    {
+     "tertile": 2,
+     "hypotheses": 1689,
+     "any_testable": 0.57,
+     "decided": 801,
+     "sup_share": 0.855,
+     "clear_votes": 1379,
+     "vote_agree": 0.787
+    },
+    {
+     "tertile": 3,
+     "hypotheses": 0,
+     "any_testable": null,
+     "decided": 0,
+     "sup_share": null,
+     "clear_votes": 0,
+     "vote_agree": null
+    }
+   ]
+  },
+  "novelty": {
+   "cuts": [
+    3.0,
+    3.0
+   ],
+   "groups": [
+    {
+     "tertile": 1,
+     "hypotheses": 2720,
+     "any_testable": 0.539,
+     "decided": 1177,
+     "sup_share": 0.866,
+     "clear_votes": 1732,
+     "vote_agree": 0.77
+    },
+    {
+     "tertile": 2,
+     "hypotheses": 0,
+     "any_testable": null,
+     "decided": 0,
+     "sup_share": null,
+     "clear_votes": 0,
+     "vote_agree": null
+    },
+    {
+     "tertile": 3,
+     "hypotheses": 280,
+     "any_testable": 0.361,
+     "decided": 77,
+     "sup_share": 0.974,
+     "clear_votes": 73,
+     "vote_agree": 0.863
+    }
+   ]
+  }
+ },
+ "config_level": {
+  "agent_full_nograph": {
+   "n": 300,
+   "plausibility": 4.544,
+   "novelty": 3.016,
+   "specificity": 4.25,
+   "relevance": 4.937,
+   "useful": 0.997,
+   "sup_share": 0.885,
+   "protocol_agree": 0.8064516129032258
+  },
+  "agent_nograph": {
+   "n": 300,
+   "plausibility": 4.579,
+   "novelty": 3.029,
+   "specificity": 4.81,
+   "relevance": 4.996,
+   "useful": 1.0,
+   "sup_share": 0.881,
+   "protocol_agree": 0.7631578947368421
+  },
+  "dense_rag": {
+   "n": 300,
+   "plausibility": 4.39,
+   "novelty": 2.973,
+   "specificity": 3.749,
+   "relevance": 4.937,
+   "useful": 0.999,
+   "sup_share": 0.853,
+   "protocol_agree": 0.8636363636363636
+  },
+  "graph": {
+   "n": 300,
+   "plausibility": 4.488,
+   "novelty": 2.961,
+   "specificity": 3.25,
+   "relevance": 4.907,
+   "useful": 0.999,
+   "sup_share": 0.902,
+   "protocol_agree": 0.631578947368421
+  },
+  "graph_agent": {
+   "n": 300,
+   "plausibility": 4.438,
+   "novelty": 3.0,
+   "specificity": 4.027,
+   "relevance": 4.889,
+   "useful": 0.994,
+   "sup_share": 0.836,
+   "protocol_agree": 0.7096774193548387
+  },
+  "graph_agent_full": {
+   "n": 300,
+   "plausibility": 4.574,
+   "novelty": 3.022,
+   "specificity": 4.149,
+   "relevance": 4.97,
+   "useful": 1.0,
+   "sup_share": 0.892,
+   "protocol_agree": 0.8484848484848485
+  },
+  "graph_concrete": {
+   "n": 300,
+   "plausibility": 4.456,
+   "novelty": 3.012,
+   "specificity": 4.658,
+   "relevance": 4.991,
+   "useful": 1.0,
+   "sup_share": 0.885,
+   "protocol_agree": 0.7857142857142857
+  },
+  "llm": {
+   "n": 300,
+   "plausibility": 4.543,
+   "novelty": 3.044,
+   "specificity": 4.8,
+   "relevance": 5.0,
+   "useful": 1.0,
+   "sup_share": 0.879,
+   "protocol_agree": 0.8333333333333334
+  },
+  "llm_concrete": {
+   "n": 300,
+   "plausibility": 4.508,
+   "novelty": 3.022,
+   "specificity": 4.988,
+   "relevance": 5.0,
+   "useful": 1.0,
+   "sup_share": 0.846,
+   "protocol_agree": 0.7352941176470589
+  },
+  "rag": {
+   "n": 300,
+   "plausibility": 4.403,
+   "novelty": 3.026,
+   "specificity": 3.647,
+   "relevance": 4.903,
+   "useful": 0.999,
+   "sup_share": 0.879,
+   "protocol_agree": 0.7666666666666667
+  }
+ },
+ "config_level_kendall": {
+  "plausibility~sup_share": {
+   "configs": 10,
+   "tau": 0.349
+  },
+  "plausibility~protocol_agree": {
+   "configs": 10,
+   "tau": 0.067
+  },
+  "novelty~sup_share": {
+   "configs": 10,
+   "tau": -0.095
+  },
+  "novelty~protocol_agree": {
+   "configs": 10,
+   "tau": 0.182
+  },
+  "specificity~sup_share": {
+   "configs": 10,
+   "tau": -0.256
+  },
+  "specificity~protocol_agree": {
+   "configs": 10,
+   "tau": -0.022
+  },
+  "relevance~sup_share": {
+   "configs": 10,
+   "tau": -0.073
+  },
+  "relevance~protocol_agree": {
+   "configs": 10,
+   "tau": 0.116
+  },
+  "useful~sup_share": {
+   "configs": 10,
+   "tau": 0.2
+  },
+  "useful~protocol_agree": {
+   "configs": 10,
+   "tau": 0.188
+  }
+ }
+}
