@@ -1,0 +1,39 @@
+cases: 46 test (11 studies) + 60 dev sample (60 studies, at most 1 per study); dev median 289.8
+exclude lists: 85 entries, 73 found and left out; not present in the corpus: ['10.1002/advs.202502743', '10.1007/s13399-024-06336-6', '10.1007/s42108-025-00373-9', '10.1016/j.biombioe.2026.109659', '10.1016/j.fuel.2024.133458', '10.1016/j.jenvman.2024.123909', '10.3389/fsufs.2026.1743696', '10.3390/en18030730', '10.3390/en19020313', '10.3390/resources15030041', '10.3934/ctr.2025010', '10.4152/pea.2027450512']
+graphs: {'domain': 19118, 'broad': 54251} relations; n_docs equals the documents listed: 73169/73369
+corpus: 134 full texts after the exclude lists; own article found in the corpus for 2/71 studies, in the broad abstracts for 0
+  WARNING: more than one document matched for 1 studies (check): {"Yoon_2014": ["10.5713_ajas.2013.13537", "W2115485514"]}
+
+== example case cur-176 (Uzorka_2025), measured BMP hidden
+- substrate: Swine manure (class: manure or slurry)
+- treatment or condition, as labelled in the study: Swine manure (individual)
+- reactor: batch
+- temperature: mesophilic, 36 °C
+- total solids (TS): 8.1 % of fresh matter
+- volatile solids / total solids: 0.854
+- initial pH: 6.74
+- retention time or test duration: 15 days
+cur-176 graph_agent_full: removed relations 0; {"matched": {"substrate": ["respective substrate", 0.929], "swine": ["swine fece", 0.808], "manure": ["manure", 1.0], "class": ["classii", 0.782], "methane yield": ["methane yield", 1.0]}, "n_paths_shown": 8, "n_subgraph_shown": 18, "n_excerpts": 4, "chars": {"excerpts": 4820, "subgraph": 2775, "paths": 3774, "total": 11816}}
+cur-176 agent_full_nograph: removed relations 0; {"n_excerpts": 10, "chars": {"excerpts": 11959, "subgraph": 0, "paths": 0, "total": 12000}}
+cur-177 graph_agent_full: removed relations 0; {"matched": {"substrate": ["respective substrate", 0.929], "poultry": ["poultry", 1.0], "droppings": ["droplet", 0.61], "class": ["classii", 0.782], "manure": ["manure", 1.0], "methane yield": ["methane yield", 1.0]}, "n_paths_shown": 8, "n_subgraph_shown": 19, "n_excerpts": 4, "chars": {"excerpts": 4820, "subgraph": 2835, "paths": 3807, "total": 11909}}
+cur-177 agent_full_nograph: removed relations 0; {"n_excerpts": 11, "chars": {"excerpts": 11828, "subgraph": 0, "paths": 0, "total": 11869}}
+cur-178 graph_agent_full: removed relations 0; {"matched": {"substrate": ["respective substrate", 0.929], "dung": ["animal dung", 0.894], "class": ["classii", 0.782], "manure": ["manure", 1.0], "slurry": ["slurry", 1.0], "methane yield": ["methane yield", 1.0]}, "n_paths_shown": 7, "n_subgraph_shown": 15, "n_excerpts": 5, "chars": {"excerpts": 5259, "subgraph": 2691, "paths": 3605, "total": 12002}}
+cur-178 agent_full_nograph: removed relations 0; {"n_excerpts": 11, "chars": {"excerpts": 11959, "subgraph": 0, "paths": 0, "total": 12000}}
+cur-213 graph_agent_full: removed relations 0; {"matched": {"substrate": ["respective substrate", 0.929], "mixture": ["mixture", 1.0], "wings": ["house fly", 0.564], "internal": ["internal control", 0.726], "methane yield": ["methane yield", 1.0]}, "n_paths_shown": 5, "n_subgraph_shown": 17, "n_excerpts": 6, "chars": {"excerpts": 6534, "subgraph": 2809, "paths": 2212, "total": 12002}}
+cur-213 agent_full_nograph: removed relations 0; {"n_excerpts": 10, "chars": {"excerpts": 11959, "subgraph": 0, "paths": 0, "total": 12000}}
+cur-2 graph_agent_full: removed relations 0; {"matched": {"substrate": ["respective substrate", 0.929], "corn": ["corn", 1.0], "bagasse": ["bagasse", 1.0], "class": ["classii", 0.782], "lignocellulosic": ["lignocellulosic", 1.0], "methane yield": ["methane yield", 1.0]}, "n_paths_shown": 8, "n_subgraph_shown": 17, "n_excerpts": 4, "chars": {"excerpts": 4820, "subgraph": 2804, "paths": 3733, "total": 11804}}
+cur-2 agent_full_nograph: removed relations 0; {"n_excerpts": 11, "chars": {"excerpts": 11959, "subgraph": 0, "paths": 0, "total": 12000}}
+cur-355 graph_agent_full: removed relations 0; {"matched": {"substrate": ["respective substrate", 0.929], "chicken": ["poultry", 0.825], "manure": ["manure", 1.0], "class": ["classii", 0.782], "protein": ["protein", 1.0], "methane yield": ["methane yield", 1.0]}, "n_paths_shown": 7, "n_subgraph_shown": 18, "n_excerpts": 5, "chars": {"excerpts": 5576, "subgraph": 2758, "paths": 3221, "total": 12002}}
+cur-355 agent_full_nograph: removed relations 0; {"n_excerpts": 10, "chars": {"excerpts": 11959, "subgraph": 0, "paths": 0, "total": 12000}}
+exclusion check: studies whose own article still reaches the excerpts: 0
+  Raposo_2011: own documents ['10.1002_jctb.2622']; relations dropped 152; relations still citing them 0
+  Yoon_2014: own documents ['10.5713_ajas.2013.13537', 'W2115485514']; relations dropped 95; relations still citing them 0
+
+== rag excerpts for cur-213 (A._2011__10.1016/j.wasman.2011.02.014; own docs []): W2437430560; W595699467; W2166122526; W2563731080; W4224312238; W3042667789
+
+completion tokens per call in Experiment II (agentes_v5/summary.json): 402 (used for the estimate)
+  llm                    198 calls, ~831 prompt characters per case and run, ~0.21 $
+  rag                    198 calls, ~8,145 prompt characters per case and run, ~0.32 $
+  graph_agent_full       792 calls, ~21,996 prompt characters per case and run, ~1.12 $
+  agent_full_nograph     396 calls, ~20,652 prompt characters per case and run, ~0.70 $
+total: about 1584 calls, ~2.36 $ (cached calls are free); suggested --max-usd 4
