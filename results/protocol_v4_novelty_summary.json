@@ -1,0 +1,448 @@
+{
+ "hypotheses": 3900,
+ "extraction": {
+  "api": 3973,
+  "prompt_tokens": 1038821,
+  "completion_tokens": 850016,
+  "cached": 14,
+  "invalid_json": 116,
+  "failed": 29
+ },
+ "spent_usd": 0.4439,
+ "without_concepts": 29,
+ "without_evaluable_pairs": 31,
+ "configs": {
+  "agent_full_nograph": {
+   "hypotheses": 300,
+   "pairs": 5449,
+   "novel_combination": 0.849,
+   "novel_ci": [
+    0.786,
+    0.903
+   ],
+   "with_confirmed": 0.336,
+   "confirmed_ci": [
+    0.26,
+    0.416
+   ],
+   "pairs_known": 0.603,
+   "pairs_confirmed": 0.0313,
+   "pairs_open": 0.366,
+   "pairs_new_concept": 0.19,
+   "aa_percentile_median": 0.993,
+   "pairs_first_after_cutoff": 0.0313
+  },
+  "agent_nograph": {
+   "hypotheses": 300,
+   "pairs": 6981,
+   "novel_combination": 0.9,
+   "novel_ci": [
+    0.853,
+    0.943
+   ],
+   "with_confirmed": 0.375,
+   "confirmed_ci": [
+    0.294,
+    0.455
+   ],
+   "pairs_known": 0.651,
+   "pairs_confirmed": 0.026,
+   "pairs_open": 0.323,
+   "pairs_new_concept": 0.164,
+   "aa_percentile_median": 0.996,
+   "pairs_first_after_cutoff": 0.026
+  },
+  "dense_rag": {
+   "hypotheses": 300,
+   "pairs": 3980,
+   "novel_combination": 0.867,
+   "novel_ci": [
+    0.799,
+    0.925
+   ],
+   "with_confirmed": 0.276,
+   "confirmed_ci": [
+    0.181,
+    0.385
+   ],
+   "pairs_known": 0.606,
+   "pairs_confirmed": 0.0334,
+   "pairs_open": 0.36,
+   "pairs_new_concept": 0.142,
+   "aa_percentile_median": 0.994,
+   "pairs_first_after_cutoff": 0.0334
+  },
+  "graph": {
+   "hypotheses": 300,
+   "pairs": 3861,
+   "novel_combination": 0.822,
+   "novel_ci": [
+    0.746,
+    0.89
+   ],
+   "with_confirmed": 0.273,
+   "confirmed_ci": [
+    0.171,
+    0.387
+   ],
+   "pairs_known": 0.638,
+   "pairs_confirmed": 0.0314,
+   "pairs_open": 0.33,
+   "pairs_new_concept": 0.193,
+   "aa_percentile_median": 0.995,
+   "pairs_first_after_cutoff": 0.0314
+  },
+  "graph_agent": {
+   "hypotheses": 300,
+   "pairs": 4881,
+   "novel_combination": 0.863,
+   "novel_ci": [
+    0.783,
+    0.93
+   ],
+   "with_confirmed": 0.263,
+   "confirmed_ci": [
+    0.197,
+    0.333
+   ],
+   "pairs_known": 0.642,
+   "pairs_confirmed": 0.0284,
+   "pairs_open": 0.329,
+   "pairs_new_concept": 0.128,
+   "aa_percentile_median": 0.996,
+   "pairs_first_after_cutoff": 0.0284
+  },
+  "graph_agent_full": {
+   "hypotheses": 300,
+   "pairs": 5383,
+   "novel_combination": 0.846,
+   "novel_ci": [
+    0.763,
+    0.913
+   ],
+   "with_confirmed": 0.358,
+   "confirmed_ci": [
+    0.271,
+    0.455
+   ],
+   "pairs_known": 0.613,
+   "pairs_confirmed": 0.0394,
+   "pairs_open": 0.347,
+   "pairs_new_concept": 0.18,
+   "aa_percentile_median": 0.993,
+   "pairs_first_after_cutoff": 0.0394
+  },
+  "graph_concrete": {
+   "hypotheses": 300,
+   "pairs": 4594,
+   "novel_combination": 0.799,
+   "novel_ci": [
+    0.705,
+    0.886
+   ],
+   "with_confirmed": 0.241,
+   "confirmed_ci": [
+    0.173,
+    0.317
+   ],
+   "pairs_known": 0.668,
+   "pairs_confirmed": 0.0246,
+   "pairs_open": 0.307,
+   "pairs_new_concept": 0.16,
+   "aa_percentile_median": 0.997,
+   "pairs_first_after_cutoff": 0.0246
+  },
+  "llama_agent_full_nograph": {
+   "hypotheses": 300,
+   "pairs": 4916,
+   "novel_combination": 0.862,
+   "novel_ci": [
+    0.809,
+    0.912
+   ],
+   "with_confirmed": 0.215,
+   "confirmed_ci": [
+    0.164,
+    0.273
+   ],
+   "pairs_known": 0.707,
+   "pairs_confirmed": 0.0171,
+   "pairs_open": 0.276,
+   "pairs_new_concept": 0.109,
+   "aa_percentile_median": 0.996,
+   "pairs_first_after_cutoff": 0.0249
+  },
+  "llama_graph_agent_full": {
+   "hypotheses": 300,
+   "pairs": 5347,
+   "novel_combination": 0.912,
+   "novel_ci": [
+    0.866,
+    0.956
+   ],
+   "with_confirmed": 0.259,
+   "confirmed_ci": [
+    0.206,
+    0.313
+   ],
+   "pairs_known": 0.695,
+   "pairs_confirmed": 0.0212,
+   "pairs_open": 0.284,
+   "pairs_new_concept": 0.108,
+   "aa_percentile_median": 0.996,
+   "pairs_first_after_cutoff": 0.0315
+  },
+  "llama_llm_concrete": {
+   "hypotheses": 300,
+   "pairs": 5915,
+   "novel_combination": 0.852,
+   "novel_ci": [
+    0.791,
+    0.906
+   ],
+   "with_confirmed": 0.263,
+   "confirmed_ci": [
+    0.178,
+    0.355
+   ],
+   "pairs_known": 0.675,
+   "pairs_confirmed": 0.0204,
+   "pairs_open": 0.305,
+   "pairs_new_concept": 0.106,
+   "aa_percentile_median": 0.996,
+   "pairs_first_after_cutoff": 0.032
+  },
+  "llm": {
+   "hypotheses": 300,
+   "pairs": 6311,
+   "novel_combination": 0.867,
+   "novel_ci": [
+    0.8,
+    0.927
+   ],
+   "with_confirmed": 0.357,
+   "confirmed_ci": [
+    0.28,
+    0.44
+   ],
+   "pairs_known": 0.645,
+   "pairs_confirmed": 0.0285,
+   "pairs_open": 0.327,
+   "pairs_new_concept": 0.138,
+   "aa_percentile_median": 0.996,
+   "pairs_first_after_cutoff": 0.0285
+  },
+  "llm_concrete": {
+   "hypotheses": 300,
+   "pairs": 6399,
+   "novel_combination": 0.922,
+   "novel_ci": [
+    0.856,
+    0.973
+   ],
+   "with_confirmed": 0.395,
+   "confirmed_ci": [
+    0.314,
+    0.476
+   ],
+   "pairs_known": 0.664,
+   "pairs_confirmed": 0.0294,
+   "pairs_open": 0.306,
+   "pairs_new_concept": 0.145,
+   "aa_percentile_median": 0.996,
+   "pairs_first_after_cutoff": 0.0294
+  },
+  "rag": {
+   "hypotheses": 300,
+   "pairs": 3943,
+   "novel_combination": 0.819,
+   "novel_ci": [
+    0.716,
+    0.909
+   ],
+   "with_confirmed": 0.275,
+   "confirmed_ci": [
+    0.181,
+    0.378
+   ],
+   "pairs_known": 0.622,
+   "pairs_confirmed": 0.0345,
+   "pairs_open": 0.343,
+   "pairs_new_concept": 0.161,
+   "aa_percentile_median": 0.993,
+   "pairs_first_after_cutoff": 0.0345
+  }
+ },
+ "contrasts": {
+  "novel": [
+   {
+    "contrast": "graph_agent_full - agent_full_nograph",
+    "diff": -0.003,
+    "ci95": [
+     -0.047,
+     0.039
+    ],
+    "p": 0.967,
+    "holm": 0.967
+   },
+   {
+    "contrast": "llama_graph_agent_full - llama_agent_full_nograph",
+    "diff": 0.05,
+    "ci95": [
+     0.004,
+     0.103
+    ],
+    "p": 0.033,
+    "holm": 0.198
+   },
+   {
+    "contrast": "graph_agent - agent_nograph",
+    "diff": -0.036,
+    "ci95": [
+     -0.093,
+     0.017
+    ],
+    "p": 0.207,
+    "holm": 0.915
+   },
+   {
+    "contrast": "graph - llm",
+    "diff": -0.045,
+    "ci95": [
+     -0.119,
+     0.021
+    ],
+    "p": 0.183,
+    "holm": 0.915
+   },
+   {
+    "contrast": "graph_concrete - llm_concrete",
+    "diff": -0.122,
+    "ci95": [
+     -0.222,
+     -0.033
+    ],
+    "p": 0.008,
+    "holm": 0.056
+   },
+   {
+    "contrast": "rag - llm",
+    "diff": -0.048,
+    "ci95": [
+     -0.134,
+     0.036
+    ],
+    "p": 0.274,
+    "holm": 0.915
+   },
+   {
+    "contrast": "dense_rag - rag",
+    "diff": 0.048,
+    "ci95": [
+     -0.029,
+     0.133
+    ],
+    "p": 0.244,
+    "holm": 0.915
+   }
+  ],
+  "confirmed_h": [
+   {
+    "contrast": "graph_agent_full - agent_full_nograph",
+    "diff": 0.022,
+    "ci95": [
+     -0.059,
+     0.103
+    ],
+    "p": 0.583,
+    "holm": 1.0
+   },
+   {
+    "contrast": "llama_graph_agent_full - llama_agent_full_nograph",
+    "diff": 0.044,
+    "ci95": [
+     -0.014,
+     0.097
+    ],
+    "p": 0.155,
+    "holm": 0.62
+   },
+   {
+    "contrast": "graph_agent - agent_nograph",
+    "diff": -0.111,
+    "ci95": [
+     -0.2,
+     -0.02
+    ],
+    "p": 0.018,
+    "holm": 0.108
+   },
+   {
+    "contrast": "graph - llm",
+    "diff": -0.084,
+    "ci95": [
+     -0.215,
+     0.043
+    ],
+    "p": 0.204,
+    "holm": 0.62
+   },
+   {
+    "contrast": "graph_concrete - llm_concrete",
+    "diff": -0.154,
+    "ci95": [
+     -0.238,
+     -0.066
+    ],
+    "p": 0.0,
+    "holm": 0
+   },
+   {
+    "contrast": "rag - llm",
+    "diff": -0.081,
+    "ci95": [
+     -0.159,
+     -0.007
+    ],
+    "p": 0.033,
+    "holm": 0.165
+   },
+   {
+    "contrast": "dense_rag - rag",
+    "diff": 0.001,
+    "ci95": [
+     -0.115,
+     0.14
+    ],
+    "p": 0.947,
+    "holm": 1.0
+   }
+  ]
+ },
+ "judge_novelty_vs_objective": {
+  "share_not_known": {
+   "spearman": 0.11,
+   "ci95": [
+    0.023,
+    0.191
+   ],
+   "n": 3869
+  },
+  "novel_combination": {
+   "spearman": 0.066,
+   "ci95": [
+    0.016,
+    0.121
+   ],
+   "n": 3869
+  },
+  "has_confirmed": {
+   "spearman": 0.05,
+   "ci95": [
+    0.005,
+    0.098
+   ],
+   "n": 3869
+  }
+ }
+}

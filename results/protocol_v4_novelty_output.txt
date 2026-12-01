@@ -1,0 +1,60 @@
+3900 hypotheses; per configuration: {'agent_full_nograph': 300, 'agent_nograph': 300, 'dense_rag': 300, 'graph': 300, 'graph_agent': 300, 'graph_agent_full': 300, 'graph_concrete': 300, 'llm': 300, 'llm_concrete': 300, 'rag': 300, 'llama_agent_full_nograph': 300, 'llama_graph_agent_full': 300, 'llama_llm_concrete': 300}
+leakage check, abstracts_amplio.jsonl (used by the graph configurations): {'<=2024': 4780}
+extraction: calls {'api': 3973, 'prompt_tokens': 1038821, 'completion_tokens': 850016, 'cached': 14, 'invalid_json': 116, 'failed': 29}; spent 0.444 $
+
+hypotheses 3900; without concepts 29; without an evaluable pair 31
+
+config                       hyp  pairs             novel comb.          with confirmed  pairs known confirmed   open new conc.  AA pct (median, non-known)
+agent_full_nograph           300   5449  0.849  [0.786, 0.903]  0.336   [0.26, 0.416]     0.603    0.0313  0.366     0.190  0.993
+agent_nograph                300   6981  0.900  [0.853, 0.943]  0.375  [0.294, 0.455]     0.651    0.0260  0.323     0.164  0.996
+dense_rag                    300   3980  0.867  [0.799, 0.925]  0.276  [0.181, 0.385]     0.606    0.0334  0.360     0.142  0.994
+graph                        300   3861  0.822   [0.746, 0.89]  0.273  [0.171, 0.387]     0.638    0.0314  0.330     0.193  0.995
+graph_agent                  300   4881  0.863   [0.783, 0.93]  0.263  [0.197, 0.333]     0.642    0.0284  0.329     0.128  0.996
+graph_agent_full             300   5383  0.846  [0.763, 0.913]  0.358  [0.271, 0.455]     0.613    0.0394  0.347     0.180  0.993
+graph_concrete               300   4594  0.799  [0.705, 0.886]  0.241  [0.173, 0.317]     0.668    0.0246  0.307     0.160  0.997
+llama_agent_full_nograph     300   4916  0.862  [0.809, 0.912]  0.215  [0.164, 0.273]     0.707    0.0171  0.276     0.109  0.996
+llama_graph_agent_full       300   5347  0.912  [0.866, 0.956]  0.259  [0.206, 0.313]     0.695    0.0212  0.284     0.108  0.996
+llama_llm_concrete           300   5915  0.852  [0.791, 0.906]  0.263  [0.178, 0.355]     0.675    0.0204  0.305     0.106  0.996
+llm                          300   6311  0.867    [0.8, 0.927]  0.357    [0.28, 0.44]     0.645    0.0285  0.327     0.138  0.996
+llm_concrete                 300   6399  0.922  [0.856, 0.973]  0.395  [0.314, 0.476]     0.664    0.0294  0.306     0.145  0.996
+rag                          300   3943  0.819  [0.716, 0.909]  0.275  [0.181, 0.378]     0.622    0.0345  0.343     0.161  0.993
+
+confirmed after the generator's knowledge cutoff (pairs whose first co-occurrence is after the cutoff):
+  agent_full_nograph         cutoff 2025: 0.0313
+  agent_nograph              cutoff 2025: 0.0260
+  dense_rag                  cutoff 2025: 0.0334
+  graph                      cutoff 2025: 0.0314
+  graph_agent                cutoff 2025: 0.0284
+  graph_agent_full           cutoff 2025: 0.0394
+  graph_concrete             cutoff 2025: 0.0246
+  llama_agent_full_nograph   cutoff 2024: 0.0249
+  llama_graph_agent_full     cutoff 2024: 0.0315
+  llama_llm_concrete         cutoff 2024: 0.0320
+  llm                        cutoff 2025: 0.0285
+  llm_concrete               cutoff 2025: 0.0294
+  rag                        cutoff 2025: 0.0345
+
+pre-specified contrasts (difference A - B; 95 % CI and two-sided p by paired bootstrap over questions)
+  hypotheses with a novel combination
+    graph_agent_full - agent_full_nograph              -0.003  [-0.047, 0.039]  p=0.9670  Holm=0.9670
+    llama_graph_agent_full - llama_agent_full_nograph  +0.050  [0.004, 0.103]  p=0.0330  Holm=0.1980
+    graph_agent - agent_nograph                        -0.036  [-0.093, 0.017]  p=0.2070  Holm=0.9150
+    graph - llm                                        -0.045  [-0.119, 0.021]  p=0.1830  Holm=0.9150
+    graph_concrete - llm_concrete                      -0.122  [-0.222, -0.033]  p=0.0080  Holm=0.0560
+    rag - llm                                          -0.048  [-0.134, 0.036]  p=0.2740  Holm=0.9150
+    dense_rag - rag                                    +0.048  [-0.029, 0.133]  p=0.2440  Holm=0.9150
+  hypotheses with a confirmed pair
+    graph_agent_full - agent_full_nograph              +0.022  [-0.059, 0.103]  p=0.5830  Holm=1.0000
+    llama_graph_agent_full - llama_agent_full_nograph  +0.044  [-0.014, 0.097]  p=0.1550  Holm=0.6200
+    graph_agent - agent_nograph                        -0.111  [-0.2, -0.02]  p=0.0180  Holm=0.1080
+    graph - llm                                        -0.084  [-0.215, 0.043]  p=0.2040  Holm=0.6200
+    graph_concrete - llm_concrete                      -0.154  [-0.238, -0.066]  p=0.0000  Holm=0.0000
+    rag - llm                                          -0.081  [-0.159, -0.007]  p=0.0330  Holm=0.1650
+    dense_rag - rag                                    +0.001  [-0.115, 0.14]  p=0.9470  Holm=1.0000
+
+judges' novelty score vs objective novelty (Spearman, 95 % CI by bootstrap over questions):
+  share_not_known      +0.110  [0.023, 0.191]  n=3869
+  novel_combination    +0.066  [0.016, 0.121]  n=3869
+  has_confirmed        +0.050  [0.005, 0.098]  n=3869
+
+written: novedad/summary.json, hypotheses.csv, pairs.csv, hypothesis_concepts.jsonl
