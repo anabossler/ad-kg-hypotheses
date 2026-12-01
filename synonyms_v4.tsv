@@ -1,0 +1,51 @@
+# PROTOCOL_v4 section 4, step 2: fixed abbreviation and synonym merges, written before any link prediction.
+# from (normalized name)	to (normalized name)
+vfa	volatile fatty acid
+vfas	volatile fatty acid
+cod	chemical oxygen demand
+scod	soluble chemical oxygen demand
+tcod	total chemical oxygen demand
+bod	biochemical oxygen demand
+vs	volatile solid
+ts	total solid
+vss	volatile suspended solid
+tss	total suspended solid
+olr	organic loading rate
+hrt	hydraulic retention time
+srt	solids retention time
+isr	inoculum to substrate ratio
+s/i ratio	substrate to inoculum ratio
+c/n ratio	carbon to nitrogen ratio
+cn ratio	carbon to nitrogen ratio
+tan	total ammonia nitrogen
+fan	free ammonia nitrogen
+lcfa	long chain fatty acid
+bmp	biochemical methane potential
+uasb	upflow anaerobic sludge blanket
+upflow anaerobic sludge blanket reactor	upflow anaerobic sludge blanket
+uasb reactor	upflow anaerobic sludge blanket
+cstr	continuous stirred tank reactor
+anmbr	anaerobic membrane bioreactor
+egsb	expanded granular sludge bed
+asbr	anaerobic sequencing batch reactor
+diet	direct interspecies electron transfer
+iet	interspecies electron transfer
+was	waste activated sludge
+wwtp	wastewater treatment plant
+wastewater treatment plant	wastewater treatment plant
+msw	municipal solid waste
+ofmsw	organic fraction of municipal solid waste
+fw	food waste
+fog	fat oil and grease
+lca	life cycle assessment
+ghg	greenhouse gas
+ghg emission	greenhouse gas emission
+chp	combined heat and power
+rng	renewable natural gas
+h2s	hydrogen sulfide
+co2	carbon dioxide
+ch4	methane
+nh3	ammonia
+gac	granular activated carbon
+zvi	zero valent iron
+nzvi	nanoscale zero valent iron

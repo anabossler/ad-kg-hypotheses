@@ -145,7 +145,30 @@ runs with a spending limit (`--max-usd`). Real costs are recorded in this file.
 |---|---|---|
 | OpenAlex download (28,024 works) | 2026-11-30 | 0 $ |
 | Concept extraction pilot (600 calls, plus the repeat of the 2 failed calls) | 2026-11-30 | 0.184 $ |
-| Full concept extraction (24,482 abstracts; the 300 pilot abstracts are reused from the cache) | | |
+| Full concept extraction (24,482 abstracts; the 300 pilot abstracts reused from the cache; stopped once when the OpenRouter credit ran out, resumed from the cache) | 2026-12-01 | 7.43 $ |
+
+## Clarifications written after the extraction and before any link prediction (2026-12-01)
+
+1. Extraction outcome: 24,482 abstracts processed; 95 (0.4 %) have no concepts because their calls failed after 4
+   attempts in both passes (invalid or truncated JSON); they are left out of the graphs, as section 4 states.
+2. Synonym list (section 4, step 2): `synonyms_v4.tsv`, 50 standard abbreviations of the field (e.g. vfa, cod, olr,
+   hrt, uasb, diet), written from domain conventions before any graph was built; names mapped to a generic concept
+   (e.g. "ch4" to "methane") are then dropped as generic.
+3. Evaluation set (section 6): all positive pairs plus a uniform random sample of 2,000,000 negative pairs
+   (unconnected up to the cutoff and with no co-occurrence in the target period); each sampled negative is weighted by
+   (all negatives / sampled negatives), so average precision, precision@k and recall@k estimate the values over every
+   unconnected pair; AUC-ROC does not depend on the weighting. Ties in a score are broken at random with a fixed seed.
+   Because one sampled negative stands for a few hundred real ones, precision@100 is coarse; precision@1000 and
+   @10000 are reported as well. Pairs with 0 < count < t in the target period are left out of both classes when t = 2.
+4. Embeddings: node2vec with p = q = 1 (DeepWalk): 10 walks of length 40 per node, skip-gram, 64 dimensions, window 5,
+   2 epochs, one worker and a fixed seed (gensim), so the result is reproducible; the score is the cosine similarity.
+5. Gradient boosting: features = common neighbours, Adamic-Adar, Jaccard, preferential attachment (log), min/max
+   degree, min/max log frequency, min/max share of works in the last 3 years before the cutoff, embedding cosine,
+   same majority category. Trained on the train step (all positives, negatives subsampled to 20 per positive);
+   hyperparameters (learning rate 0.05 or 0.1, depth 3 or 6, 300 iterations) chosen by average precision on the
+   validation step; refitted with those hyperparameters on train + validation and applied once to the test step.
+6. Additional test-step outputs: recall and AUC by year of first co-occurrence (2025, 2026), and AUC by category pair
+   for the 10 most frequent category pairs among positives.
 
 ## Deviations
 
