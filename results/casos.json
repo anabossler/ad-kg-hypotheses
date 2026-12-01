@@ -1,0 +1,1614 @@
+[
+ {
+  "category": "contradicted",
+  "rule": "strict",
+  "id": "Q10-graph_agent_full-r1-h3",
+  "question": "How does the inoculum-to-substrate ratio affect methane yield and production rate in BMP tests?",
+  "hypothesis": {
+   "hypothesis": "When using an inoculum where specific contributions of the methanogenic community are to be evaluated, increasing the inoculum-to-substrate ratio (ISR) from 0.5 to 2.0 (VS basis) in mesophilic BMP tests with high-protein substrates like gelatine could be important for interpreting methane yield and production rate, especially if VFA concentrations are present in the inoculum.",
+   "rationale": "High-protein substrates can lead to rapid volatile fatty acid (VFA) accumulation. A higher ISR from an inoculum with better buffering capacity helps maintain stable pH conditions, preventing VFA inhibition and ensuring efficient methane production."
+  },
+  "draft": {
+   "hypothesis": "When using an inoculum with low buffering capacity (e.g., from an acidic digester), increasing the inoculum-to-substrate ratio (ISR) from 0.5 to 2.0 (VS basis) in mesophilic BMP tests with high-protein substrates like gelatine will prevent process inhibition and increase methane yield by at least 20%, compared to lower ISRs where VFA accumulation might occur.",
+   "rationale": "High-protein substrates can lead to rapid volatile fatty acid (VFA) accumulation. A higher ISR from an inoculum with better buffering capacity helps maintain stable pH conditions, preventing VFA inhibition and ensuring efficient methane production."
+  },
+  "claims": [
+   {
+    "qid": "Q10",
+    "config": "graph_agent_full",
+    "run": "1",
+    "h": "3",
+    "factor": "inoculum-to-substrate ratio",
+    "factor_kind": "operating_variable",
+    "direction": "increases",
+    "outcome": "methane yield",
+    "substrate": "gelatine",
+    "magnitude": "",
+    "conditions": "increasing from 0.5 to 2.0 (VS basis) in mesophilic BMP tests with high-protein substrates like gelatine, especially if VFA concentrations are present in the inoculum",
+    "shape": "monotonic",
+    "status": "checked",
+    "level": "all",
+    "variable": "bmp_ultimate_ml_g_vs",
+    "test": "correlation",
+    "verdict": "mixed",
+    "n_studies": "6",
+    "votes_for": "2",
+    "votes_against": "3",
+    "details": "Edwiges_2018__10.1016/j.wasman.2017.05.030: 0 rho=0.01 (n=12) | Raposo_2011: + rho=0.35 (n=6) | Feng_2013: - rho=-0.94 (n=6) | Kaur_2021: + rho=0.89 (n=7) | Korai_2018: - rho=-0.98 (n=10) | Jyoti Kainthola_2019: - rho=-0.40 (n=5)"
+   },
+   {
+    "qid": "Q10",
+    "config": "graph_agent_full",
+    "run": "1",
+    "h": "3",
+    "factor": "inoculum-to-substrate ratio",
+    "factor_kind": "operating_variable",
+    "direction": "increases",
+    "outcome": "methane production rate",
+    "substrate": "gelatine",
+    "magnitude": "",
+    "conditions": "increasing from 0.5 to 2.0 (VS basis) in mesophilic BMP tests with high-protein substrates like gelatine, especially if VFA concentrations are present in the inoculum",
+    "shape": "monotonic",
+    "status": "checked",
+    "level": "all",
+    "variable": "bmp_rmax_ml_g_vs_d",
+    "test": "correlation",
+    "verdict": "contradicted",
+    "n_studies": "4",
+    "votes_for": "1",
+    "votes_against": "2",
+    "details": "Edwiges_2018__10.1016/j.wasman.2017.05.030: + rho=0.43 (n=12) | Feng_2013: - rho=-0.60 (n=6) | Kaur_2021: 0 rho=0.16 (n=7) | Jyoti Kainthola_2019: - rho=-0.80 (n=5)"
+   }
+  ],
+  "pairs": [
+   {
+    "id": "Q10-graph_agent_full-r1-h3",
+    "qid": "Q10",
+    "config": "graph_agent_full",
+    "a": "gelatine",
+    "b": "high protein substrate",
+    "category": "open",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q10-graph_agent_full-r1-h3",
+    "qid": "Q10",
+    "config": "graph_agent_full",
+    "a": "gelatine",
+    "b": "inoculum to substrate ratio",
+    "category": "open",
+    "first_year": "",
+    "adamic_adar": "4.729208469390869",
+    "aa_percentile": "0.9937"
+   },
+   {
+    "id": "Q10-graph_agent_full-r1-h3",
+    "qid": "Q10",
+    "config": "graph_agent_full",
+    "a": "gelatine",
+    "b": "mesophilic",
+    "category": "open",
+    "first_year": "",
+    "adamic_adar": "3.6138834953308105",
+    "aa_percentile": "0.9897"
+   },
+   {
+    "id": "Q10-graph_agent_full-r1-h3",
+    "qid": "Q10",
+    "config": "graph_agent_full",
+    "a": "gelatine",
+    "b": "methane yield",
+    "category": "known",
+    "first_year": "2012",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q10-graph_agent_full-r1-h3",
+    "qid": "Q10",
+    "config": "graph_agent_full",
+    "a": "gelatine",
+    "b": "methanogenic community",
+    "category": "open",
+    "first_year": "",
+    "adamic_adar": "3.0336835384368896",
+    "aa_percentile": "0.9864"
+   },
+   {
+    "id": "Q10-graph_agent_full-r1-h3",
+    "qid": "Q10",
+    "config": "graph_agent_full",
+    "a": "gelatine",
+    "b": "production rate",
+    "category": "open",
+    "first_year": "",
+    "adamic_adar": "1.8512067794799805",
+    "aa_percentile": "0.9702"
+   },
+   {
+    "id": "Q10-graph_agent_full-r1-h3",
+    "qid": "Q10",
+    "config": "graph_agent_full",
+    "a": "gelatine",
+    "b": "volatile fatty acid",
+    "category": "known",
+    "first_year": "2022",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q10-graph_agent_full-r1-h3",
+    "qid": "Q10",
+    "config": "graph_agent_full",
+    "a": "high protein substrate",
+    "b": "inoculum to substrate ratio",
+    "category": "open",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q10-graph_agent_full-r1-h3",
+    "qid": "Q10",
+    "config": "graph_agent_full",
+    "a": "high protein substrate",
+    "b": "mesophilic",
+    "category": "open",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q10-graph_agent_full-r1-h3",
+    "qid": "Q10",
+    "config": "graph_agent_full",
+    "a": "high protein substrate",
+    "b": "methane yield",
+    "category": "confirmed",
+    "first_year": "2025",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q10-graph_agent_full-r1-h3",
+    "qid": "Q10",
+    "config": "graph_agent_full",
+    "a": "high protein substrate",
+    "b": "methanogenic community",
+    "category": "open",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q10-graph_agent_full-r1-h3",
+    "qid": "Q10",
+    "config": "graph_agent_full",
+    "a": "high protein substrate",
+    "b": "production rate",
+    "category": "open",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q10-graph_agent_full-r1-h3",
+    "qid": "Q10",
+    "config": "graph_agent_full",
+    "a": "high protein substrate",
+    "b": "volatile fatty acid",
+    "category": "open",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q10-graph_agent_full-r1-h3",
+    "qid": "Q10",
+    "config": "graph_agent_full",
+    "a": "inoculum to substrate ratio",
+    "b": "mesophilic",
+    "category": "confirmed",
+    "first_year": "2026",
+    "adamic_adar": "20.263450622558594",
+    "aa_percentile": "0.9997"
+   },
+   {
+    "id": "Q10-graph_agent_full-r1-h3",
+    "qid": "Q10",
+    "config": "graph_agent_full",
+    "a": "inoculum to substrate ratio",
+    "b": "methane yield",
+    "category": "known",
+    "first_year": "2005",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q10-graph_agent_full-r1-h3",
+    "qid": "Q10",
+    "config": "graph_agent_full",
+    "a": "inoculum to substrate ratio",
+    "b": "methanogenic community",
+    "category": "known",
+    "first_year": "2015",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q10-graph_agent_full-r1-h3",
+    "qid": "Q10",
+    "config": "graph_agent_full",
+    "a": "inoculum to substrate ratio",
+    "b": "production rate",
+    "category": "known",
+    "first_year": "2022",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q10-graph_agent_full-r1-h3",
+    "qid": "Q10",
+    "config": "graph_agent_full",
+    "a": "inoculum to substrate ratio",
+    "b": "volatile fatty acid",
+    "category": "known",
+    "first_year": "2013",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q10-graph_agent_full-r1-h3",
+    "qid": "Q10",
+    "config": "graph_agent_full",
+    "a": "mesophilic",
+    "b": "methane yield",
+    "category": "known",
+    "first_year": "1993",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q10-graph_agent_full-r1-h3",
+    "qid": "Q10",
+    "config": "graph_agent_full",
+    "a": "mesophilic",
+    "b": "methanogenic community",
+    "category": "known",
+    "first_year": "2015",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q10-graph_agent_full-r1-h3",
+    "qid": "Q10",
+    "config": "graph_agent_full",
+    "a": "mesophilic",
+    "b": "production rate",
+    "category": "confirmed",
+    "first_year": "2025",
+    "adamic_adar": "6.748970985412598",
+    "aa_percentile": "0.9967"
+   },
+   {
+    "id": "Q10-graph_agent_full-r1-h3",
+    "qid": "Q10",
+    "config": "graph_agent_full",
+    "a": "mesophilic",
+    "b": "volatile fatty acid",
+    "category": "known",
+    "first_year": "1985",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q10-graph_agent_full-r1-h3",
+    "qid": "Q10",
+    "config": "graph_agent_full",
+    "a": "methane yield",
+    "b": "methanogenic community",
+    "category": "known",
+    "first_year": "2016",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q10-graph_agent_full-r1-h3",
+    "qid": "Q10",
+    "config": "graph_agent_full",
+    "a": "methane yield",
+    "b": "production rate",
+    "category": "known",
+    "first_year": "1986",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q10-graph_agent_full-r1-h3",
+    "qid": "Q10",
+    "config": "graph_agent_full",
+    "a": "methane yield",
+    "b": "volatile fatty acid",
+    "category": "known",
+    "first_year": "1997",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q10-graph_agent_full-r1-h3",
+    "qid": "Q10",
+    "config": "graph_agent_full",
+    "a": "methanogenic community",
+    "b": "production rate",
+    "category": "open",
+    "first_year": "",
+    "adamic_adar": "5.479254245758057",
+    "aa_percentile": "0.9951"
+   },
+   {
+    "id": "Q10-graph_agent_full-r1-h3",
+    "qid": "Q10",
+    "config": "graph_agent_full",
+    "a": "methanogenic community",
+    "b": "volatile fatty acid",
+    "category": "known",
+    "first_year": "2009",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q10-graph_agent_full-r1-h3",
+    "qid": "Q10",
+    "config": "graph_agent_full",
+    "a": "production rate",
+    "b": "volatile fatty acid",
+    "category": "known",
+    "first_year": "2014",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   }
+  ],
+  "judges": {
+   "plausibility": 4.33,
+   "novelty": 3.0,
+   "specificity": 4.0,
+   "relevance": 5.0,
+   "useful": 1.0
+  },
+  "control": [
+   {
+    "hypothesis": "For easily biodegradable substrates like glucose, varying the inoculum-to-substrate ratio (ISR) between 1 and 4 (VS basis) in mesophilic BMP tests will have an insignificant impact (less than 5% change) on the total methane yield.",
+    "verdicts": {
+     "threshold_or_optimum_claim": 1
+    }
+   },
+   {
+    "hypothesis": "For lignocellulosic biomass (e.g., corn stover), increasing the inoculum-to-substrate ratio (ISR) from 1 to 3 (VS basis) in mesophilic BMP tests will increase the methane production rate by 15-20%, but the total methane yield will show a less pronounced increase (less than 10%).",
+    "verdicts": {
+     "contradicted": 2
+    }
+   },
+   {
+    "hypothesis": "Increasing the inoculum-to-substrate ratio (ISR) in mesophilic BMP tests of food waste will decrease the lag phase, but the specific magnitude of the decrease is not consistently supported by the provided literature for a 50% reduction from 28 to 13 days.",
+    "verdicts": {
+     "mixed": 1
+    }
+   }
+  ],
+  "agent": {
+   "keywords": [
+    "Inoculum source",
+    "Substrate composition",
+    "Degradation pathways",
+    "Microbial community",
+    "Volatile fatty acids",
+    "Buffering capacity"
+   ],
+   "metrics": [
+    "Methane yield",
+    "Methane production rate",
+    "Lag phase"
+   ],
+   "matched": {
+    "Inoculum source": [
+     "inoculum source",
+     1.0
+    ],
+    "Substrate composition": [
+     "substrate composition",
+     1.0
+    ],
+    "Degradation pathways": [
+     "degradation pathway",
+     0.946
+    ],
+    "Microbial community": [
+     "microbial community",
+     1.0
+    ],
+    "Volatile fatty acids": [
+     "volatile fatty acid",
+     0.967
+    ],
+    "Buffering capacity": [
+     "buffering capacity",
+     1.0
+    ],
+    "Methane yield": [
+     "methane yield",
+     1.0
+    ],
+    "Methane production rate": [
+     "methane production rate",
+     1.0
+    ],
+    "Lag phase": [
+     "lag phase",
+     1.0
+    ]
+   },
+   "n_paths_shown": 9
+  }
+ },
+ {
+  "category": "supported",
+  "rule": "strict",
+  "id": "Q06-graph_agent_full-r2-h3",
+  "question": "Does mechanical size reduction increase the methane yield of agricultural residues?",
+  "hypothesis": {
+   "hypothesis": "Mechanical size reduction of agricultural residues, such as sugarcane bagasse, to increase surface area will increase methane yield by approximately 10-20% in mesophilic anaerobic digestion tests.",
+   "rationale": "Increased surface area due to size reduction improves contact between the substrate and microorganisms, enhancing biomethanation. This facilitates faster hydrolysis and acidogenesis, key steps in the anaerobic digestion process, and an increased degradation rate of lignocelluloses is known to improve biogas production."
+  },
+  "draft": {
+   "hypothesis": "For agricultural residues with high lignocellulosic content, mechanical size reduction will improve overall biodegradability, leading to an increase in total biogas production by 5-15% compared to untreated residues in continuous flow reactors operating at 37°C.",
+   "rationale": "Milling, grinding, and chipping increase the surface area and solubility of the substrate, thereby improving its biodegradability. This enhanced availability of organic matter for microbial consumption directly boosts biogas production."
+  },
+  "claims": [
+   {
+    "qid": "Q06",
+    "config": "graph_agent_full",
+    "run": "2",
+    "h": "3",
+    "factor": "mechanical size reduction",
+    "factor_kind": "pretreatment",
+    "direction": "increases",
+    "outcome": "methane yield",
+    "substrate": "agricultural residues",
+    "magnitude": "approximately 10-20%",
+    "conditions": "of agricultural residues, such as sugarcane bagasse, in mesophilic anaerobic digestion tests",
+    "shape": "monotonic",
+    "status": "checked",
+    "level": "all",
+    "variable": "bmp_ultimate_ml_g_vs",
+    "test": "treatment",
+    "verdict": "supported",
+    "n_studies": "2",
+    "votes_for": "2",
+    "votes_against": "0",
+    "details": "Oliwit_2020: + mechanical: 202 (n=1) vs control 170 (n=1) | Ewunie_2021: + mechanical: 350 (n=1) vs control 201 (n=1)"
+   }
+  ],
+  "pairs": [
+   {
+    "id": "Q06-graph_agent_full-r2-h3",
+    "qid": "Q06",
+    "config": "graph_agent_full",
+    "a": "agricultural residue",
+    "b": "mechanical size reduction",
+    "category": "confirmed",
+    "first_year": "2025",
+    "adamic_adar": "1.02226722240448",
+    "aa_percentile": "0.9322"
+   },
+   {
+    "id": "Q06-graph_agent_full-r2-h3",
+    "qid": "Q06",
+    "config": "graph_agent_full",
+    "a": "agricultural residue",
+    "b": "mesophilic anaerobic digestion",
+    "category": "confirmed",
+    "first_year": "2025",
+    "adamic_adar": "50.51457977294922",
+    "aa_percentile": "1.0"
+   },
+   {
+    "id": "Q06-graph_agent_full-r2-h3",
+    "qid": "Q06",
+    "config": "graph_agent_full",
+    "a": "agricultural residue",
+    "b": "methane yield",
+    "category": "known",
+    "first_year": "2006",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q06-graph_agent_full-r2-h3",
+    "qid": "Q06",
+    "config": "graph_agent_full",
+    "a": "agricultural residue",
+    "b": "sugarcane bagasse",
+    "category": "known",
+    "first_year": "2011",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q06-graph_agent_full-r2-h3",
+    "qid": "Q06",
+    "config": "graph_agent_full",
+    "a": "agricultural residue",
+    "b": "surface area",
+    "category": "confirmed",
+    "first_year": "2025",
+    "adamic_adar": "18.314685821533203",
+    "aa_percentile": "0.9996"
+   },
+   {
+    "id": "Q06-graph_agent_full-r2-h3",
+    "qid": "Q06",
+    "config": "graph_agent_full",
+    "a": "mechanical size reduction",
+    "b": "mesophilic anaerobic digestion",
+    "category": "open",
+    "first_year": "",
+    "adamic_adar": "1.2953996658325195",
+    "aa_percentile": "0.9507"
+   },
+   {
+    "id": "Q06-graph_agent_full-r2-h3",
+    "qid": "Q06",
+    "config": "graph_agent_full",
+    "a": "mechanical size reduction",
+    "b": "methane yield",
+    "category": "open",
+    "first_year": "",
+    "adamic_adar": "2.8913137912750244",
+    "aa_percentile": "0.9852"
+   },
+   {
+    "id": "Q06-graph_agent_full-r2-h3",
+    "qid": "Q06",
+    "config": "graph_agent_full",
+    "a": "mechanical size reduction",
+    "b": "sugarcane bagasse",
+    "category": "confirmed",
+    "first_year": "2025",
+    "adamic_adar": "1.2536389827728271",
+    "aa_percentile": "0.9485"
+   },
+   {
+    "id": "Q06-graph_agent_full-r2-h3",
+    "qid": "Q06",
+    "config": "graph_agent_full",
+    "a": "mechanical size reduction",
+    "b": "surface area",
+    "category": "open",
+    "first_year": "",
+    "adamic_adar": "0.7490316033363342",
+    "aa_percentile": "0.8999"
+   },
+   {
+    "id": "Q06-graph_agent_full-r2-h3",
+    "qid": "Q06",
+    "config": "graph_agent_full",
+    "a": "mesophilic anaerobic digestion",
+    "b": "methane yield",
+    "category": "known",
+    "first_year": "1999",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q06-graph_agent_full-r2-h3",
+    "qid": "Q06",
+    "config": "graph_agent_full",
+    "a": "mesophilic anaerobic digestion",
+    "b": "sugarcane bagasse",
+    "category": "known",
+    "first_year": "2019",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q06-graph_agent_full-r2-h3",
+    "qid": "Q06",
+    "config": "graph_agent_full",
+    "a": "mesophilic anaerobic digestion",
+    "b": "surface area",
+    "category": "known",
+    "first_year": "2011",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q06-graph_agent_full-r2-h3",
+    "qid": "Q06",
+    "config": "graph_agent_full",
+    "a": "methane yield",
+    "b": "sugarcane bagasse",
+    "category": "known",
+    "first_year": "2012",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q06-graph_agent_full-r2-h3",
+    "qid": "Q06",
+    "config": "graph_agent_full",
+    "a": "methane yield",
+    "b": "surface area",
+    "category": "known",
+    "first_year": "2018",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q06-graph_agent_full-r2-h3",
+    "qid": "Q06",
+    "config": "graph_agent_full",
+    "a": "sugarcane bagasse",
+    "b": "surface area",
+    "category": "open",
+    "first_year": "",
+    "adamic_adar": "12.68835735321045",
+    "aa_percentile": "0.9992"
+   }
+  ],
+  "judges": {
+   "plausibility": 5.0,
+   "novelty": 3.0,
+   "specificity": 4.33,
+   "relevance": 5.0,
+   "useful": 1.0
+  },
+  "control": [
+   {
+    "hypothesis": "Mechanical size reduction of agricultural residues, specifically lignocellulosic biomass like barley straw and wheat straw, to particle sizes between 0.2 cm and 5.0 cm will increase methane yield by 19-84% in anaerobic digestion, compared to unreduced material. (Rationale: Smaller particle sizes increase the surface area available for microbial attack, enhancing hydrolysis rates and enzyme accessibility to complex lignocellulosic structures. This facilitates a more complete degradation of organic matter into methane.)",
+    "verdicts": {
+     "threshold_or_optimum_claim": 1
+    }
+   },
+   {
+    "hypothesis": "Pre-treatment of agricultural residues through grinding and milling to reduce biomass particle size will lead to an improvement in the digestibility of biomass by exposing more biodegradable organic matter, leading to a higher conversion efficiency of volatile solids into biogas and methane.",
+    "verdicts": {
+     "outcome_not_in_database": 2
+    }
+   },
+   {
+    "hypothesis": "Mechanical size reduction of agricultural residues will lead to improved bioreactor rheology, resulting in a reduction in viscosity and prevention of floating layers in anaerobic digesters, indirectly supporting higher methane production.",
+    "verdicts": {
+     "outcome_not_in_database": 3,
+     "supported": 1
+    }
+   }
+  ],
+  "agent": {
+   "keywords": [
+    "particle size",
+    "surface area",
+    "lignocellulose content",
+    "hydrolysis rate",
+    "enzyme accessibility",
+    "bioreactor rheology"
+   ],
+   "metrics": [
+    "methane yield",
+    "biogas production",
+    "volatile solids reduction"
+   ],
+   "matched": {
+    "particle size": [
+     "particle size",
+     1.0
+    ],
+    "surface area": [
+     "surface area",
+     1.0
+    ],
+    "lignocellulose content": [
+     "lignocellulosic content",
+     0.954
+    ],
+    "hydrolysis rate": [
+     "hydrolysis rate",
+     1.0
+    ],
+    "enzyme accessibility": [
+     "enzyme accessibility",
+     1.0
+    ],
+    "bioreactor rheology": [
+     "rheology",
+     0.773
+    ],
+    "methane yield": [
+     "methane yield",
+     1.0
+    ],
+    "biogas production": [
+     "biogas production",
+     1.0
+    ],
+    "volatile solids reduction": [
+     "volatile solid reduction",
+     0.956
+    ]
+   },
+   "n_paths_shown": 7
+  }
+ },
+ {
+  "category": "no_data",
+  "rule": "strict",
+  "id": "Q15-graph_agent_full-r1-h2",
+  "question": "How can the lag phase of methane production be shortened for slowly degradable substrates?",
+  "hypothesis": {
+   "hypothesis": "Co-digestion of high-fat, high-protein slowly degradable substrates (e.g., ensilaged fish waste) with an alkaline organic material (e.g., cow manure) in a mesophilic continuous stirred-tank reactor (CSTR) will shorten the lag phase of methane production and improve volatile solids reduction, compared to mono-digestion.",
+   "rationale": "Co-digestion improves nutrient balance and dilutes toxic compounds like ammonia and long-chain fatty acids (LCFAs), which are known inhibitors of methanogens and anaerobic digestion. This leads to reduced microbial growth retardation and a faster onset of methane production."
+  },
+  "draft": {
+   "hypothesis": "Co-digestion of high-fat, high-protein slowly degradable substrates (e.g., ensilaged fish waste) with an alkaline organic material (e.g., cow manure) at a substrate-to-inoculum (S/I) ratio of 0.50 in a mesophilic continuous stirred-tank reactor (CSTR) will shorten the lag phase of methane production by at least 50% (from approximately 20-25 days to 10-12 days) and improve volatile solids reduction by 10-15%, compared to mono-digestion.",
+   "rationale": "Co-digestion improves nutrient balance and dilutes toxic compounds like ammonia and long-chain fatty acids (LCFAs), which are known inhibitors of methanogens and anaerobic digestion. This leads to reduced microbial growth retardation and a faster onset of methane production."
+  },
+  "claims": [
+   {
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "run": "1",
+    "h": "2",
+    "factor": "co-digestion",
+    "factor_kind": "other",
+    "direction": "decreases",
+    "outcome": "lag phase of methane production",
+    "substrate": "high-fat, high-protein slowly degradable substrates (e.g., ensilaged fish waste)",
+    "magnitude": "",
+    "conditions": "with an alkaline organic material (e.g., cow manure)",
+    "shape": "monotonic",
+    "status": "factor_not_in_database",
+    "level": "",
+    "variable": "",
+    "test": "",
+    "verdict": "",
+    "n_studies": "",
+    "votes_for": "",
+    "votes_against": "",
+    "details": ""
+   },
+   {
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "run": "1",
+    "h": "2",
+    "factor": "co-digestion",
+    "factor_kind": "other",
+    "direction": "increases",
+    "outcome": "volatile solids reduction",
+    "substrate": "high-fat, high-protein slowly degradable substrates (e.g., ensilaged fish waste)",
+    "magnitude": "",
+    "conditions": "with an alkaline organic material (e.g., cow manure)",
+    "shape": "monotonic",
+    "status": "factor_not_in_database",
+    "level": "",
+    "variable": "",
+    "test": "",
+    "verdict": "",
+    "n_studies": "",
+    "votes_for": "",
+    "votes_against": "",
+    "details": ""
+   }
+  ],
+  "pairs": [
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "alkalineorganicmaterial",
+    "b": "co-digestion",
+    "category": "new_concept",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "alkalineorganicmaterial",
+    "b": "continuous stirred tank reactor",
+    "category": "new_concept",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "alkalineorganicmaterial",
+    "b": "cow manure",
+    "category": "new_concept",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "alkalineorganicmaterial",
+    "b": "ensilagedfishwaste",
+    "category": "new_concept",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "alkalineorganicmaterial",
+    "b": "highfatsubstrate",
+    "category": "new_concept",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "alkalineorganicmaterial",
+    "b": "high protein substrate",
+    "category": "new_concept",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "alkalineorganicmaterial",
+    "b": "lag phase",
+    "category": "new_concept",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "alkalineorganicmaterial",
+    "b": "mesophilic condition",
+    "category": "new_concept",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "alkalineorganicmaterial",
+    "b": "mono-digestion",
+    "category": "new_concept",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "alkalineorganicmaterial",
+    "b": "slowly degradable substrate",
+    "category": "new_concept",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "alkalineorganicmaterial",
+    "b": "volatile solid reduction",
+    "category": "new_concept",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "co-digestion",
+    "b": "continuous stirred tank reactor",
+    "category": "known",
+    "first_year": "2013",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "co-digestion",
+    "b": "cow manure",
+    "category": "known",
+    "first_year": "2006",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "co-digestion",
+    "b": "ensilagedfishwaste",
+    "category": "new_concept",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "co-digestion",
+    "b": "highfatsubstrate",
+    "category": "new_concept",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "co-digestion",
+    "b": "high protein substrate",
+    "category": "known",
+    "first_year": "2020",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "co-digestion",
+    "b": "lag phase",
+    "category": "known",
+    "first_year": "2012",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "co-digestion",
+    "b": "mesophilic condition",
+    "category": "known",
+    "first_year": "2003",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "co-digestion",
+    "b": "mono-digestion",
+    "category": "known",
+    "first_year": "2010",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "co-digestion",
+    "b": "slowly degradable substrate",
+    "category": "open",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "co-digestion",
+    "b": "volatile solid reduction",
+    "category": "known",
+    "first_year": "2013",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "continuous stirred tank reactor",
+    "b": "cow manure",
+    "category": "known",
+    "first_year": "2014",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "continuous stirred tank reactor",
+    "b": "ensilagedfishwaste",
+    "category": "new_concept",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "continuous stirred tank reactor",
+    "b": "highfatsubstrate",
+    "category": "new_concept",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "continuous stirred tank reactor",
+    "b": "high protein substrate",
+    "category": "open",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "continuous stirred tank reactor",
+    "b": "lag phase",
+    "category": "known",
+    "first_year": "2011",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "continuous stirred tank reactor",
+    "b": "mesophilic condition",
+    "category": "known",
+    "first_year": "2006",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "continuous stirred tank reactor",
+    "b": "mono-digestion",
+    "category": "known",
+    "first_year": "2013",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "continuous stirred tank reactor",
+    "b": "slowly degradable substrate",
+    "category": "open",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "continuous stirred tank reactor",
+    "b": "volatile solid reduction",
+    "category": "known",
+    "first_year": "2019",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "cow manure",
+    "b": "ensilagedfishwaste",
+    "category": "new_concept",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "cow manure",
+    "b": "highfatsubstrate",
+    "category": "new_concept",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "cow manure",
+    "b": "high protein substrate",
+    "category": "open",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "cow manure",
+    "b": "lag phase",
+    "category": "known",
+    "first_year": "1991",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "cow manure",
+    "b": "mesophilic condition",
+    "category": "known",
+    "first_year": "2011",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "cow manure",
+    "b": "mono-digestion",
+    "category": "known",
+    "first_year": "2019",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "cow manure",
+    "b": "slowly degradable substrate",
+    "category": "open",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "cow manure",
+    "b": "volatile solid reduction",
+    "category": "known",
+    "first_year": "2019",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "ensilagedfishwaste",
+    "b": "highfatsubstrate",
+    "category": "new_concept",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "ensilagedfishwaste",
+    "b": "high protein substrate",
+    "category": "new_concept",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "ensilagedfishwaste",
+    "b": "lag phase",
+    "category": "new_concept",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "ensilagedfishwaste",
+    "b": "mesophilic condition",
+    "category": "new_concept",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "ensilagedfishwaste",
+    "b": "mono-digestion",
+    "category": "new_concept",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "ensilagedfishwaste",
+    "b": "slowly degradable substrate",
+    "category": "new_concept",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "ensilagedfishwaste",
+    "b": "volatile solid reduction",
+    "category": "new_concept",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "highfatsubstrate",
+    "b": "high protein substrate",
+    "category": "new_concept",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "highfatsubstrate",
+    "b": "lag phase",
+    "category": "new_concept",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "highfatsubstrate",
+    "b": "mesophilic condition",
+    "category": "new_concept",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "highfatsubstrate",
+    "b": "mono-digestion",
+    "category": "new_concept",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "highfatsubstrate",
+    "b": "slowly degradable substrate",
+    "category": "new_concept",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "highfatsubstrate",
+    "b": "volatile solid reduction",
+    "category": "new_concept",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "high protein substrate",
+    "b": "lag phase",
+    "category": "open",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "high protein substrate",
+    "b": "mesophilic condition",
+    "category": "open",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "high protein substrate",
+    "b": "mono-digestion",
+    "category": "open",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "high protein substrate",
+    "b": "slowly degradable substrate",
+    "category": "open",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "high protein substrate",
+    "b": "volatile solid reduction",
+    "category": "open",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "lag phase",
+    "b": "mesophilic condition",
+    "category": "known",
+    "first_year": "2016",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "lag phase",
+    "b": "mono-digestion",
+    "category": "known",
+    "first_year": "2015",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "lag phase",
+    "b": "slowly degradable substrate",
+    "category": "confirmed",
+    "first_year": "2026",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "lag phase",
+    "b": "volatile solid reduction",
+    "category": "confirmed",
+    "first_year": "2026",
+    "adamic_adar": "43.90195083618164",
+    "aa_percentile": "1.0"
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "mesophilic condition",
+    "b": "mono-digestion",
+    "category": "known",
+    "first_year": "2019",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "mesophilic condition",
+    "b": "slowly degradable substrate",
+    "category": "open",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "mesophilic condition",
+    "b": "volatile solid reduction",
+    "category": "known",
+    "first_year": "1999",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "mono-digestion",
+    "b": "slowly degradable substrate",
+    "category": "open",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "mono-digestion",
+    "b": "volatile solid reduction",
+    "category": "known",
+    "first_year": "2020",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   },
+   {
+    "id": "Q15-graph_agent_full-r1-h2",
+    "qid": "Q15",
+    "config": "graph_agent_full",
+    "a": "slowly degradable substrate",
+    "b": "volatile solid reduction",
+    "category": "open",
+    "first_year": "",
+    "adamic_adar": "",
+    "aa_percentile": ""
+   }
+  ],
+  "judges": {
+   "plausibility": 4.67,
+   "novelty": 3.33,
+   "specificity": 4.0,
+   "relevance": 5.0,
+   "useful": 1.0
+  },
+  "control": [
+   {
+    "hypothesis": "For lignocellulosic substrates like animal manure, applying a chemical pre-treatment (e.g., alkaline treatment with NaOH) will reduce the methane production lag phase and enhance the digestibility of the substrate compared to untreated substrate in batch anaerobic digestion at mesophilic temperatures (e.g., 37°C).",
+    "verdicts": {
+     "factor_not_in_database": 2
+    }
+   },
+   {
+    "hypothesis": "Co-digestion of high-fat, high-protein substrates (e.g., fish waste) with an alkaline organic material (e.g., cow manure) will shorten the lag phase of methane production and prevent VFA accumulation compared to mono-digestion of the fatty substrate in batch anaerobic digestion at mesophilic temperatures.",
+    "verdicts": {
+     "factor_not_in_database": 2
+    }
+   },
+   {
+    "hypothesis": "Supplementation with trace elements such as cobalt (0.1-0.5 mg/kg), nickel (1.6-3.0 mg/kg), and iron (0.3-0.6 g/kg) to a low-trace-element substrate will reduce the methane production lag phase by at least 15% and improve overall methane yield by 10-20% in batch anaerobic digestion at mesophilic temperatures.",
+    "verdicts": {
+     "threshold_or_optimum_claim": 2
+    }
+   }
+  ],
+  "agent": {
+   "keywords": [
+    "microbial community",
+    "hydrolytic enzymes",
+    "pre-treatment methods",
+    "co-digestion strategies",
+    "operational parameters",
+    "trace element supplementation"
+   ],
+   "metrics": [
+    "methane yield",
+    "lag phase duration",
+    "volatile solids reduction"
+   ],
+   "matched": {
+    "microbial community": [
+     "microbial community",
+     1.0
+    ],
+    "hydrolytic enzymes": [
+     "hydrolytic enzyme",
+     0.964
+    ],
+    "pre-treatment methods": [
+     "efficient and selective pre-treatment",
+     0.864
+    ],
+    "co-digestion strategies": [
+     "co-digestion approach",
+     0.926
+    ],
+    "operational parameters": [
+     "operational parameter",
+     0.942
+    ],
+    "trace element supplementation": [
+     "supplementing trace element",
+     0.942
+    ],
+    "methane yield": [
+     "methane yield",
+     1.0
+    ],
+    "lag phase duration": [
+     "lag phase duration",
+     1.0
+    ],
+    "volatile solids reduction": [
+     "volatile solid reduction",
+     0.956
+    ]
+   },
+   "n_paths_shown": 8
+  }
+ }
+]
