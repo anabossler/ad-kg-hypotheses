@@ -1,0 +1,1033 @@
+{
+ "model": "meta-llama/llama-3.3-70b-instruct",
+ "runs": 3,
+ "temperature": 0.7,
+ "seed": 20261201,
+ "configs": [
+  "llm",
+  "rag",
+  "graph_agent_full",
+  "agent_full_nograph"
+ ],
+ "calls": {
+  "api": 1584,
+  "cached": 396
+ },
+ "usage": {
+  "prompt_tokens": 2826103,
+  "completion_tokens": 133960,
+  "total_tokens": 2960063,
+  "cost": 1.130914889999998,
+  "is_byok": 0
+ },
+ "spent_usd_this_session": 1.131,
+ "missing_cases": {},
+ "invalid_runs": {
+  "llm": 0,
+  "rag": 0,
+  "graph_agent_full": 0,
+  "agent_full_nograph": 0
+ },
+ "run_spread_median": {
+  "llm": 20.0,
+  "rag": 30.0,
+  "graph_agent_full": 30.0,
+  "agent_full_nograph": 30.0
+ },
+ "own_article_found": {
+  "corpus": 2,
+  "broad": 0,
+  "studies": 71
+ },
+ "test": {
+  "n_cases": 46,
+  "n_studies": 11,
+  "bmp_mean": 217.2,
+  "metrics": {
+   "llm": {
+    "mae": 124.16,
+    "rmse": 161.206,
+    "r2": -0.403,
+    "mae_ci95": [
+     73.03,
+     180.96
+    ],
+    "rmse_ci95": [
+     102.76,
+     213.02
+    ],
+    "r2_ci95": [
+     -2.59,
+     0.18
+    ],
+    "mae_by_class": {
+     "carbohydrate_rich": [
+      229.6,
+      7
+     ],
+     "lignocellulosic": [
+      46.5,
+      15
+     ],
+     "manure_slurry": [
+      160.3,
+      15
+     ],
+     "mixed_complex": [
+      133.5,
+      5
+     ],
+     "protein_rich": [
+      83.6,
+      4
+     ]
+    }
+   },
+   "rag": {
+    "mae": 138.499,
+    "rmse": 165.266,
+    "r2": -0.475,
+    "mae_ci95": [
+     97.59,
+     180.44
+    ],
+    "rmse_ci95": [
+     119.92,
+     203.62
+    ],
+    "r2_ci95": [
+     -2.65,
+     0.02
+    ],
+    "mae_by_class": {
+     "carbohydrate_rich": [
+      213.8,
+      7
+     ],
+     "lignocellulosic": [
+      81.6,
+      15
+     ],
+     "manure_slurry": [
+      161.0,
+      15
+     ],
+     "mixed_complex": [
+      154.7,
+      5
+     ],
+     "protein_rich": [
+      115.4,
+      4
+     ]
+    }
+   },
+   "graph_agent_full": {
+    "mae": 120.944,
+    "rmse": 154.752,
+    "r2": -0.293,
+    "mae_ci95": [
+     80.15,
+     170.25
+    ],
+    "rmse_ci95": [
+     105.12,
+     206.98
+    ],
+    "r2_ci95": [
+     -1.78,
+     0.14
+    ],
+    "mae_by_class": {
+     "carbohydrate_rich": [
+      230.8,
+      7
+     ],
+     "lignocellulosic": [
+      43.5,
+      15
+     ],
+     "manure_slurry": [
+      139.6,
+      15
+     ],
+     "mixed_complex": [
+      130.5,
+      5
+     ],
+     "protein_rich": [
+      137.1,
+      4
+     ]
+    }
+   },
+   "agent_full_nograph": {
+    "mae": 117.986,
+    "rmse": 152.025,
+    "r2": -0.248,
+    "mae_ci95": [
+     77.3,
+     166.1
+    ],
+    "rmse_ci95": [
+     102.98,
+     203.23
+    ],
+    "r2_ci95": [
+     -1.62,
+     0.15
+    ],
+    "mae_by_class": {
+     "carbohydrate_rich": [
+      223.3,
+      7
+     ],
+     "lignocellulosic": [
+      42.1,
+      15
+     ],
+     "manure_slurry": [
+      136.4,
+      15
+     ],
+     "mixed_complex": [
+      117.7,
+      5
+     ],
+     "protein_rich": [
+      149.6,
+      4
+     ]
+    }
+   },
+   "curated|median_global": {
+    "mae": 125.208,
+    "rmse": 154.255,
+    "r2": -0.285,
+    "mae_ci95": [
+     78.63,
+     172.6
+    ],
+    "rmse_ci95": [
+     105.2,
+     193.92
+    ],
+    "r2_ci95": [
+     -2.0,
+     -0.01
+    ],
+    "mae_by_class": {
+     "carbohydrate_rich": [
+      177.6,
+      7
+     ],
+     "lignocellulosic": [
+      59.7,
+      15
+     ],
+     "manure_slurry": [
+      157.2,
+      15
+     ],
+     "mixed_complex": [
+      126.5,
+      5
+     ],
+     "protein_rich": [
+      157.3,
+      4
+     ]
+    }
+   },
+   "curated|median_class": {
+    "mae": 124.409,
+    "rmse": 155.831,
+    "r2": -0.311,
+    "mae_ci95": [
+     76.91,
+     176.15
+    ],
+    "rmse_ci95": [
+     103.34,
+     205.52
+    ],
+    "r2_ci95": [
+     -2.07,
+     0.09
+    ],
+    "mae_by_class": {
+     "carbohydrate_rich": [
+      216.9,
+      7
+     ],
+     "lignocellulosic": [
+      49.4,
+      15
+     ],
+     "manure_slurry": [
+      145.0,
+      15
+     ],
+     "mixed_complex": [
+      142.3,
+      5
+     ],
+     "protein_rich": [
+      144.3,
+      4
+     ]
+    }
+   },
+   "curated|random_forest": {
+    "mae": 142.132,
+    "rmse": 164.217,
+    "r2": -0.456,
+    "mae_ci95": [
+     105.78,
+     178.47
+    ],
+    "rmse_ci95": [
+     127.99,
+     196.61
+    ],
+    "r2_ci95": [
+     -2.18,
+     -0.17
+    ],
+    "mae_by_class": {
+     "carbohydrate_rich": [
+      203.6,
+      7
+     ],
+     "lignocellulosic": [
+      109.3,
+      15
+     ],
+     "manure_slurry": [
+      143.6,
+      15
+     ],
+     "mixed_complex": [
+      106.2,
+      5
+     ],
+     "protein_rich": [
+      197.2,
+      4
+     ]
+    }
+   },
+   "curated|xgboost": {
+    "mae": 139.421,
+    "rmse": 163.485,
+    "r2": -0.443,
+    "mae_ci95": [
+     102.89,
+     178.5
+    ],
+    "rmse_ci95": [
+     124.46,
+     200.44
+    ],
+    "r2_ci95": [
+     -2.12,
+     -0.15
+    ],
+    "mae_by_class": {
+     "carbohydrate_rich": [
+      214.0,
+      7
+     ],
+     "lignocellulosic": [
+      103.2,
+      15
+     ],
+     "manure_slurry": [
+      130.5,
+      15
+     ],
+     "mixed_complex": [
+      114.6,
+      5
+     ],
+     "protein_rich": [
+      209.3,
+      4
+     ]
+    }
+   },
+   "curated+automatic|median_class": {
+    "mae": 121.289,
+    "rmse": 152.81,
+    "r2": -0.261,
+    "mae_ci95": [
+     75.54,
+     171.92
+    ],
+    "rmse_ci95": [
+     100.63,
+     201.11
+    ],
+    "r2_ci95": [
+     -1.98,
+     0.16
+    ],
+    "mae_by_class": {
+     "carbohydrate_rich": [
+      209.9,
+      7
+     ],
+     "lignocellulosic": [
+      48.2,
+      15
+     ],
+     "manure_slurry": [
+      141.9,
+      15
+     ],
+     "mixed_complex": [
+      150.2,
+      5
+     ],
+     "protein_rich": [
+      127.0,
+      4
+     ]
+    }
+   },
+   "curated+automatic|random_forest": {
+    "mae": 132.993,
+    "rmse": 155.501,
+    "r2": -0.305,
+    "mae_ci95": [
+     98.18,
+     167.84
+    ],
+    "rmse_ci95": [
+     120.62,
+     184.03
+    ],
+    "r2_ci95": [
+     -2.07,
+     0.08
+    ],
+    "mae_by_class": {
+     "carbohydrate_rich": [
+      184.4,
+      7
+     ],
+     "lignocellulosic": [
+      100.9,
+      15
+     ],
+     "manure_slurry": [
+      141.8,
+      15
+     ],
+     "mixed_complex": [
+      114.8,
+      5
+     ],
+     "protein_rich": [
+      153.2,
+      4
+     ]
+    }
+   }
+  },
+  "primary": {
+   "graph_agent_full - agent_full_nograph": {
+    "diff_mae": 2.96,
+    "ci95": [
+     -2.58,
+     9.49
+    ],
+    "p": 0.321
+   }
+  },
+  "secondary": {
+   "llm - curated|median_class": {
+    "diff_mae": -0.25,
+    "ci95": [
+     -16.33,
+     15.13
+    ],
+    "p": 0.992,
+    "holm": 1.0
+   },
+   "rag - curated|median_class": {
+    "diff_mae": 14.09,
+    "ci95": [
+     -9.32,
+     38.67
+    ],
+    "p": 0.262,
+    "holm": 1.0
+   },
+   "agent_full_nograph - curated|median_class": {
+    "diff_mae": -6.42,
+    "ci95": [
+     -24.17,
+     10.54
+    ],
+    "p": 0.442,
+    "holm": 1.0
+   },
+   "graph_agent_full - curated|median_class": {
+    "diff_mae": -3.46,
+    "ci95": [
+     -20.11,
+     13.98
+    ],
+    "p": 0.685,
+    "holm": 1.0
+   },
+   "rag - llm": {
+    "diff_mae": 14.34,
+    "ci95": [
+     -5.3,
+     33.12
+    ],
+    "p": 0.144,
+    "holm": 0.72
+   }
+  },
+  "pairs": {
+   "llm": {
+    "n": 4,
+    "direction_accuracy": 0.25
+   },
+   "rag": {
+    "n": 4,
+    "direction_accuracy": 0.75
+   },
+   "graph_agent_full": {
+    "n": 4,
+    "direction_accuracy": 0.0
+   },
+   "agent_full_nograph": {
+    "n": 4,
+    "direction_accuracy": 0.25
+   },
+   "curated|median_global": {
+    "n": 4,
+    "direction_accuracy": 0.0
+   },
+   "curated|median_class": {
+    "n": 4,
+    "direction_accuracy": 0.0
+   },
+   "curated|random_forest": {
+    "n": 4,
+    "direction_accuracy": 0.5
+   },
+   "curated|xgboost": {
+    "n": 4,
+    "direction_accuracy": 0.25
+   },
+   "curated+automatic|median_class": {
+    "n": 4,
+    "direction_accuracy": 0.0
+   },
+   "curated+automatic|random_forest": {
+    "n": 4,
+    "direction_accuracy": 0.5
+   }
+  }
+ },
+ "dev_sample_exploratory": {
+  "n_cases": 60,
+  "n_studies": 60,
+  "bmp_mean": 317.3,
+  "metrics": {
+   "llm": {
+    "mae": 99.108,
+    "rmse": 130.584,
+    "r2": 0.35,
+    "mae_ci95": [
+     78.22,
+     122.31
+    ],
+    "rmse_ci95": [
+     100.47,
+     161.09
+    ],
+    "r2_ci95": [
+     -0.13,
+     0.61
+    ],
+    "mae_by_class": {
+     "carbohydrate_rich": [
+      97.9,
+      9
+     ],
+     "lignocellulosic": [
+      87.1,
+      13
+     ],
+     "lipid_rich": [
+      291.1,
+      2
+     ],
+     "manure_slurry": [
+      78.0,
+      12
+     ],
+     "mixed_complex": [
+      93.3,
+      21
+     ],
+     "protein_rich": [
+      152.4,
+      3
+     ]
+    }
+   },
+   "rag": {
+    "mae": 98.201,
+    "rmse": 129.0,
+    "r2": 0.365,
+    "mae_ci95": [
+     77.07,
+     120.71
+    ],
+    "rmse_ci95": [
+     100.01,
+     156.62
+    ],
+    "r2_ci95": [
+     -0.2,
+     0.6
+    ],
+    "mae_by_class": {
+     "carbohydrate_rich": [
+      119.4,
+      9
+     ],
+     "lignocellulosic": [
+      58.0,
+      13
+     ],
+     "lipid_rich": [
+      286.6,
+      2
+     ],
+     "manure_slurry": [
+      85.5,
+      12
+     ],
+     "mixed_complex": [
+      101.8,
+      21
+     ],
+     "protein_rich": [
+      108.4,
+      3
+     ]
+    }
+   },
+   "graph_agent_full": {
+    "mae": 106.249,
+    "rmse": 153.422,
+    "r2": 0.102,
+    "mae_ci95": [
+     78.9,
+     135.44
+    ],
+    "rmse_ci95": [
+     107.58,
+     198.72
+    ],
+    "r2_ci95": [
+     -0.21,
+     0.22
+    ],
+    "mae_by_class": {
+     "carbohydrate_rich": [
+      114.5,
+      9
+     ],
+     "lignocellulosic": [
+      79.0,
+      13
+     ],
+     "lipid_rich": [
+      511.1,
+      2
+     ],
+     "manure_slurry": [
+      51.0,
+      12
+     ],
+     "mixed_complex": [
+      104.1,
+      21
+     ],
+     "protein_rich": [
+      165.4,
+      3
+     ]
+    }
+   },
+   "agent_full_nograph": {
+    "mae": 101.93,
+    "rmse": 151.661,
+    "r2": 0.123,
+    "mae_ci95": [
+     75.21,
+     133.72
+    ],
+    "rmse_ci95": [
+     101.91,
+     202.56
+    ],
+    "r2_ci95": [
+     -0.12,
+     0.26
+    ],
+    "mae_by_class": {
+     "carbohydrate_rich": [
+      120.7,
+      9
+     ],
+     "lignocellulosic": [
+      80.4,
+      13
+     ],
+     "lipid_rich": [
+      546.1,
+      2
+     ],
+     "manure_slurry": [
+      59.5,
+      12
+     ],
+     "mixed_complex": [
+      84.9,
+      21
+     ],
+     "protein_rich": [
+      131.8,
+      3
+     ]
+    }
+   },
+   "curated|median_global": {
+    "mae": 108.348,
+    "rmse": 165.002,
+    "r2": -0.038,
+    "mae_ci95": [
+     77.94,
+     142.21
+    ],
+    "rmse_ci95": [
+     104.32,
+     222.01
+    ],
+    "r2_ci95": [
+     -0.16,
+     -0.0
+    ],
+    "mae_by_class": {
+     "carbohydrate_rich": [
+      130.0,
+      9
+     ],
+     "lignocellulosic": [
+      72.5,
+      13
+     ],
+     "lipid_rich": [
+      621.5,
+      2
+     ],
+     "manure_slurry": [
+      70.5,
+      12
+     ],
+     "mixed_complex": [
+      97.2,
+      21
+     ],
+     "protein_rich": [
+      86.2,
+      3
+     ]
+    }
+   },
+   "curated|median_class": {
+    "mae": 90.28,
+    "rmse": 122.024,
+    "r2": 0.432,
+    "mae_ci95": [
+     69.31,
+     111.49
+    ],
+    "rmse_ci95": [
+     93.33,
+     148.68
+    ],
+    "r2_ci95": [
+     -0.14,
+     0.68
+    ],
+    "mae_by_class": {
+     "carbohydrate_rich": [
+      125.4,
+      9
+     ],
+     "lignocellulosic": [
+      71.3,
+      13
+     ],
+     "lipid_rich": [
+      117.1,
+      2
+     ],
+     "manure_slurry": [
+      57.7,
+      12
+     ],
+     "mixed_complex": [
+      99.3,
+      21
+     ],
+     "protein_rich": [
+      116.4,
+      3
+     ]
+    }
+   },
+   "curated|random_forest": {
+    "mae": 85.609,
+    "rmse": 115.971,
+    "r2": 0.487,
+    "mae_ci95": [
+     66.21,
+     106.35
+    ],
+    "rmse_ci95": [
+     91.07,
+     139.84
+    ],
+    "r2_ci95": [
+     -0.04,
+     0.72
+    ],
+    "mae_by_class": {
+     "carbohydrate_rich": [
+      138.4,
+      9
+     ],
+     "lignocellulosic": [
+      62.3,
+      13
+     ],
+     "lipid_rich": [
+      109.1,
+      2
+     ],
+     "manure_slurry": [
+      59.7,
+      12
+     ],
+     "mixed_complex": [
+      88.3,
+      21
+     ],
+     "protein_rich": [
+      97.3,
+      3
+     ]
+    }
+   },
+   "curated|xgboost": {
+    "mae": 94.382,
+    "rmse": 126.099,
+    "r2": 0.394,
+    "mae_ci95": [
+     73.45,
+     117.02
+    ],
+    "rmse_ci95": [
+     98.4,
+     152.03
+    ],
+    "r2_ci95": [
+     -0.17,
+     0.62
+    ],
+    "mae_by_class": {
+     "carbohydrate_rich": [
+      118.5,
+      9
+     ],
+     "lignocellulosic": [
+      82.7,
+      13
+     ],
+     "lipid_rich": [
+      210.6,
+      2
+     ],
+     "manure_slurry": [
+      66.6,
+      12
+     ],
+     "mixed_complex": [
+      99.9,
+      21
+     ],
+     "protein_rich": [
+      67.8,
+      3
+     ]
+    }
+   },
+   "curated+automatic|median_class": {
+    "mae": 93.244,
+    "rmse": 125.866,
+    "r2": 0.396,
+    "mae_ci95": [
+     71.25,
+     115.05
+    ],
+    "rmse_ci95": [
+     95.7,
+     153.97
+    ],
+    "r2_ci95": [
+     -0.19,
+     0.65
+    ],
+    "mae_by_class": {
+     "carbohydrate_rich": [
+      118.0,
+      9
+     ],
+     "lignocellulosic": [
+      73.0,
+      13
+     ],
+     "lipid_rich": [
+      160.6,
+      2
+     ],
+     "manure_slurry": [
+      57.1,
+      12
+     ],
+     "mixed_complex": [
+      102.0,
+      21
+     ],
+     "protein_rich": [
+      144.7,
+      3
+     ]
+    }
+   },
+   "curated+automatic|random_forest": {
+    "mae": 93.633,
+    "rmse": 129.755,
+    "r2": 0.358,
+    "mae_ci95": [
+     70.19,
+     117.93
+    ],
+    "rmse_ci95": [
+     95.21,
+     160.77
+    ],
+    "r2_ci95": [
+     -0.12,
+     0.57
+    ],
+    "mae_by_class": {
+     "carbohydrate_rich": [
+      119.5,
+      9
+     ],
+     "lignocellulosic": [
+      68.1,
+      13
+     ],
+     "lipid_rich": [
+      257.0,
+      2
+     ],
+     "manure_slurry": [
+      54.6,
+      12
+     ],
+     "mixed_complex": [
+      98.4,
+      21
+     ],
+     "protein_rich": [
+      140.4,
+      3
+     ]
+    }
+   }
+  },
+  "primary": {
+   "graph_agent_full - agent_full_nograph": {
+    "diff_mae": 4.32,
+    "ci95": [
+     -8.01,
+     16.42
+    ],
+    "p": 0.512
+   }
+  },
+  "secondary": {
+   "llm - curated|median_class": {
+    "diff_mae": 8.83,
+    "ci95": [
+     -8.75,
+     28.18
+    ],
+    "p": 0.381,
+    "holm": 1.0
+   },
+   "rag - curated|median_class": {
+    "diff_mae": 7.92,
+    "ci95": [
+     -9.79,
+     26.76
+    ],
+    "p": 0.391,
+    "holm": 1.0
+   },
+   "agent_full_nograph - curated|median_class": {
+    "diff_mae": 11.65,
+    "ci95": [
+     -10.54,
+     39.78
+    ],
+    "p": 0.34,
+    "holm": 1.0
+   },
+   "graph_agent_full - curated|median_class": {
+    "diff_mae": 15.97,
+    "ci95": [
+     -4.1,
+     40.91
+    ],
+    "p": 0.136,
+    "holm": 0.68
+   },
+   "rag - llm": {
+    "diff_mae": -0.91,
+    "ci95": [
+     -14.35,
+     13.35
+    ],
+    "p": 0.907,
+    "holm": 1.0
+   }
+  },
+  "pairs": {}
+ }
+}
