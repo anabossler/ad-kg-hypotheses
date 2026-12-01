@@ -170,6 +170,32 @@ runs with a spending limit (`--max-usd`). Real costs are recorded in this file.
 6. Additional test-step outputs: recall and AUC by year of first co-occurrence (2025, 2026), and AUC by category pair
    for the 10 most frequent category pairs among positives.
 
+## Clarification 7: analysis plan for section 7
+
+Written 2026-12-01, after the link-prediction results and before any extraction from the Experiment II hypotheses.
+
+- Input: the "hypothesis" statement of every hypothesis of Experiment II (`agentes_v5/hypotheses.jsonl`, 10
+  configurations, and `agentes_llama/hypotheses.jsonl`, 3 configurations); the rationale is not used.
+- Concepts: same prompt, model (google/gemini-2.5-flash-lite), temperature and post-processing as the abstracts
+  (traced evidence, valid category, `synonyms_v4.tsv`, generic concepts dropped, spelling variants merged).
+- Each pair of concepts of a hypothesis is classified against the 24,482 abstracts: known (co-occur in a work up to
+  2024); confirmed (both concepts appear up to 2024, never together up to 2024, together for the first time in
+  2025-2026); open (both appear up to 2024, never together up to November 2026); new concept (at least one concept
+  absent up to 2024; reported, left out of the shares).
+- Hypothesis level: novel combination = at least one confirmed or open pair; with a confirmed pair = at least one
+  confirmed pair. Shares per configuration with 95 % intervals by bootstrap over questions.
+- Contrasts (paired bootstrap over questions, two-sided, Holm within each of the two hypothesis-level measures):
+  graph_agent_full - agent_full_nograph (primary pair of protocol v2), llama_graph_agent_full -
+  llama_agent_full_nograph, graph_agent - agent_nograph, graph - llm, graph_concrete - llm_concrete, rag - llm,
+  dense_rag - rag.
+- Secondary: share of pairs whose first co-occurrence falls after the generator's knowledge cutoff (Gemini 2025,
+  Llama 3.3 2024); Adamic-Adar percentile of non-known pairs in the 2024 graph; Spearman correlation between the
+  judges' novelty score (mean of the three judges) and the objective measures, with bootstrap intervals over questions.
+- Leakage check reported before the results: publication years of the broad-graph abstracts used by the graph
+  configurations; if any is from 2025 or later, the confirmed shares of those configurations are flagged.
+- Interpretation: a confirmed pair shows that the combination was later studied, not that the hypothesis is correct;
+  an open pair may be novel or may be uninteresting; the shares describe novelty, not quality.
+
 ## Deviations
 
 (none yet)
