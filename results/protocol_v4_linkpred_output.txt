@@ -1,0 +1,64 @@
+{
+ "works": 24482,
+ "concepts": 364519,
+ "dropped: generic": 30541,
+ "dropped: evidence not traced": 3940,
+ "dropped: invalid category": 103,
+ "works without concepts": 95,
+ "distinct concepts": 87636
+}
+train: graph <= 2019: 13106 nodes, 435381 edges; pairs first linked in 2020-2022: 95286 (>=2 works: 5295)  [57 s]
+validation: graph <= 2022: 16751 nodes, 607095 edges; pairs first linked in 2023-2024: 87292 (>=2 works: 3411)  [110 s]
+test: graph <= 2024: 19507 nodes, 752533 edges; pairs first linked in 2025-2026: 143419 (>=2 works: 7568)  [175 s]
+
+===== new link = co-occurrence in >= 1 work(s) of the target period
+train (gradient boosting in-sample) nodes 13106, edges 435381, positives 95286, unconnected pairs 85346398, base rate 1.12e-03
+   common_neighbours    AUC 0.912  AP 0.0574  P@100 1.000 R@100 0.0010  P@1000 0.413 R@1000 0.0044  P@10000 0.267 R@10000 0.0280
+   adamic_adar          AUC 0.915  AP 0.0603  P@100 1.000 R@100 0.0010  P@1000 0.424 R@1000 0.0046  P@10000 0.272 R@10000 0.0286
+   jaccard              AUC 0.792  AP 0.0101  P@100 0.000 R@100 0.0000  P@1000 0.002 R@1000 0.0000  P@10000 0.043 R@10000 0.0046
+   pref_attachment      AUC 0.918  AP 0.0537  P@100 0.576 R@100 0.0006  P@1000 0.403 R@1000 0.0042  P@10000 0.249 R@10000 0.0261
+   embedding_cosine     AUC 0.491  AP 0.0011  P@100 0.000 R@100 0.0000  P@1000 0.001 R@1000 0.0000  P@10000 0.003 R@10000 0.0003
+   gradient_boosting    AUC 0.935  AP 0.0830  P@100 1.000 R@100 0.0010  P@1000 0.702 R@1000 0.0074  P@10000 0.356 R@10000 0.0373
+validation nodes 16751, edges 607095, positives 87292, unconnected pairs 139595238, base rate 6.25e-04
+   common_neighbours    AUC 0.922  AP 0.0373  P@100 0.307 R@100 0.0004  P@1000 0.312 R@1000 0.0036  P@10000 0.200 R@10000 0.0230
+   adamic_adar          AUC 0.924  AP 0.0392  P@100 0.307 R@100 0.0004  P@1000 0.320 R@1000 0.0038  P@10000 0.204 R@10000 0.0234
+   jaccard              AUC 0.796  AP 0.0069  P@100 0.000 R@100 0.0000  P@1000 0.001 R@1000 0.0000  P@10000 0.040 R@10000 0.0045
+   pref_attachment      AUC 0.925  AP 0.0358  P@100 0.131 R@100 0.0002  P@1000 0.254 R@1000 0.0030  P@10000 0.171 R@10000 0.0196
+   embedding_cosine     AUC 0.486  AP 0.0006  P@100 0.000 R@100 0.0000  P@1000 0.001 R@1000 0.0000  P@10000 0.001 R@10000 0.0001
+   gradient_boosting    AUC 0.942  AP 0.0512  P@100 0.422 R@100 0.0006  P@1000 0.311 R@1000 0.0036  P@10000 0.225 R@10000 0.0258
+test nodes 19507, edges 752533, positives 143419, unconnected pairs 189355819, base rate 7.57e-04
+   common_neighbours    AUC 0.922  AP 0.0443  P@100 0.322 R@100 0.0003  P@1000 0.478 R@1000 0.0036  P@10000 0.236 R@10000 0.0165
+   adamic_adar          AUC 0.924  AP 0.0466  P@100 0.336 R@100 0.0003  P@1000 0.470 R@1000 0.0035  P@10000 0.235 R@10000 0.0164
+   jaccard              AUC 0.789  AP 0.0082  P@100 0.005 R@100 0.0000  P@1000 0.004 R@1000 0.0000  P@10000 0.043 R@10000 0.0030
+   pref_attachment      AUC 0.924  AP 0.0435  P@100 1.000 R@100 0.0007  P@1000 0.436 R@1000 0.0031  P@10000 0.236 R@10000 0.0166
+   embedding_cosine     AUC 0.486  AP 0.0007  P@100 0.000 R@100 0.0000  P@1000 0.000 R@1000 0.0000  P@10000 0.001 R@10000 0.0000
+   gradient_boosting    AUC 0.944  AP 0.0636  P@100 0.241 R@100 0.0002  P@1000 0.461 R@1000 0.0034  P@10000 0.285 R@10000 0.0200
+   gradient boosting chosen on validation: {'learning_rate': 0.1, 'max_depth': 3, 'max_iter': 300}
+   test, by year of first co-occurrence: {2025: (0.9453, 0.0053), 2026: (0.9418, 0.0038), 2027: (0.9565, 0.0)}
+
+===== new link = co-occurrence in >= 2 work(s) of the target period
+train (gradient boosting in-sample) nodes 13106, edges 435381, positives 5295, unconnected pairs 85346398, base rate 6.20e-05
+   common_neighbours    AUC 0.972  AP 0.0293  P@100 0.149 R@100 0.0028  P@1000 0.138 R@1000 0.0272  P@10000 0.073 R@10000 0.1379
+   adamic_adar          AUC 0.974  AP 0.0312  P@100 0.149 R@100 0.0028  P@1000 0.138 R@1000 0.0272  P@10000 0.076 R@10000 0.1433
+   jaccard              AUC 0.868  AP 0.0028  P@100 0.000 R@100 0.0000  P@1000 0.001 R@1000 0.0002  P@10000 0.013 R@10000 0.0240
+   pref_attachment      AUC 0.969  AP 0.0258  P@100 0.092 R@100 0.0025  P@1000 0.118 R@1000 0.0227  P@10000 0.066 R@10000 0.1243
+   embedding_cosine     AUC 0.491  AP 0.0001  P@100 0.000 R@100 0.0000  P@1000 0.000 R@1000 0.0000  P@10000 0.000 R@10000 0.0006
+   gradient_boosting    AUC 0.990  AP 0.0450  P@100 0.254 R@100 0.0055  P@1000 0.173 R@1000 0.0338  P@10000 0.079 R@10000 0.1488
+validation nodes 16751, edges 607095, positives 3411, unconnected pairs 139595238, base rate 2.44e-05
+   common_neighbours    AUC 0.978  AP 0.0200  P@100 0.177 R@100 0.0088  P@1000 0.080 R@1000 0.0249  P@10000 0.039 R@10000 0.1146
+   adamic_adar          AUC 0.979  AP 0.0203  P@100 0.172 R@100 0.0085  P@1000 0.081 R@1000 0.0252  P@10000 0.039 R@10000 0.1155
+   jaccard              AUC 0.867  AP 0.0014  P@100 0.000 R@100 0.0000  P@1000 0.002 R@1000 0.0006  P@10000 0.006 R@10000 0.0185
+   pref_attachment      AUC 0.976  AP 0.0174  P@100 0.125 R@100 0.0059  P@1000 0.068 R@1000 0.0208  P@10000 0.036 R@10000 0.1070
+   embedding_cosine     AUC 0.465  AP 0.0000  P@100 0.000 R@100 0.0000  P@1000 0.000 R@1000 0.0000  P@10000 0.000 R@10000 0.0000
+   gradient_boosting    AUC 0.986  AP 0.0285  P@100 0.314 R@100 0.0094  P@1000 0.085 R@1000 0.0267  P@10000 0.041 R@10000 0.1214
+test nodes 19507, edges 752533, positives 7568, unconnected pairs 189355819, base rate 4.00e-05
+   common_neighbours    AUC 0.979  AP 0.0218  P@100 0.174 R@100 0.0026  P@1000 0.108 R@1000 0.0152  P@10000 0.065 R@10000 0.0860
+   adamic_adar          AUC 0.980  AP 0.0233  P@100 0.167 R@100 0.0025  P@1000 0.118 R@1000 0.0168  P@10000 0.069 R@10000 0.0917
+   jaccard              AUC 0.852  AP 0.0020  P@100 0.000 R@100 0.0000  P@1000 0.001 R@1000 0.0001  P@10000 0.010 R@10000 0.0136
+   pref_attachment      AUC 0.976  AP 0.0261  P@100 0.392 R@100 0.0081  P@1000 0.103 R@1000 0.0144  P@10000 0.059 R@10000 0.0780
+   embedding_cosine     AUC 0.469  AP 0.0000  P@100 0.000 R@100 0.0000  P@1000 0.000 R@1000 0.0000  P@10000 0.000 R@10000 0.0001
+   gradient_boosting    AUC 0.987  AP 0.0326  P@100 0.152 R@100 0.0022  P@1000 0.106 R@1000 0.0148  P@10000 0.087 R@10000 0.1164
+   gradient boosting chosen on validation: {'learning_rate': 0.1, 'max_depth': 6, 'max_iter': 300}
+   test, by year of first co-occurrence: {2025: (0.9867, 0.0162), 2026: (0.9871, 0.0132)}
+
+written: enlaces/summary.json, metrics.csv, graph_*.pkl  [487 s]

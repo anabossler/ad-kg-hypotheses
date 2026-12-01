@@ -1,0 +1,677 @@
+{
+ "settings": {
+  "no_reviews": false,
+  "negatives": 2000000,
+  "seed": 20261201,
+  "embeddings": true
+ },
+ "corpus": {
+  "works": 24482,
+  "concepts": 364519,
+  "dropped: generic": 30541,
+  "dropped: evidence not traced": 3940,
+  "dropped: invalid category": 103,
+  "works without concepts": 95,
+  "distinct concepts": 87636
+ },
+ "results": {
+  "new_link_threshold_1": {
+   "train": {
+    "info": {
+     "nodes": 13106,
+     "edges": 435381,
+     "positives": 95286,
+     "negatives_total": 85346398,
+     "negatives_sampled": 2000000,
+     "negative_weight": 42.7,
+     "positive_rate": 0.0011152167834145217
+    },
+    "common_neighbours": {
+     "auc": 0.9123,
+     "ap": 0.0574,
+     "p@100": 1.0,
+     "r@100": 0.001,
+     "p@1000": 0.4128,
+     "r@1000": 0.0044,
+     "p@10000": 0.2669,
+     "r@10000": 0.028
+    },
+    "adamic_adar": {
+     "auc": 0.9146,
+     "ap": 0.06027,
+     "p@100": 1.0,
+     "r@100": 0.001,
+     "p@1000": 0.4241,
+     "r@1000": 0.0046,
+     "p@10000": 0.2716,
+     "r@10000": 0.0286
+    },
+    "jaccard": {
+     "auc": 0.7924,
+     "ap": 0.01007,
+     "p@100": 0.0,
+     "r@100": 0.0,
+     "p@1000": 0.0019,
+     "r@1000": 0.0,
+     "p@10000": 0.0435,
+     "r@10000": 0.0046
+    },
+    "pref_attachment": {
+     "auc": 0.9178,
+     "ap": 0.05373,
+     "p@100": 0.5761,
+     "r@100": 0.0006,
+     "p@1000": 0.4028,
+     "r@1000": 0.0042,
+     "p@10000": 0.249,
+     "r@10000": 0.0261
+    },
+    "embedding_cosine": {
+     "auc": 0.4907,
+     "ap": 0.00108,
+     "p@100": 0.0,
+     "r@100": 0.0,
+     "p@1000": 0.001,
+     "r@1000": 0.0,
+     "p@10000": 0.0026,
+     "r@10000": 0.0003
+    },
+    "gradient_boosting": {
+     "auc": 0.9354,
+     "ap": 0.08297,
+     "p@100": 1.0,
+     "r@100": 0.001,
+     "p@1000": 0.7015,
+     "r@1000": 0.0074,
+     "p@10000": 0.3557,
+     "r@10000": 0.0373
+    }
+   },
+   "validation": {
+    "info": {
+     "nodes": 16751,
+     "edges": 607095,
+     "positives": 87292,
+     "negatives_total": 139595238,
+     "negatives_sampled": 2000000,
+     "negative_weight": 69.8,
+     "positive_rate": 0.0006249314069554725
+    },
+    "common_neighbours": {
+     "auc": 0.9216,
+     "ap": 0.03734,
+     "p@100": 0.3075,
+     "r@100": 0.0004,
+     "p@1000": 0.3116,
+     "r@1000": 0.0036,
+     "p@10000": 0.1998,
+     "r@10000": 0.023
+    },
+    "adamic_adar": {
+     "auc": 0.9238,
+     "ap": 0.0392,
+     "p@100": 0.3075,
+     "r@100": 0.0004,
+     "p@1000": 0.3204,
+     "r@1000": 0.0038,
+     "p@10000": 0.2044,
+     "r@10000": 0.0234
+    },
+    "jaccard": {
+     "auc": 0.7964,
+     "ap": 0.00687,
+     "p@100": 0.0,
+     "r@100": 0.0,
+     "p@1000": 0.001,
+     "r@1000": 0.0,
+     "p@10000": 0.0395,
+     "r@10000": 0.0045
+    },
+    "pref_attachment": {
+     "auc": 0.9252,
+     "ap": 0.03584,
+     "p@100": 0.1308,
+     "r@100": 0.0002,
+     "p@1000": 0.2544,
+     "r@1000": 0.003,
+     "p@10000": 0.171,
+     "r@10000": 0.0196
+    },
+    "embedding_cosine": {
+     "auc": 0.4859,
+     "ap": 0.0006,
+     "p@100": 0.0,
+     "r@100": 0.0,
+     "p@1000": 0.001,
+     "r@1000": 0.0,
+     "p@10000": 0.0012,
+     "r@10000": 0.0001
+    },
+    "gradient_boosting": {
+     "auc": 0.942,
+     "ap": 0.05118,
+     "p@100": 0.4222,
+     "r@100": 0.0006,
+     "p@1000": 0.311,
+     "r@1000": 0.0036,
+     "p@10000": 0.2254,
+     "r@10000": 0.0258
+    }
+   },
+   "test": {
+    "info": {
+     "nodes": 19507,
+     "edges": 752533,
+     "positives": 143419,
+     "negatives_total": 189355819,
+     "negatives_sampled": 2000000,
+     "negative_weight": 94.7,
+     "positive_rate": 0.0007568315393437097
+    },
+    "common_neighbours": {
+     "auc": 0.9219,
+     "ap": 0.04429,
+     "p@100": 0.3222,
+     "r@100": 0.0003,
+     "p@1000": 0.4784,
+     "r@1000": 0.0036,
+     "p@10000": 0.2356,
+     "r@10000": 0.0165
+    },
+    "adamic_adar": {
+     "auc": 0.9241,
+     "ap": 0.04664,
+     "p@100": 0.3364,
+     "r@100": 0.0003,
+     "p@1000": 0.4696,
+     "r@1000": 0.0035,
+     "p@10000": 0.2346,
+     "r@10000": 0.0164
+    },
+    "jaccard": {
+     "auc": 0.7888,
+     "ap": 0.0082,
+     "p@100": 0.0053,
+     "r@100": 0.0,
+     "p@1000": 0.0038,
+     "r@1000": 0.0,
+     "p@10000": 0.0431,
+     "r@10000": 0.003
+    },
+    "pref_attachment": {
+     "auc": 0.9244,
+     "ap": 0.04354,
+     "p@100": 1.0,
+     "r@100": 0.0007,
+     "p@1000": 0.4365,
+     "r@1000": 0.0031,
+     "p@10000": 0.2365,
+     "r@10000": 0.0166
+    },
+    "embedding_cosine": {
+     "auc": 0.4863,
+     "ap": 0.00072,
+     "p@100": 0.0,
+     "r@100": 0.0,
+     "p@1000": 0.0,
+     "r@1000": 0.0,
+     "p@10000": 0.0005,
+     "r@10000": 0.0
+    },
+    "gradient_boosting": {
+     "auc": 0.9435,
+     "ap": 0.06359,
+     "p@100": 0.2406,
+     "r@100": 0.0002,
+     "p@1000": 0.4611,
+     "r@1000": 0.0034,
+     "p@10000": 0.2853,
+     "r@10000": 0.02
+    },
+    "gradient_boosting_by_first_year": {
+     "2025": {
+      "auc": 0.9453,
+      "ap": 0.03799,
+      "p@100": 0.1522,
+      "r@100": 0.0003,
+      "p@1000": 0.3488,
+      "r@1000": 0.0053,
+      "p@10000": 0.1784,
+      "r@10000": 0.0267
+     },
+     "2026": {
+      "auc": 0.9418,
+      "ap": 0.03233,
+      "p@100": 0.1207,
+      "r@100": 0.0002,
+      "p@1000": 0.2755,
+      "r@1000": 0.0038,
+      "p@10000": 0.1455,
+      "r@10000": 0.0192
+     },
+     "2027": {
+      "auc": 0.9565,
+      "ap": 6e-05,
+      "p@100": 0.0,
+      "r@100": 0.0,
+      "p@1000": 0.0,
+      "r@1000": 0.0,
+      "p@10000": 0.0002,
+      "r@10000": 0.0385
+     }
+    },
+    "gradient_boosting_auc_by_category_pair": {
+     "outcome|technology": {
+      "positives": 11993,
+      "auc": 0.946
+     },
+     "feedstock|outcome": {
+      "positives": 8339,
+      "auc": 0.947
+     },
+     "feedstock|technology": {
+      "positives": 7355,
+      "auc": 0.948
+     },
+     "outcome|outcome": {
+      "positives": 6798,
+      "auc": 0.94
+     },
+     "chemical_composition|outcome": {
+      "positives": 6584,
+      "auc": 0.948
+     },
+     "technology|technology": {
+      "positives": 6494,
+      "auc": 0.937
+     },
+     "chemical_composition|technology": {
+      "positives": 6433,
+      "auc": 0.947
+     },
+     "other|outcome": {
+      "positives": 6320,
+      "auc": 0.943
+     },
+     "other|technology": {
+      "positives": 5425,
+      "auc": 0.945
+     },
+     "chemical_composition|feedstock": {
+      "positives": 5411,
+      "auc": 0.942
+     }
+    }
+   },
+   "gradient_boosting_tuning": [
+    {
+     "ap_validation": 0.05077,
+     "learning_rate": 0.05,
+     "max_depth": 3,
+     "max_iter": 300
+    },
+    {
+     "ap_validation": 0.05063,
+     "learning_rate": 0.05,
+     "max_depth": 6,
+     "max_iter": 300
+    },
+    {
+     "ap_validation": 0.05118,
+     "learning_rate": 0.1,
+     "max_depth": 3,
+     "max_iter": 300
+    },
+    {
+     "ap_validation": 0.05022,
+     "learning_rate": 0.1,
+     "max_depth": 6,
+     "max_iter": 300
+    }
+   ],
+   "gradient_boosting_chosen": {
+    "learning_rate": 0.1,
+    "max_depth": 3,
+    "max_iter": 300
+   },
+   "gradient_boosting_importance_note": [
+    "common_neighbours",
+    "adamic_adar",
+    "jaccard",
+    "pref_attachment",
+    "deg_min",
+    "deg_max",
+    "freq_min",
+    "freq_max",
+    "growth_min",
+    "growth_max",
+    "embedding_cosine",
+    "same_category"
+   ]
+  },
+  "new_link_threshold_2": {
+   "train": {
+    "info": {
+     "nodes": 13106,
+     "edges": 435381,
+     "positives": 5295,
+     "negatives_total": 85346398,
+     "negatives_sampled": 2000000,
+     "negative_weight": 42.7,
+     "positive_rate": 6.203743375072829e-05
+    },
+    "common_neighbours": {
+     "auc": 0.9722,
+     "ap": 0.02929,
+     "p@100": 0.1495,
+     "r@100": 0.0028,
+     "p@1000": 0.1384,
+     "r@1000": 0.0272,
+     "p@10000": 0.0728,
+     "r@10000": 0.1379
+    },
+    "adamic_adar": {
+     "auc": 0.9737,
+     "ap": 0.03118,
+     "p@100": 0.1495,
+     "r@100": 0.0028,
+     "p@1000": 0.1384,
+     "r@1000": 0.0272,
+     "p@10000": 0.0758,
+     "r@10000": 0.1433
+    },
+    "jaccard": {
+     "auc": 0.8684,
+     "ap": 0.00284,
+     "p@100": 0.0,
+     "r@100": 0.0,
+     "p@1000": 0.001,
+     "r@1000": 0.0002,
+     "p@10000": 0.0127,
+     "r@10000": 0.024
+    },
+    "pref_attachment": {
+     "auc": 0.9694,
+     "ap": 0.02578,
+     "p@100": 0.0922,
+     "r@100": 0.0025,
+     "p@1000": 0.1181,
+     "r@1000": 0.0227,
+     "p@10000": 0.0658,
+     "r@10000": 0.1243
+    },
+    "embedding_cosine": {
+     "auc": 0.4906,
+     "ap": 6e-05,
+     "p@100": 0.0,
+     "r@100": 0.0,
+     "p@1000": 0.0,
+     "r@1000": 0.0,
+     "p@10000": 0.0003,
+     "r@10000": 0.0006
+    },
+    "gradient_boosting": {
+     "auc": 0.9901,
+     "ap": 0.04498,
+     "p@100": 0.2536,
+     "r@100": 0.0055,
+     "p@1000": 0.1734,
+     "r@1000": 0.0338,
+     "p@10000": 0.0788,
+     "r@10000": 0.1488
+    }
+   },
+   "validation": {
+    "info": {
+     "nodes": 16751,
+     "edges": 607095,
+     "positives": 3411,
+     "negatives_total": 139595238,
+     "negatives_sampled": 2000000,
+     "negative_weight": 69.8,
+     "positive_rate": 2.443433388814529e-05
+    },
+    "common_neighbours": {
+     "auc": 0.9777,
+     "ap": 0.02002,
+     "p@100": 0.1769,
+     "r@100": 0.0088,
+     "p@1000": 0.08,
+     "r@1000": 0.0249,
+     "p@10000": 0.039,
+     "r@10000": 0.1146
+    },
+    "adamic_adar": {
+     "auc": 0.9791,
+     "ap": 0.02025,
+     "p@100": 0.172,
+     "r@100": 0.0085,
+     "p@1000": 0.0809,
+     "r@1000": 0.0252,
+     "p@10000": 0.0393,
+     "r@10000": 0.1155
+    },
+    "jaccard": {
+     "auc": 0.8667,
+     "ap": 0.00144,
+     "p@100": 0.0,
+     "r@100": 0.0,
+     "p@1000": 0.0019,
+     "r@1000": 0.0006,
+     "p@10000": 0.0063,
+     "r@10000": 0.0185
+    },
+    "pref_attachment": {
+     "auc": 0.9756,
+     "ap": 0.01736,
+     "p@100": 0.1253,
+     "r@100": 0.0059,
+     "p@1000": 0.0677,
+     "r@1000": 0.0208,
+     "p@10000": 0.0363,
+     "r@10000": 0.107
+    },
+    "embedding_cosine": {
+     "auc": 0.4648,
+     "ap": 2e-05,
+     "p@100": 0.0,
+     "r@100": 0.0,
+     "p@1000": 0.0,
+     "r@1000": 0.0,
+     "p@10000": 0.0,
+     "r@10000": 0.0
+    },
+    "gradient_boosting": {
+     "auc": 0.986,
+     "ap": 0.02851,
+     "p@100": 0.3143,
+     "r@100": 0.0094,
+     "p@1000": 0.0852,
+     "r@1000": 0.0267,
+     "p@10000": 0.0412,
+     "r@10000": 0.1214
+    }
+   },
+   "test": {
+    "info": {
+     "nodes": 19507,
+     "edges": 752533,
+     "positives": 7568,
+     "negatives_total": 189355819,
+     "negatives_sampled": 2000000,
+     "negative_weight": 94.7,
+     "positive_rate": 3.996548709809463e-05
+    },
+    "common_neighbours": {
+     "auc": 0.9785,
+     "ap": 0.02183,
+     "p@100": 0.1744,
+     "r@100": 0.0026,
+     "p@1000": 0.1083,
+     "r@1000": 0.0152,
+     "p@10000": 0.0649,
+     "r@10000": 0.086
+    },
+    "adamic_adar": {
+     "auc": 0.9799,
+     "ap": 0.02327,
+     "p@100": 0.1671,
+     "r@100": 0.0025,
+     "p@1000": 0.1183,
+     "r@1000": 0.0168,
+     "p@10000": 0.0689,
+     "r@10000": 0.0917
+    },
+    "jaccard": {
+     "auc": 0.8524,
+     "ap": 0.00199,
+     "p@100": 0.0,
+     "r@100": 0.0,
+     "p@1000": 0.001,
+     "r@1000": 0.0001,
+     "p@10000": 0.0103,
+     "r@10000": 0.0136
+    },
+    "pref_attachment": {
+     "auc": 0.9764,
+     "ap": 0.02613,
+     "p@100": 0.3918,
+     "r@100": 0.0081,
+     "p@1000": 0.1032,
+     "r@1000": 0.0144,
+     "p@10000": 0.0587,
+     "r@10000": 0.078
+    },
+    "embedding_cosine": {
+     "auc": 0.4687,
+     "ap": 4e-05,
+     "p@100": 0.0,
+     "r@100": 0.0,
+     "p@1000": 0.0,
+     "r@1000": 0.0,
+     "p@10000": 0.0001,
+     "r@10000": 0.0001
+    },
+    "gradient_boosting": {
+     "auc": 0.9868,
+     "ap": 0.03256,
+     "p@100": 0.1522,
+     "r@100": 0.0022,
+     "p@1000": 0.1058,
+     "r@1000": 0.0148,
+     "p@10000": 0.0875,
+     "r@10000": 0.1164
+    },
+    "gradient_boosting_by_first_year": {
+     "2025": {
+      "auc": 0.9867,
+      "ap": 0.02555,
+      "p@100": 0.1207,
+      "r@100": 0.0025,
+      "p@1000": 0.0833,
+      "r@1000": 0.0162,
+      "p@10000": 0.0649,
+      "r@10000": 0.1228
+     },
+     "2026": {
+      "auc": 0.9871,
+      "ap": 0.00988,
+      "p@100": 0.0207,
+      "r@100": 0.0018,
+      "p@1000": 0.028,
+      "r@1000": 0.0132,
+      "p@10000": 0.0249,
+      "r@10000": 0.1095
+     }
+    },
+    "gradient_boosting_auc_by_category_pair": {
+     "outcome|technology": {
+      "positives": 738,
+      "auc": 0.992
+     },
+     "feedstock|outcome": {
+      "positives": 491,
+      "auc": 0.988
+     },
+     "outcome|outcome": {
+      "positives": 485,
+      "auc": 0.981
+     },
+     "other|outcome": {
+      "positives": 408,
+      "auc": 0.986
+     },
+     "feedstock|technology": {
+      "positives": 389,
+      "auc": 0.981
+     },
+     "technology|technology": {
+      "positives": 380,
+      "auc": 0.986
+     },
+     "chemical_composition|outcome": {
+      "positives": 372,
+      "auc": 0.984
+     },
+     "chemical_composition|technology": {
+      "positives": 326,
+      "auc": 0.984
+     },
+     "other|technology": {
+      "positives": 317,
+      "auc": 0.995
+     },
+     "chemical_composition|feedstock": {
+      "positives": 239,
+      "auc": 0.982
+     }
+    }
+   },
+   "gradient_boosting_tuning": [
+    {
+     "ap_validation": 0.02519,
+     "learning_rate": 0.05,
+     "max_depth": 3,
+     "max_iter": 300
+    },
+    {
+     "ap_validation": 0.02237,
+     "learning_rate": 0.05,
+     "max_depth": 6,
+     "max_iter": 300
+    },
+    {
+     "ap_validation": 0.02495,
+     "learning_rate": 0.1,
+     "max_depth": 3,
+     "max_iter": 300
+    },
+    {
+     "ap_validation": 0.02851,
+     "learning_rate": 0.1,
+     "max_depth": 6,
+     "max_iter": 300
+    }
+   ],
+   "gradient_boosting_chosen": {
+    "learning_rate": 0.1,
+    "max_depth": 6,
+    "max_iter": 300
+   },
+   "gradient_boosting_importance_note": [
+    "common_neighbours",
+    "adamic_adar",
+    "jaccard",
+    "pref_attachment",
+    "deg_min",
+    "deg_max",
+    "freq_min",
+    "freq_max",
+    "growth_min",
+    "growth_max",
+    "embedding_cosine",
+    "same_category"
+   ]
+  }
+ }
+}
