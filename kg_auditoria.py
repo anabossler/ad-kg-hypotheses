@@ -1,246 +1,262 @@
 #!/usr/bin/env python3
-"""Blind human audit of the checker (protocol v2, section 7).
+"""Human audit 1 (AUDIT_v1.md): claim extraction and database checker of Experiment II, blind to verdict and configuration.
 
-  muestra   draws the stratified sample of 180 checked claims from the v1 runs (seed 20261128): 60 supported,
-            60 contradicted, 60 mixed or no effect, spread over configurations and questions, identical claims once.
-            Writes three files in --out (default auditoria/):
-              audit_rater1.csv, audit_rater2.csv   the same blind sheet for each author: question, hypothesis, claim,
-                                                   the checker's test and variable, the study data it used (numbers
-                                                   only: the checker's per-study signs and its verdict are removed),
-                                                   the records of those studies in the database, and empty columns to
-                                                   fill in;
-              audit_key.csv                        configuration, run, verdict, level, votes: NOT for the raters.
-  kappa     reads the two filled sheets (and, later, the consensus sheet) and writes Cohen's kappa per field and the
-            agreement of the checker's verdict with the human reading of the data.
-
-Fields to fill in (one word each, as listed):
-  r_extraction_correct     yes / no          the claim says what the hypothesis says
-  r_substrate_match        same / class / different   substrate of the claim vs the records used
-  r_conditions_compatible  yes / no          conditions of the claim vs those of the records used
-  r_control_appropriate    yes / no          the comparison (treated vs control, regime vs regime, correlation) fits
-  r_direction              supports / contradicts / unclear   what the study data say about the claim's direction
-  r_magnitude              inside / outside / na   the data vs the claim's magnitude (na: no magnitude, or not assessable)
-  r_notes                  free text
+Sample (fixed before the sheet is generated; regenerated identically by --score, so no answer key is ever written):
+  pool   = claims with status "checked" and a decided verdict (supported, contradicted, mixed, no_effect) in
+           agentes_v5/claims.csv and agentes_llama/claims.csv, except the claims of the hypotheses already read in the
+           case studies (Q10 r1, Q06 r2, Q15 r1 of graph_agent_full and agent_full_nograph);
+  strata = verdict: supported 35, contradicted 25, mixed 25, no_effect 15 (all of a stratum if it has fewer);
+  within a stratum the claims with the lowest sha1("20261201-audit:" + claim key); sheet order shuffled with the seed.
+What the auditor sees per claim: the hypothesis text, the extracted claim, which records the checker used (substrate,
+class or all substrates) and the evidence per study with the checker's own +/-/0 mark removed. Never the verdict, the
+configuration, the question id or the run.
+Three answers: Q1 is the claim a faithful reading of the hypothesis (si / parcial / no); Q2 are the data used pertinent to
+the claim (si / parcial / no); Q3 the auditor's verdict from the evidence (respaldada / contradicha / mixta / sin_efecto /
+no_se_puede).
 
 Usage:
-  python3 kg_auditoria.py muestra
-  python3 kg_auditoria.py kappa --rater1 auditoria/audit_rater1.csv --rater2 auditoria/audit_rater2.csv
-  python3 kg_auditoria.py kappa ... --consensus auditoria/audit_consensus.csv
+  python3 kg_auditoria.py --dry-run     # pool and strata sizes only; nothing of the claims is shown
+  python3 kg_auditoria.py --make        # writes auditoria/hoja_auditoria.xlsx (and .csv)
+  python3 kg_auditoria.py --score       # reads the filled sheet, writes auditoria/resultados.json and prints agreement
 """
 import argparse
 import csv
+import hashlib
 import json
 import random
 import re
-import sqlite3
-import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-FIELDS = {
-    "r_extraction_correct": ("yes", "no"),
-    "r_substrate_match": ("same", "class", "different"),
-    "r_conditions_compatible": ("yes", "no"),
-    "r_control_appropriate": ("yes", "no"),
-    "r_direction": ("supports", "contradicts", "unclear"),
-    "r_magnitude": ("inside", "outside", "na"),
-}
-STRATA = {"supported": ("supported",), "contradicted": ("contradicted",), "mixed_or_no_effect": ("mixed", "no_effect")}
-SHEET_COLS = ["audit_id", "question", "hypothesis", "claim", "factor", "direction", "outcome", "substrate",
-              "conditions", "magnitude", "test", "variable", "study_data", "study_records"] + list(FIELDS) + ["r_notes"]
-KEY_COLS = ["audit_id", "stratum", "verdict", "qid", "config", "run", "h", "level", "n_studies", "votes_for",
-            "votes_against", "details"]
+SEED = "20261201-audit:"
+STRATA = {"supported": 35, "contradicted": 25, "mixed": 25, "no_effect": 15}
+SEEN = {("Q10", 1), ("Q06", 2), ("Q15", 1)}           # (question, run) read in the case studies
+SEEN_CFG = {"graph_agent_full", "agent_full_nograph"}
+LEVEL_TEXT = lambda l: ("registros del mismo sustrato" if l == "substrate" else
+                        f"registros de la clase {l.split(':', 1)[1]}" if l.startswith("class:") else
+                        "registros de todos los sustratos" if l == "all" else l)
+Q3_MAP = {"respaldada": "supported", "contradicha": "contradicted", "mixta": "mixed", "sin_efecto": "no_effect",
+          "no_se_puede": "cannot_tell"}
+COLS = ["audit_id", "hipotesis", "afirmacion_extraida", "datos_usados", "tipo_de_prueba", "evidencia_por_estudio",
+        "Q1_extraccion_fiel", "Q2_datos_pertinentes", "Q3_tu_veredicto", "comentario"]
+INSTRUCTIONS = [
+    "Auditoría 1 (AUDIT_v1.md). Rellena solo las columnas Q1, Q2, Q3 y comentario. No abras claims.csv ni otros resultados mientras auditas.",
+    "Cada fila es una afirmación extraída automáticamente de una hipótesis y comprobada contra la base curada.",
+    "Q1 extracción fiel: ¿la afirmación (factor, dirección, resultado, sustrato) dice lo que dice la hipótesis? si / parcial / no.",
+    "Q2 datos pertinentes: ¿los registros usados (columna datos_usados) sirven para juzgar ESTA afirmación, con su sustrato y condiciones? si / parcial / no.",
+    "Q3 tu veredicto, solo con la evidencia mostrada: respaldada (los estudios van mayoritariamente en la dirección de la afirmación), "
+    "contradicha (mayoritariamente en contra), mixta (estudios en ambos sentidos sin mayoría clara), sin_efecto (diferencias despreciables, "
+    "del orden de ±5 % o correlaciones cercanas a 0), no_se_puede (la evidencia no permite decidir).",
+    "En las pruebas de tratamiento cada estudio compara tratado frente a control (valores medios y n). En las de correlación, rho es la "
+    "correlación de Spearman dentro del estudio (n registros). Cuenta cada estudio una vez.",
+    "Juzga la afirmación tal como está extraída para Q2 y Q3, aunque en Q1 hayas dicho que no es fiel.",
+]
 
 
-def blind_details(details):
-    """remove the checker's per-study sign (+ / - / 0) and keep the numbers: 'Key: + rho=0.40 (n=4)' -> 'Key: rho=0.40 (n=4)'"""
-    return re.sub(r":\s[+\-0]\s", ": ", details or "")
+def key(c):
+    return "|".join(str(c.get(k, "")) for k in ("config", "qid", "run", "h", "factor", "direction", "outcome", "substrate"))
 
 
-def study_keys(details):
-    return [p.split(": ", 1)[0].strip() for p in (details or "").split(" | ") if ": " in p]
+def blind(details):
+    s = re.sub(r"(:\s)[+\-0]\s", r"\1", details or "")
+    return "\n".join(x.strip() for x in s.split("|") if x.strip())
 
 
-def study_records(con, keys, cache={}):
-    out = []
-    for k in keys:
-        if k not in cache:
-            rows = con.execute(
-                "select s.name, r.treatment_label, r.temperature_regime, st.doi from studies st "
-                "join residue_records r on r.study_id = st.id left join substrates s on s.id = r.substrate_id "
-                "where st.study_key = ?", (k,)).fetchall()
-            subs = sorted({(r[0] or "?") for r in rows})[:4]
-            labs = sorted({(r[1] or "") for r in rows if r[1]})[:4]
-            temps = sorted({(r[2] or "") for r in rows if r[2]})
-            doi = next((r[3] for r in rows if r[3]), "")
-            cache[k] = (f"{k} [{doi or 'no DOI'}]: {len(rows)} records; substrates: {'; '.join(subs)}"
-                        + (f"; treatments: {'; '.join(labs)}" if labs else "")
-                        + (f"; temperature: {', '.join(temps)}" if temps else ""))
-        out.append(cache[k])
-    return " || ".join(out)
-
-
-def muestra(a):
-    out = Path(a.out); out.mkdir(exist_ok=True)
-    for f in ("audit_rater1.csv", "audit_rater2.csv", "audit_key.csv"):
-        if (out / f).exists() and not a.overwrite:
-            sys.exit(f"{out / f} exists: the sample is drawn once (use --overwrite only if nobody has started rating)")
-    claims = [r for f in a.claims for r in csv.DictReader(open(f, encoding="utf-8")) if r["status"] == "checked"]
-    if a.configs:
-        claims = [r for r in claims if r["config"] in a.configs]
-    print(f"checked claims by configuration: {dict(sorted(Counter(r['config'] for r in claims).items()))}")
+def load(a):
     hyps = {}
-    for f in a.hypotheses:
-        for line in open(f, encoding="utf-8"):
-            r = json.loads(line)
-            hyps[(r["qid"], r["config"], str(r["run"]))] = r.get("hypotheses", [])
-    questions = {q["id"]: q["question"] for q in csv.DictReader(open(a.questions, encoding="utf-8"))}
-    con = sqlite3.connect(a.db)
-    rng = random.Random(a.seed)
-
-    sample = []
-    for stratum, verdicts in STRATA.items():
-        cands = [r for r in claims if r["verdict"] in verdicts]
-        rng.shuffle(cands)
-        seen, uniq = set(), []
-        for r in cands:
-            k = (r["factor"].lower().strip(), r["direction"].lower().strip(), r["outcome"].lower().strip(),
-                 r["substrate"].lower().strip(), r["variable"], r["test"], r["details"])
-            if k not in seen and r["details"].strip():
-                seen.add(k); uniq.append(r)
-        by_cfg = defaultdict(list)
-        for r in uniq:
-            by_cfg[r["config"]].append(r)
-        cfgs = sorted(by_cfg); rng.shuffle(cfgs)
-        n_cfg, n_q, chosen = Counter(), Counter(), []
-        while len(chosen) < a.per_stratum and any(by_cfg.values()):
-            cfg = min((c for c in cfgs if by_cfg[c]), key=lambda c: n_cfg[c])
-            i = min(range(len(by_cfg[cfg])), key=lambda j: (n_q[by_cfg[cfg][j]["qid"]], j))
-            r = by_cfg[cfg].pop(i)
-            n_cfg[cfg] += 1; n_q[r["qid"]] += 1; chosen.append(dict(r, stratum=stratum))
-        if len(chosen) < a.per_stratum:
-            print(f"WARNING: only {len(chosen)} distinct claims for stratum {stratum}")
-        print(f"{stratum:20s} {len(chosen):3d} claims (of {len(uniq)} distinct); by configuration {dict(sorted(n_cfg.items()))}; "
-              f"questions {len(n_q)}")
-        sample += chosen
-    rng.shuffle(sample)
-
-    sheet, key = [], []
-    for i, r in enumerate(sample, 1):
-        aid = f"A{i:03d}"
-        hl = hyps.get((r["qid"], r["config"], str(r["run"])), [])
-        try:
-            h = hl[int(r["h"]) - 1]
-            htext = h.get("hypothesis", "") if isinstance(h, dict) else str(h)
-        except (ValueError, IndexError, TypeError):
-            htext = ""
-        claim = f"{r['factor']} {r['direction']} {r['outcome']}" + (f" (substrate: {r['substrate']})" if r["substrate"] else "")
-        sheet.append(dict({c: "" for c in SHEET_COLS}, audit_id=aid, question=questions.get(r["qid"], r["qid"]),
-                          hypothesis=htext, claim=claim, factor=r["factor"], direction=r["direction"],
-                          outcome=r["outcome"], substrate=r["substrate"], conditions=r["conditions"],
-                          magnitude=r["magnitude"], test=r["test"], variable=r["variable"],
-                          study_data=blind_details(r["details"]),
-                          study_records=study_records(con, study_keys(r["details"]))))
-        key.append({c: (aid if c == "audit_id" else r.get(c, "")) for c in KEY_COLS})
-    for f in ("audit_rater1.csv", "audit_rater2.csv"):
-        with open(out / f, "w", newline="", encoding="utf-8-sig") as fh:     # utf-8-sig: opens cleanly in Excel
-            w = csv.DictWriter(fh, fieldnames=SHEET_COLS); w.writeheader(); w.writerows(sheet)
-    with open(out / "audit_key.csv", "w", newline="", encoding="utf-8-sig") as fh:
-        w = csv.DictWriter(fh, fieldnames=KEY_COLS); w.writeheader(); w.writerows(key)
-    leak = sum(1 for s in sheet if re.search(r":\s[+\-0]\s|supported|contradicted", s["study_data"]))
-    print(f"\n{len(sheet)} claims; {len({s['question'] for s in sheet})} questions; "
-          f"rows whose study data still show a sign or a verdict: {leak}")
-    print(f"written: {out}/audit_rater1.csv, audit_rater2.csv (give one to each author) and audit_key.csv (keep it away "
-          f"from the raters until both sheets are done)")
+    for d in a.dirs:
+        p = Path(d) / "hypotheses.jsonl"
+        if p.exists():
+            for line in open(p, encoding="utf-8"):
+                r = json.loads(line)
+                hyps[(r["qid"], r["config"], int(r["run"]))] = r.get("hypotheses") or []
+    claims = []
+    for d in a.dirs:
+        p = Path(d) / "claims.csv"
+        if p.exists():
+            claims += list(csv.DictReader(open(p, encoding="utf-8")))
+    seen_keys, pool = set(), []
+    for c in claims:
+        if c["status"] != "checked" or c["verdict"] not in STRATA:
+            continue
+        if c["config"] in SEEN_CFG and (c["qid"], int(c["run"])) in SEEN:
+            continue
+        k = key(c)
+        if k in seen_keys:                         # the same claim can appear in both files
+            continue
+        seen_keys.add(k); pool.append(c)
+    return hyps, pool
 
 
-def read_sheet(path):
-    rows = {r["audit_id"]: r for r in csv.DictReader(open(path, encoding="utf-8-sig"))}
-    bad = []
-    for aid, r in rows.items():
-        for f, allowed in FIELDS.items():
-            v = (r.get(f) or "").strip().lower()
-            r[f] = v
-            if v and v not in allowed:
-                bad.append(f"{aid} {f}={v!r}")
-    if bad:
-        print(f"{path}: {len(bad)} values not in the allowed list (treated as missing): {bad[:10]}")
-        for x in bad:
-            aid, fv = x.split(" ", 1); rows[aid][fv.split("=")[0]] = ""
-    return rows
+def sample(pool):
+    by = defaultdict(list)
+    for c in pool:
+        by[c["verdict"]].append(c)
+    out = []
+    for v, n in STRATA.items():
+        out += sorted(by[v], key=lambda c: hashlib.sha1((SEED + key(c)).encode()).hexdigest())[:n]
+    random.Random(SEED).shuffle(out)
+    for i, c in enumerate(out, 1):
+        c["audit_id"] = f"A{i:03d}"
+    return out, {v: len(by[v]) for v in STRATA}
 
 
-def kappa(x, y):
-    n = len(x)
-    if n == 0:
-        return None, None
-    po = sum(a == b for a, b in zip(x, y)) / n
-    cx, cy = Counter(x), Counter(y)
-    pe = sum(cx[c] * cy[c] for c in set(cx) | set(cy)) / n ** 2
-    return (round((po - pe) / (1 - pe), 3) if pe < 1 else 1.0), round(po, 3)
+def row(c, hyps):
+    hs = hyps.get((c["qid"], c["config"], int(c["run"])), [])
+    try:
+        h = hs[int(float(c["h"])) - 1]
+        text = (h.get("hypothesis", "") + ("\nRazonamiento: " + h["rationale"] if h.get("rationale") else "")) \
+            if isinstance(h, dict) else str(h)
+    except (ValueError, IndexError):
+        text = "(texto no encontrado)"
+    extra = "; ".join(f"{k}: {c[k]}" for k in ("substrate", "magnitude", "conditions") if c.get(k))
+    claim = f"{c['factor']} {c['direction']} {c['outcome']}" + (f"  [{extra}]" if extra else "")
+    test = {"treatment": "tratamiento frente a control", "correlation": "correlación dentro de cada estudio"}.get(
+        c.get("test", ""), c.get("test", ""))
+    return dict(audit_id=c["audit_id"], hipotesis=text, afirmacion_extraida=claim, datos_usados=LEVEL_TEXT(c["level"]),
+                tipo_de_prueba=test, evidencia_por_estudio=blind(c["details"]), Q1_extraccion_fiel="",
+                Q2_datos_pertinentes="", Q3_tu_veredicto="", comentario="")
 
 
-def kappa_cmd(a):
-    r1, r2 = read_sheet(a.rater1), read_sheet(a.rater2)
-    key = {r["audit_id"]: r for r in csv.DictReader(open(a.key, encoding="utf-8-sig"))}
-    res = {"fields": {}}
-    print(f"{'field':26s} {'n':>4s} {'kappa':>7s} {'agree':>7s}")
-    for f in FIELDS:
-        ids = [i for i in r1 if i in r2 and r1[i][f] and r2[i][f]]
-        k, po = kappa([r1[i][f] for i in ids], [r2[i][f] for i in ids])
-        res["fields"][f] = dict(n=len(ids), kappa=k, agreement=po)
-        print(f"{f:26s} {len(ids):4d} {str(k):>7s} {str(po):>7s}")
+def write_sheet(rows, out):
+    with open(out / "hoja_auditoria.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=COLS); w.writeheader(); w.writerows(rows)
+    try:
+        from openpyxl import Workbook
+        from openpyxl.styles import Alignment, Font, PatternFill
+        from openpyxl.worksheet.datavalidation import DataValidation
+    except ImportError:
+        print("openpyxl not installed: only the CSV was written"); return
+    wb = Workbook(); ws = wb.active; ws.title = "auditoria"
+    ws.append(COLS)
+    for r in rows:
+        ws.append([r[c] for c in COLS])
+    widths = [9, 60, 40, 22, 20, 60, 14, 14, 16, 30]
+    for i, wdt in enumerate(widths):
+        ws.column_dimensions[chr(65 + i)].width = wdt
+    for row_ in ws.iter_rows():
+        for cell in row_:
+            cell.alignment = Alignment(wrap_text=True, vertical="top")
+    for cell in ws[1]:
+        cell.font = Font(bold=True)
+    fill = PatternFill("solid", fgColor="FFF4CC")
+    for col in "GHIJ":
+        for r in range(2, len(rows) + 2):
+            ws[f"{col}{r}"].fill = fill
+    for col, opts in (("G", "si,parcial,no"), ("H", "si,parcial,no"),
+                      ("I", "respaldada,contradicha,mixta,sin_efecto,no_se_puede")):
+        dv = DataValidation(type="list", formula1=f'"{opts}"', allow_blank=True)
+        ws.add_data_validation(dv); dv.add(f"{col}2:{col}{len(rows) + 1}")
+    ws.freeze_panes = "B2"
+    ins = wb.create_sheet("instrucciones", 0)
+    for t in INSTRUCTIONS:
+        ins.append([t])
+    ins.column_dimensions["A"].width = 140
+    for row_ in ins.iter_rows():
+        row_[0].alignment = Alignment(wrap_text=True, vertical="top")
+    wb.save(out / "hoja_auditoria.xlsx")
 
-    def validity(sheet, label):
-        out = {}
-        for stratum in STRATA:
-            ids = [i for i in sheet if key.get(i, {}).get("stratum") == stratum and sheet[i]["r_direction"]]
-            d = Counter(sheet[i]["r_direction"] for i in ids)
-            out[stratum] = dict(n=len(ids), **d)
-        ok = {f: round(sum(sheet[i][f] in ("yes", "same") for i in sheet if sheet[i][f]) /
-                       max(1, sum(1 for i in sheet if sheet[i][f])), 3)
-              for f in ("r_extraction_correct", "r_substrate_match", "r_conditions_compatible", "r_control_appropriate")}
-        sup, con = out["supported"], out["contradicted"]
-        out["checker_agrees_with_reading"] = dict(
-            supported=round(sup.get("supports", 0) / sup["n"], 3) if sup["n"] else None,
-            contradicted=round(con.get("contradicts", 0) / con["n"], 3) if con["n"] else None)
-        out["share_yes_or_same"] = ok
-        print(f"\n{label}: human reading of the data by the checker's verdict: "
-              + "; ".join(f"{s} {json.dumps({k: v for k, v in out[s].items()})}" for s in STRATA))
-        print(f"  the checker's verdict matches the reading: {out['checker_agrees_with_reading']}")
-        print(f"  share yes / same: {ok}")
-        return out
 
-    res["rater1"] = validity(r1, "rater 1")
-    res["rater2"] = validity(r2, "rater 2")
-    if a.consensus:
-        res["consensus"] = validity(read_sheet(a.consensus), "consensus")
-    Path(a.out).mkdir(exist_ok=True)
-    (Path(a.out) / "audit_summary.json").write_text(json.dumps(res, indent=2))
-    print(f"\nwritten: {a.out}/audit_summary.json")
+def read_answers(out):
+    x = out / "hoja_auditoria.xlsx"
+    if x.exists():
+        from openpyxl import load_workbook
+        ws = load_workbook(x, read_only=True)["auditoria"]
+        it = ws.iter_rows(values_only=True); head = list(next(it))
+        return {r[0]: dict(zip(head, r)) for r in it if r and r[0]}
+    return {r["audit_id"]: r for r in csv.DictReader(open(out / "hoja_auditoria.csv", encoding="utf-8"))}
+
+
+def kappa(pairs, cats):
+    n = len(pairs)
+    if not n:
+        return None
+    po = sum(a == b for a, b in pairs) / n
+    pa, pb = Counter(a for a, _ in pairs), Counter(b for _, b in pairs)
+    pe = sum(pa[c] * pb[c] for c in cats) / n / n
+    return (po - pe) / (1 - pe) if pe < 1 else None
+
+
+def boot(items, f, n=2000, seed=20261201):
+    rng = random.Random(seed); vals = []
+    for _ in range(n):
+        s = [rng.choice(items) for _ in items]
+        v = f(s)
+        if v is not None:
+            vals.append(v)
+    vals.sort()
+    return [round(vals[int(0.025 * (len(vals) - 1))], 3), round(vals[int(0.975 * (len(vals) - 1))], 3)] if vals else None
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    sub = ap.add_subparsers(dest="cmd", required=True)
-    m = sub.add_parser("muestra")
-    m.add_argument("--claims", nargs="+", default=["agentes_v4/claims.csv"])
-    m.add_argument("--hypotheses", nargs="+", default=["agentes_v4/hypotheses.jsonl"])
-    m.add_argument("--configs", nargs="+", help="configurations to sample from (default: all in the files)")
-    m.add_argument("--questions", default="preguntas.csv")
-    m.add_argument("--db", default="../agriwaste_derivadas_20260919.db")
-    m.add_argument("--per-stratum", type=int, default=60)
-    m.add_argument("--seed", type=int, default=20261128)
-    m.add_argument("--out", default="auditoria")
-    m.add_argument("--overwrite", action="store_true")
-    k = sub.add_parser("kappa")
-    k.add_argument("--rater1", default="auditoria/audit_rater1.csv")
-    k.add_argument("--rater2", default="auditoria/audit_rater2.csv")
-    k.add_argument("--consensus")
-    k.add_argument("--key", default="auditoria/audit_key.csv")
-    k.add_argument("--out", default="auditoria")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--dirs", nargs="+", default=["agentes_v5", "agentes_llama"])
+    ap.add_argument("--out", default="auditoria")
+    g = ap.add_mutually_exclusive_group(required=True)
+    g.add_argument("--dry-run", action="store_true")
+    g.add_argument("--make", action="store_true")
+    g.add_argument("--score", action="store_true")
     a = ap.parse_args()
-    muestra(a) if a.cmd == "muestra" else kappa_cmd(a)
+    hyps, pool = load(a)
+    smp, sizes = sample(pool)
+    print(f"pool: {len(pool)} checked claims with a decided verdict; per verdict {sizes}; "
+          f"sample {len(smp)} ({dict(Counter(c['verdict'] for c in smp))})")
+    if a.dry_run:
+        return
+    out = Path(a.out); out.mkdir(exist_ok=True)
+    if a.make:
+        if (out / "hoja_auditoria.xlsx").exists() or (out / "hoja_auditoria.csv").exists():
+            print(f"{out}/hoja_auditoria.* already exists: not overwritten (it may hold your answers)"); return
+        rows = [row(c, hyps) for c in smp]
+        write_sheet(rows, out)
+        print(f"written: {out}/hoja_auditoria.xlsx (and .csv); {len(rows)} rows. Fill Q1, Q2, Q3; then --score")
+        return
+
+    ans = read_answers(out)
+    norm = lambda v: str(v or "").strip().lower().replace(" ", "_")
+    recs = []
+    for c in smp:
+        r = ans.get(c["audit_id"], {})
+        q1, q2, q3 = norm(r.get("Q1_extraccion_fiel")), norm(r.get("Q2_datos_pertinentes")), norm(r.get("Q3_tu_veredicto"))
+        recs.append(dict(id=c["audit_id"], config=c["config"], level=c["level"], checker=c["verdict"], q1=q1, q2=q2,
+                         q3=Q3_MAP.get(q3, q3), graph="graph" in c["config"]))
+    done = [r for r in recs if r["q3"] in Q3_MAP.values() and r["q1"] in ("si", "parcial", "no")]
+    print(f"answered: {len(done)}/{len(recs)}")
+    if not done:
+        return
+    weight = {v: sizes[v] / max(1, sum(1 for r in done if r["checker"] == v)) for v in STRATA}
+    decided = [r for r in done if r["q3"] != "cannot_tell"]
+    agree = lambda s: sum(r["q3"] == r["checker"] for r in s) / len(s) if s else None
+    wagree = lambda s: (sum(weight[r["checker"]] * (r["q3"] == r["checker"]) for r in s) /
+                        sum(weight[r["checker"]] for r in s)) if s else None
+    cats = list(STRATA)
+    res = dict(
+        n_answered=len(done), n_decided_by_auditor=len(decided),
+        cannot_tell=sum(r["q3"] == "cannot_tell" for r in done),
+        verdict_agreement=round(agree(decided), 3), verdict_agreement_ci95=boot(decided, agree),
+        verdict_agreement_population_weighted=round(wagree(decided), 3),
+        cohen_kappa=round(kappa([(r["checker"], r["q3"]) for r in decided], cats), 3),
+        cohen_kappa_ci95=boot(decided, lambda s: kappa([(r["checker"], r["q3"]) for r in s], cats)),
+        confusion={f"checker {v}": dict(Counter(r["q3"] for r in done if r["checker"] == v)) for v in STRATA},
+        precision_by_checker_verdict={v: (round(agree([r for r in decided if r["checker"] == v]), 3)
+                                          if any(r["checker"] == v for r in decided) else None) for v in STRATA},
+        extraction_faithful=dict(Counter(r["q1"] for r in done)),
+        extraction_faithful_share=round(sum(r["q1"] == "si" for r in done) / len(done), 3),
+        extraction_faithful_ci95=boot(done, lambda s: sum(r["q1"] == "si" for r in s) / len(s)),
+        data_pertinent=dict(Counter(r["q2"] for r in done)),
+        data_pertinent_by_level={lv: dict(Counter(r["q2"] for r in done if (r["level"].split(":")[0]) == lv))
+                                 for lv in ("substrate", "class", "all")},
+        agreement_when_faithful_and_pertinent=round(agree([r for r in decided if r["q1"] == "si" and r["q2"] == "si"])
+                                                    or 0, 3),
+        exploratory_by_arm={arm: dict(n=len(s), faithful=round(sum(r["q1"] == "si" for r in s) / len(s), 3) if s else None,
+                                      agreement=round(agree([r for r in s if r["q3"] != "cannot_tell"]) or 0, 3))
+                            for arm, s in (("with graph", [r for r in done if r["graph"]]),
+                                           ("without graph", [r for r in done if not r["graph"]]))})
+    (out / "resultados.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
+    with open(out / "respuestas_con_clave.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(recs[0])); w.writeheader(); w.writerows(recs)
+    print(json.dumps(res, indent=1, ensure_ascii=False))
+    print(f"written: {out}/resultados.json, respuestas_con_clave.csv")
 
 
 if __name__ == "__main__":
