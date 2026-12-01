@@ -1,0 +1,152 @@
+# PROTOCOL v4: Experiment III (temporal link prediction and objective novelty)
+
+Status: FROZEN on 2026-11-30, after the pilot and before the full extraction (git tag `protocol-v4-frozen`).
+Every change after freezing is recorded as a numbered deviation at the end of this file.
+
+## 1. Question
+
+Can a knowledge graph built only from abstracts published up to a cutoff predict which pairs of concepts
+in anaerobic digestion (AD) will be linked for the first time in the following period? Are the hypotheses of
+Experiment II objectively novel with respect to the literature published after the model's knowledge cutoff?
+
+## 2. Corpus and selection criteria
+
+Source: OpenAlex, query `title_and_abstract.search:"anaerobic digestion"`, `has_abstract:true`; downloaded on
+2026-11-30 with `kg_openalex_descarga.py` (28,024 works). File: `openalex_ad.jsonl`.
+
+Selection (applied by `kg_conceptos.py`, in this order):
+
+1. Language: English (`language = en`).
+2. Abstract with at least 30 words.
+3. Publication year present.
+4. Research document types are kept: article, review, conference paper, conference abstract, dissertation,
+   book chapter, book, report, preprint, and "other". Left out (they report no research or have no abstract of
+   their own): erratum, retraction, editorial, paratext, peer review, book review, letter, dataset, data paper,
+   software, software paper, standard, study registration, reference entry, supplementary materials.
+5. Duplicates are merged when they share a DOI, the same normalized title, or a near-identical title (same
+   first eight words, word-set Jaccard ≥ 0.9, years at most 2 apart). The merged work keeps the **earliest**
+   publication date (the first time the idea became public, e.g. preprint or conference version before the
+   journal article) and records the merged ids and types.
+6. Reviews are kept and flagged (`is_review`: OpenAlex type `review`, or a review-like title). The main
+   analysis uses all works; a sensitivity analysis repeats it without reviews, because reviews link concepts
+   that are already established and may inflate "new" links.
+
+## 3. Temporal periods (non-overlapping)
+
+| Period | Years | Use |
+|---|---|---|
+| history | ≤ 2019 | historical graph |
+| train | 2020–2022 | labels for training the link predictors (graph ≤ 2019 → new links in 2020–2022) |
+| validation | 2023–2024 | model and threshold selection (graph ≤ 2022 → new links in 2023–2024) |
+| test | 2025 – Nov 2026 | final evaluation, used once (graph ≤ 2024 → new links in 2025–2026) |
+
+Rules:
+- Every feature (degrees, neighbours, embeddings, frequencies, concept vocabulary) is computed **only** with
+  works up to the cutoff of that prediction step. Nothing from later periods enters any feature.
+- A "new link" is a pair of concepts that both exist before the cutoff, never co-occur in an abstract up to
+  the cutoff, and co-occur in at least one abstract of the target period (threshold ≥ 2 in a robustness check).
+- The test window is about 23 months, shorter than the 3-year windows of train and validation; results are
+  reported per year as well, and the recall for the test window is not compared directly with the others.
+- The test window starts after the knowledge cutoff of the Gemini models used in Experiment II (early 2025),
+  so it is also the window for the objective novelty of the Experiment II hypotheses (section 7).
+- Works with a 2027 date (early online records) are assigned to test.
+
+## 4. Concept extraction
+
+Model: `google/gemini-2.5-flash-lite` through OpenRouter, temperature 0, JSON output, one call per abstract
+(title + abstract). Calls that fail after 4 attempts are retried once in a second pass of the full run; abstracts
+still without output are reported and left out. Prompt fixed in `kg_conceptos.py` (`PROMPT`); any change after freezing is a deviation.
+
+Each abstract gives 5–20 concepts. Each concept has:
+- `name`: normalized (English, lowercase, singular, 1–5 words, acronyms expanded when defined in the text);
+- `category`: one of Feedstock, Pretreatment, Chemical composition, Operating condition, Microorganism,
+  Mechanism, Inhibition, Additive, Outcome, Technology, or Other;
+- `evidence`: a verbatim span (≤ 12 words) from the title or abstract.
+
+Post-processing (deterministic): lowercase, punctuation removed, simple plural to singular; a name repeated
+within the same abstract is kept once; at most 20 concepts per abstract are kept, in the order returned (the prompt
+asks for at most 20; the pilot found up to 51); a concept whose
+evidence is not found in the text (ignoring case and punctuation) is flagged `traced = false`; concepts in the
+fixed generic list (`GENERIC`, e.g. "biogas", "methane production", "anaerobic digestion") are flagged
+`generic = true`. Untraced and generic concepts are kept in the file but **excluded from the graph**.
+
+Synonym merging (after the full extraction, before building graphs), in two deterministic steps:
+1. Spelling variants: names that are identical once spaces and hyphens are removed are one concept (the pilot found
+   e.g. "co-digestion" / "co digestion" / "codigestion", "upflow" / "up-flow anaerobic sludge blanket",
+   "waste activated sludge" / "waste-activated sludge"). The displayed name is the most frequent form. This rule uses
+   no information about links, so it is applied to all periods at once.
+2. Abbreviations and true synonyms: a fixed list (e.g. "vfa" → "volatile fatty acid"), built from the history period
+   only and written to `synonyms_v4.tsv` before any link prediction is run.
+
+## 5. Pilot (before the full extraction)
+
+300 abstracts, stratified: 75 per period; within each period, proportional to document type (largest-remainder
+rounding, no minimum per type, so rare types are not over-represented); seed 20261130 (`pilot_sample.txt`). Extracted twice (run 1, run 2; separate caches) to measure
+reproducibility at temperature 0.
+
+Automatic checks (`pilot_report.json`) and acceptance thresholds:
+
+| Check | Threshold to proceed |
+|---|---|
+| valid JSON (after up to 4 attempts) | ≥ 99 % |
+| concepts per abstract | mean 5–20; < 5 % of abstracts below 5 |
+| invalid category | < 1 % |
+| "other" category | < 15 % |
+| generic concepts | < 10 % |
+| evidence traceable to the text | ≥ 95 % |
+| reproducibility: mean Jaccard of concept names, run 1 vs run 2 | ≥ 0.80 |
+| category agreement on shared concepts | ≥ 0.90 |
+| projected cost of the full corpus | reported; full run only with `--max-usd` |
+
+If a threshold fails, the prompt or the post-processing is changed once, the pilot is repeated with a new
+seed, and both pilots are reported. The protocol is then frozen.
+
+### Pilot result (2026-11-30, 300 abstracts x 2 runs, google/gemini-2.5-flash-lite, temperature 0)
+
+| Check | Result | Threshold | |
+|---|---|---|---|
+| valid JSON | 99.7 % (2 of 600 calls failed after 4 attempts and failed again when repeated; 8 retries) | ≥ 99 % | pass |
+| concepts per abstract | mean 15.1 after the cap of 20 (15.6 before); 0.3 % below 5; 8 % of abstracts returned more than 20 (maximum 51) | mean 5–20, < 5 % below 5 | pass |
+| invalid category | 0 % | < 1 % | pass |
+| "other" category | 11.0 % (516 of 4,694) | < 15 % | pass |
+| generic concepts | 7.9 % | < 10 % | pass |
+| evidence traceable | 99.1 % | ≥ 95 % | pass |
+| reproducibility, mean Jaccard run 1 vs run 2 | 1.00 (identical output in all 300) | ≥ 0.80 | pass |
+| category agreement on shared concepts | 1.00 | ≥ 0.90 | pass |
+| tokens per abstract | 531 prompt + 613 completion | – | – |
+| real cost | 0.000298 $ per abstract; pilot 0.181 $; projected full corpus 7.31 $ | reported | – |
+
+All thresholds passed with the first prompt; the prompt is unchanged. Two deterministic post-processing rules were
+added after seeing the pilot, before freezing (section 4): the cap of 20 concepts and the spelling-variant merge.
+A reproducibility of 1.00 shows that the extraction is deterministic at temperature 0 with this provider; it says
+nothing about whether the concepts are correct, which the traceability check addresses.
+
+## 6. Graphs and link prediction (step III.4)
+
+For each cutoff (2019, 2022, 2024) a co-occurrence graph of concepts (nodes: concepts appearing in ≥ 2 works
+up to the cutoff; edges: co-occurrence in an abstract, weighted by number of works). Candidates: unconnected
+pairs of existing nodes. Predictors: common neighbours, Adamic–Adar, preferential attachment, node2vec
+embeddings, and a supervised model (gradient boosting on these features, trained on the train step, tuned on
+validation). Metrics: AUC-ROC, average precision, precision@k and recall@k (k = 100, 1000), reported for all
+works and without reviews, and by concept category pair.
+
+## 7. Objective novelty of the Experiment II hypotheses (step III.5)
+
+Each hypothesis is mapped to concept pairs with the same extraction rules. A pair is "known" if it co-occurs
+in any work up to 2024, "confirmed later" if it first co-occurs in 2025–2026, and "unseen" otherwise. Reported
+per configuration of Experiment II, with the link-prediction score of each pair from the 2024 graph.
+
+## 8. Costs
+
+Every paid step starts with `--dry-run` (price read from the OpenRouter model list) and the full extraction
+runs with a spending limit (`--max-usd`). Real costs are recorded in this file.
+
+| Step | Date | Cost |
+|---|---|---|
+| OpenAlex download (28,024 works) | 2026-11-30 | 0 $ |
+| Concept extraction pilot (600 calls, plus the repeat of the 2 failed calls) | 2026-11-30 | 0.184 $ |
+| Full concept extraction (24,482 abstracts; the 300 pilot abstracts are reused from the cache) | | |
+
+## Deviations
+
+(none yet)

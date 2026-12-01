@@ -1,0 +1,247 @@
+{
+ "abstracts": 300,
+ "valid_json_share": 0.997,
+ "invalid_json_retries": 8,
+ "failed": 2,
+ "concepts_per_abstract": {
+  "mean": 15.1,
+  "min": 0,
+  "max": 20,
+  "share_below_5": 0.003,
+  "raw_share_above_20": 0.08
+ },
+ "categories": {
+  "technology": 1000,
+  "outcome": 837,
+  "feedstock": 643,
+  "chemical_composition": 515,
+  "other": 484,
+  "operating_condition": 316,
+  "mechanism": 281,
+  "microorganism": 242,
+  "pretreatment": 92,
+  "additive": 87,
+  "inhibition": 42
+ },
+ "invalid_category_share": 0.0,
+ "generic_share": 0.082,
+ "most_frequent": [
+  [
+   "anaerobic digestion",
+   203
+  ],
+  [
+   "biogas production",
+   54
+  ],
+  [
+   "biogas",
+   41
+  ],
+  [
+   "food waste",
+   39
+  ],
+  [
+   "methane yield",
+   32
+  ],
+  [
+   "methane production",
+   31
+  ],
+  [
+   "methane",
+   24
+  ],
+  [
+   "volatile solid",
+   24
+  ],
+  [
+   "volatile fatty acid",
+   22
+  ],
+  [
+   "chemical oxygen demand",
+   20
+  ],
+  [
+   "organic waste",
+   20
+  ],
+  [
+   "greenhouse gas emission",
+   20
+  ],
+  [
+   "ph",
+   18
+  ],
+  [
+   "co-digestion",
+   18
+  ],
+  [
+   "temperature",
+   16
+  ],
+  [
+   "digestate",
+   16
+  ],
+  [
+   "renewable energy",
+   15
+  ],
+  [
+   "pyrolysis",
+   14
+  ],
+  [
+   "gasification",
+   14
+  ],
+  [
+   "biogas yield",
+   13
+  ],
+  [
+   "composting",
+   13
+  ],
+  [
+   "carbon dioxide",
+   13
+  ],
+  [
+   "circular economy",
+   13
+  ],
+  [
+   "municipal solid waste",
+   13
+  ],
+  [
+   "biomethane production",
+   12
+  ]
+ ],
+ "duplicates_within_abstract": 0,
+ "synonym_variants": [
+  [
+   "domestic waste water",
+   "domestic wastewater"
+  ],
+  [
+   "up-flow anaerobic sludge blanket",
+   "upflow anaerobic sludge blanket"
+  ],
+  [
+   "co-digestion",
+   "codigestion"
+  ],
+  [
+   "bio-fertilizer",
+   "biofertilizer"
+  ],
+  [
+   "first order model",
+   "first-order model"
+  ],
+  [
+   "ammonia nitrogen",
+   "ammonia-nitrogen"
+  ],
+  [
+   "continuous stirred tank reactor",
+   "continuous stirred-tank reactor",
+   "continuous-stirred tank reactor"
+  ],
+  [
+   "waste activated sludge",
+   "waste-activated sludge"
+  ],
+  [
+   "mono-digestion",
+   "monodigestion"
+  ],
+  [
+   "water displacement method",
+   "water-displacement method"
+  ],
+  [
+   "bio-refinery",
+   "biorefinery"
+  ],
+  [
+   "two stage anaerobic digestion",
+   "two-stage anaerobic digestion"
+  ],
+  [
+   "anaerobic co-digestion",
+   "anaerobic codigestion"
+  ],
+  [
+   "bio-waste",
+   "biowaste"
+  ],
+  [
+   "up-flow anaerobic sludge blanket reactor",
+   "upflow anaerobic sludge blanket reactor"
+  ],
+  [
+   "co-substrate",
+   "cosubstrate"
+  ],
+  [
+   "micro-aeration",
+   "microaeration"
+  ],
+  [
+   "nutrient rich digestate",
+   "nutrient-rich digestate"
+  ],
+  [
+   "antibiotic resistant bacteria",
+   "antibiotic-resistant bacteria"
+  ],
+  [
+   "waste to energy technology",
+   "waste-to-energy technology"
+  ],
+  [
+   "mean square error",
+   "mean-square error"
+  ],
+  [
+   "bio-polymer",
+   "biopolymer"
+  ],
+  [
+   "ion exchange membrane",
+   "ion-exchange membrane"
+  ]
+ ],
+ "traceable_share": 0.991,
+ "reproducibility": {
+  "mean_jaccard": 1.0,
+  "median_jaccard": 1.0,
+  "category_agreement_on_shared": 1.0
+ },
+ "tokens_per_abstract": {
+  "prompt": 531,
+  "completion": 613
+ },
+ "cost_per_abstract": 0.000298,
+ "projected_full_cost": 7.31,
+ "pilot_spent": 0.0027,
+ "calls": {
+  "cached": 598,
+  "api": 8,
+  "prompt_tokens": 6280,
+  "completion_tokens": 5160,
+  "invalid_json": 8,
+  "failed": 2
+ }
+}
