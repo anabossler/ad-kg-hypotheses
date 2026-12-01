@@ -66,7 +66,8 @@ from kg_agente_full import (BUDGET, EMB_NODES, EMB_PASSAGES, EVALUATE, PLAN, Den
 from kg_agentes import BM25, GENERIC_NODES, HOME, LLM, sing, squeeze, toks  # noqa: E402
 
 CONFIGS = ["llm", "rag", "graph_agent_full", "agent_full_nograph"]
-PRICE = {"google/gemini-2.5-flash": (0.30, 2.50)}          # $ per million prompt / completion tokens (OpenRouter)
+PRICE = {"google/gemini-2.5-flash": (0.30, 2.50),           # $ per million prompt / completion tokens (OpenRouter)
+         "meta-llama/llama-3.3-70b-instruct": (0.59, 0.79)}  # list price on 2026-12-01; the run uses usage.cost if given
 LO, HI = 1.0, 1500.0
 REF = "curated|median_class"
 SECONDARY = [("llm", REF), ("rag", REF), ("agent_full_nograph", REF), ("graph_agent_full", REF), ("rag", "llm")]
@@ -433,14 +434,16 @@ def main():
     ap.add_argument("--runs", type=int, default=3, help="runs per test case")
     ap.add_argument("--dev-runs", type=int, default=1, help="runs per case of the dev sample (exploratory)")
     ap.add_argument("--temperature", type=float, default=0.7)
-    ap.add_argument("--model", default="google/gemini-2.5-flash")
+    ap.add_argument("--model", default="meta-llama/llama-3.3-70b-instruct",
+                    help="protocol v5, deviation 1: google/gemini-2.5-flash was retired by OpenRouter on 2026-12-01")
     ap.add_argument("--graph", default="grafo_v1_fus")
     ap.add_argument("--broad", default="grafo_amplio_fus")
     ap.add_argument("--abstracts", default="abstracts_amplio.jsonl", help="abstracts of the broad graph")
     ap.add_argument("--md-dir", default=str(HOME / "schema-miner/anaerobic-digestion/papers-md"))
     ap.add_argument("--exclude", nargs="*", default=["heldout.txt", "corpus_exclude.txt"])
     ap.add_argument("--emb-cache", default="emb_cache")
-    ap.add_argument("--v5", default="agentes_v5/summary.json", help="token use per call of Experiment II, for the estimate")
+    ap.add_argument("--v5", default="", help="summary.json of Experiment II with the same model, for the token estimate "
+                                             "(default: agentes_llama/ for Llama, agentes_v5/ for Gemini)")
     ap.add_argument("--out", default="bmp_llm")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--per-study", type=int, default=1)
@@ -593,6 +596,7 @@ def main():
                  "graph_agent_full": 2 * 700 + avg(sizes["graph_agent_full"] or [BUDGET + 1500]) + 7500,
                  "agent_full_nograph": avg(sizes["agent_full_nograph"] or [BUDGET + 1500]) + 7500}
         comp = 600
+        a.v5 = a.v5 or ("agentes_llama/summary.json" if "llama" in a.model else "agentes_v5/summary.json")
         if Path(a.v5).exists():
             s = json.load(open(a.v5)); u, n = s.get("usage", {}), s.get("calls", {}).get("api", 0)
             if n and u.get("completion_tokens"):
@@ -612,7 +616,8 @@ def main():
     # ------------------------------------------------------------ runs
     llm = LLM(a.model, out / "cache", K.api_key() if a.run else None)
     pin, pout = PRICE.get(a.model, (0.30, 2.50))
-    spent = lambda: (llm.usage["prompt_tokens"] * pin + llm.usage["completion_tokens"] * pout) / 1e6
+    spent = lambda: llm.usage["cost"] if llm.usage.get("cost") else \
+        (llm.usage["prompt_tokens"] * pin + llm.usage["completion_tokens"] * pout) / 1e6
 
     def call(prompt, tag):
         if not llm.path(prompt, a.temperature, tag).exists():
@@ -665,9 +670,10 @@ def main():
             for i, f in enumerate(as_completed(futs), 1):
                 try:
                     recs.append(f.result())
-                except RuntimeError as e:
-                    if "402" in str(e) or "budget" in str(e):
-                        stop = str(e)
+                except Exception as e:
+                    resp = getattr(e, "response", None)
+                    if resp is not None or "402" in str(e) or "budget" in str(e):
+                        stop = f"HTTP {resp.status_code}: {resp.text[:300]}" if resp is not None else str(e)
                         for x in futs:
                             x.cancel()
                         break

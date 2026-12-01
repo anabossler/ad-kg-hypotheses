@@ -82,4 +82,16 @@ command. `--analyze` recomputes the analysis from `bmp_llm/predictions_runs.json
 Outputs: `bmp_llm/predictions.csv`, `predictions_runs.jsonl`, `summary.json`.
 
 ## 10. Deviations
-(none yet; any change after this commit is dated and justified here)
+Any change after the commit of this protocol (271c4a9, tag `protocol-v5-frozen`) is dated and justified here.
+
+**Deviation 1 (2026-12-01, before any successful model call).** The first call of `--run` returned HTTP 404:
+OpenRouter retired `google/gemini-2.5-flash` on 2026-12-01 ("no provider serves this model anymore"). No prediction was
+made with it. The generator is replaced by **`meta-llama/llama-3.3-70b-instruct`**, the second generator of
+Experiment II (protocol v3, configurations `llama_*`), with the same agents, prompts, retrieval, budget, temperature 0.7,
+runs, cases, exclusions and analysis. Consequences:
+- Llama 3.3 70B was trained on data up to December 2023, so every test study (2025 or later) is after its cutoff
+  (section 2 named the Gemini cutoff, January 2025).
+- The comparison with Experiment II is with its Llama arm, not with the Gemini arm.
+- The cost guard uses the cost reported by OpenRouter when present, otherwise the list price on 2026-12-01
+  (0.59 / 0.79 $ per million prompt / completion tokens).
+- The script now stops with the HTTP status and message on any HTTP error (the 404 had stopped it with a traceback).
