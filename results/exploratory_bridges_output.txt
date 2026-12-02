@@ -1,0 +1,47 @@
+graph <= 2024: 19507 nodes, 752533 edges
+hypothesis pairs (non-known, unconnected nodes of the 2024 graph): 17293; skipped {}
+per configuration: {'agent_full_nograph': 1499, 'agent_nograph': 1829, 'dense_rag': 1100, 'graph': 844, 'graph_agent': 1296, 'graph_agent_full': 1434, 'graph_concrete': 1078, 'llama_agent_full_nograph': 1173, 'llama_graph_agent_full': 1335, 'llama_llm_concrete': 1544, 'llm': 1604, 'llm_concrete': 1564, 'rag': 993}
+networkx 2.8.4; louvain_communities available
+cost: 0 $ (no model calls)
+literature: 143419 new links, 2000000 sampled negatives; Adamic-Adar bin edges [0.12, 0.387, 0.749, 1.28, 3.563, 11.239]  [6 s]
+
+== Louvain resolution 1.0: 8 communities, modularity 0.251, 10 largest hold 100% of concepts  [21 s]
+A. literature: bridge pairs are 80% of unconnected pairs and 63% of new links; rate ratio bridge/within at equal Adamic-Adar (Mantel-Haenszel) 0.578
+   AA bin bridge share  rate within  rate bridge  ratio new links
+        0        0.848     9.29e-05     4.55e-05   0.49      4971
+        1        0.771     2.78e-04     1.52e-04   0.55     10356
+        2        0.724     8.64e-04     5.38e-04   0.62     11897
+        3        0.721     2.25e-03     1.34e-03   0.59     15092
+        4        0.722     7.71e-03     4.39e-03   0.57     40476
+        5        0.738     3.39e-02     1.94e-02   0.57     40455
+        6        0.803     1.40e-01     8.54e-02   0.61     20172
+B. hypotheses: config                      pairs  bridge expected  ratio
+                agent_full_nograph           1499   0.704    0.752   0.94
+                agent_nograph                1829   0.678    0.756   0.90
+                dense_rag                    1100   0.703    0.749   0.94
+                graph                         844   0.719    0.752   0.96
+                graph_agent                  1296   0.737    0.755   0.98
+                graph_agent_full             1434   0.683    0.752   0.91
+                graph_concrete               1078   0.748    0.756   0.99
+                llama_agent_full_nograph     1173   0.682    0.754   0.91
+                llama_graph_agent_full       1335   0.687    0.754   0.91
+                llama_llm_concrete           1544   0.705    0.755   0.93
+                llm                          1604   0.694    0.755   0.92
+                llm_concrete                 1564   0.696    0.758   0.92
+                rag                           993   0.667    0.752   0.89
+   confirmed, bridge  pairs: 0.0799 (n=12085); literature at the same Adamic-Adar and status 0.0337; ratio 2.37
+   confirmed, within  pairs: 0.0945 (n=5208); literature at the same Adamic-Adar and status 0.0537; ratio 1.76
+C. graph_agent_full - agent_full_nograph                -0.022  [-0.067, 0.031]  p=0.3880  Holm=0.7760
+C. llama_graph_agent_full - llama_agent_full_nograph    +0.005  [-0.038, 0.045]  p=0.8330  Holm=0.8330
+
+== Louvain resolution 0.5: 6 communities, modularity 0.500, 10 largest hold 100% of concepts  [30 s]
+A. literature: bridge pairs are 1% of unconnected pairs and 0% of new links; rate ratio bridge/within at equal Adamic-Adar (Mantel-Haenszel) 0.219
+C. graph_agent_full - agent_full_nograph                +0.000  [0.0, 0.0]  p=1.0000  Holm=1.0000
+C. llama_graph_agent_full - llama_agent_full_nograph    +0.000  [0.0, 0.0]  p=1.0000  Holm=1.0000
+
+== Louvain resolution 2.0: 59 communities, modularity 0.154, 10 largest hold 58% of concepts  [47 s]
+A. literature: bridge pairs are 95% of unconnected pairs and 87% of new links; rate ratio bridge/within at equal Adamic-Adar (Mantel-Haenszel) 0.444
+C. graph_agent_full - agent_full_nograph                -0.034  [-0.084, 0.025]  p=0.2510  Holm=0.2510
+C. llama_graph_agent_full - llama_agent_full_nograph    -0.023  [-0.042, -0.001]  p=0.0380  Holm=0.0760
+
+written: puentes/summary.json, communities_r1.0.csv  [47 s]
