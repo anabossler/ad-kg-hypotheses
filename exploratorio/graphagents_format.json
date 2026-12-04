@@ -1,0 +1,549 @@
+{
+ "note": "exploratory, post hoc; not part of PROTOCOL_v2 or PROTOCOL_v3; judge scores only, no model calls",
+ "judges": [
+  "deepseek/deepseek-chat",
+  "openai/gpt-4o-mini",
+  "qwen/qwen-2.5-72b-instruct"
+ ],
+ "criteria": [
+  "plausibility",
+  "novelty",
+  "specificity",
+  "relevance"
+ ],
+ "seed": 20261204,
+ "table_a": {
+  "agent_full_nograph": {
+   "hypotheses": 299,
+   "plausibility": 4.55,
+   "plausibility_ci": [
+    4.44,
+    4.63
+   ],
+   "novelty": 3.02,
+   "novelty_ci": [
+    2.97,
+    3.08
+   ],
+   "specificity": 4.25,
+   "specificity_ci": [
+    4.09,
+    4.37
+   ],
+   "relevance": 4.94,
+   "relevance_ci": [
+    4.89,
+    4.97
+   ],
+   "overall": 4.19,
+   "overall_ci": [
+    4.13,
+    4.23
+   ],
+   "data_agree": 80.6,
+   "data_agree_ci": [
+    50.0,
+    100.0
+   ],
+   "data_units": 31
+  },
+  "agent_nograph": {
+   "hypotheses": 300,
+   "plausibility": 4.58,
+   "plausibility_ci": [
+    4.48,
+    4.67
+   ],
+   "novelty": 3.03,
+   "novelty_ci": [
+    2.98,
+    3.08
+   ],
+   "specificity": 4.81,
+   "specificity_ci": [
+    4.74,
+    4.87
+   ],
+   "relevance": 5.0,
+   "relevance_ci": [
+    4.99,
+    5.0
+   ],
+   "overall": 4.35,
+   "overall_ci": [
+    4.32,
+    4.39
+   ],
+   "data_agree": 76.3,
+   "data_agree_ci": [
+    47.4,
+    97.3
+   ],
+   "data_units": 38
+  },
+  "dense_rag": {
+   "hypotheses": 299,
+   "plausibility": 4.39,
+   "plausibility_ci": [
+    4.28,
+    4.49
+   ],
+   "novelty": 2.97,
+   "novelty_ci": [
+    2.92,
+    3.03
+   ],
+   "specificity": 3.75,
+   "specificity_ci": [
+    3.6,
+    3.91
+   ],
+   "relevance": 4.94,
+   "relevance_ci": [
+    4.91,
+    4.96
+   ],
+   "overall": 4.01,
+   "overall_ci": [
+    3.96,
+    4.06
+   ],
+   "data_agree": 86.4,
+   "data_agree_ci": [
+    53.4,
+    100.0
+   ],
+   "data_units": 22
+  },
+  "graph": {
+   "hypotheses": 299,
+   "plausibility": 4.49,
+   "plausibility_ci": [
+    4.38,
+    4.59
+   ],
+   "novelty": 2.96,
+   "novelty_ci": [
+    2.92,
+    3.0
+   ],
+   "specificity": 3.25,
+   "specificity_ci": [
+    3.1,
+    3.39
+   ],
+   "relevance": 4.91,
+   "relevance_ci": [
+    4.88,
+    4.94
+   ],
+   "overall": 3.9,
+   "overall_ci": [
+    3.85,
+    3.95
+   ],
+   "data_agree": 63.2,
+   "data_agree_ci": [
+    16.7,
+    100.0
+   ],
+   "data_units": 19
+  },
+  "graph_agent": {
+   "hypotheses": 300,
+   "plausibility": 4.44,
+   "plausibility_ci": [
+    4.36,
+    4.51
+   ],
+   "novelty": 3.0,
+   "novelty_ci": [
+    2.97,
+    3.04
+   ],
+   "specificity": 4.03,
+   "specificity_ci": [
+    3.89,
+    4.17
+   ],
+   "relevance": 4.89,
+   "relevance_ci": [
+    4.84,
+    4.93
+   ],
+   "overall": 4.09,
+   "overall_ci": [
+    4.05,
+    4.13
+   ],
+   "data_agree": 71.0,
+   "data_agree_ci": [
+    41.4,
+    97.2
+   ],
+   "data_units": 31
+  },
+  "graph_agent_full": {
+   "hypotheses": 299,
+   "plausibility": 4.57,
+   "plausibility_ci": [
+    4.47,
+    4.66
+   ],
+   "novelty": 3.02,
+   "novelty_ci": [
+    2.98,
+    3.07
+   ],
+   "specificity": 4.15,
+   "specificity_ci": [
+    3.99,
+    4.28
+   ],
+   "relevance": 4.97,
+   "relevance_ci": [
+    4.95,
+    4.98
+   ],
+   "overall": 4.18,
+   "overall_ci": [
+    4.12,
+    4.22
+   ],
+   "data_agree": 84.8,
+   "data_agree_ci": [
+    59.6,
+    100.0
+   ],
+   "data_units": 33
+  },
+  "graph_concrete": {
+   "hypotheses": 299,
+   "plausibility": 4.46,
+   "plausibility_ci": [
+    4.36,
+    4.54
+   ],
+   "novelty": 3.01,
+   "novelty_ci": [
+    2.96,
+    3.07
+   ],
+   "specificity": 4.66,
+   "specificity_ci": [
+    4.5,
+    4.79
+   ],
+   "relevance": 4.99,
+   "relevance_ci": [
+    4.98,
+    5.0
+   ],
+   "overall": 4.28,
+   "overall_ci": [
+    4.22,
+    4.33
+   ],
+   "data_agree": 78.6,
+   "data_agree_ci": [
+    45.6,
+    100.0
+   ],
+   "data_units": 28
+  },
+  "llama_agent_full_nograph": {
+   "hypotheses": 299,
+   "plausibility": 4.22,
+   "plausibility_ci": [
+    4.15,
+    4.29
+   ],
+   "novelty": 2.94,
+   "novelty_ci": [
+    2.88,
+    2.99
+   ],
+   "specificity": 4.93,
+   "specificity_ci": [
+    4.88,
+    4.97
+   ],
+   "relevance": 4.91,
+   "relevance_ci": [
+    4.86,
+    4.95
+   ],
+   "overall": 4.25,
+   "overall_ci": [
+    4.21,
+    4.29
+   ],
+   "data_agree": 76.9,
+   "data_agree_ci": [
+    57.6,
+    95.3
+   ],
+   "data_units": 39
+  },
+  "llama_graph_agent_full": {
+   "hypotheses": 299,
+   "plausibility": 4.17,
+   "plausibility_ci": [
+    4.08,
+    4.27
+   ],
+   "novelty": 2.97,
+   "novelty_ci": [
+    2.91,
+    3.04
+   ],
+   "specificity": 4.93,
+   "specificity_ci": [
+    4.89,
+    4.96
+   ],
+   "relevance": 4.89,
+   "relevance_ci": [
+    4.83,
+    4.95
+   ],
+   "overall": 4.24,
+   "overall_ci": [
+    4.19,
+    4.29
+   ],
+   "data_agree": 78.8,
+   "data_agree_ci": [
+    48.3,
+    97.9
+   ],
+   "data_units": 33
+  },
+  "llama_llm_concrete": {
+   "hypotheses": 300,
+   "plausibility": 4.25,
+   "plausibility_ci": [
+    4.18,
+    4.31
+   ],
+   "novelty": 2.99,
+   "novelty_ci": [
+    2.95,
+    3.04
+   ],
+   "specificity": 4.99,
+   "specificity_ci": [
+    4.98,
+    5.0
+   ],
+   "relevance": 5.0,
+   "relevance_ci": [
+    4.99,
+    5.0
+   ],
+   "overall": 4.31,
+   "overall_ci": [
+    4.28,
+    4.33
+   ],
+   "data_agree": 81.2,
+   "data_agree_ci": [
+    54.5,
+    100.0
+   ],
+   "data_units": 32
+  },
+  "llm": {
+   "hypotheses": 300,
+   "plausibility": 4.54,
+   "plausibility_ci": [
+    4.44,
+    4.65
+   ],
+   "novelty": 3.04,
+   "novelty_ci": [
+    3.0,
+    3.09
+   ],
+   "specificity": 4.8,
+   "specificity_ci": [
+    4.71,
+    4.88
+   ],
+   "relevance": 5.0,
+   "relevance_ci": [
+    5.0,
+    5.0
+   ],
+   "overall": 4.35,
+   "overall_ci": [
+    4.3,
+    4.39
+   ],
+   "data_agree": 83.3,
+   "data_agree_ci": [
+    53.8,
+    100.0
+   ],
+   "data_units": 30
+  },
+  "llm_concrete": {
+   "hypotheses": 300,
+   "plausibility": 4.51,
+   "plausibility_ci": [
+    4.43,
+    4.59
+   ],
+   "novelty": 3.02,
+   "novelty_ci": [
+    2.98,
+    3.07
+   ],
+   "specificity": 4.99,
+   "specificity_ci": [
+    4.98,
+    5.0
+   ],
+   "relevance": 5.0,
+   "relevance_ci": [
+    5.0,
+    5.0
+   ],
+   "overall": 4.38,
+   "overall_ci": [
+    4.36,
+    4.4
+   ],
+   "data_agree": 73.5,
+   "data_agree_ci": [
+    40.5,
+    100.0
+   ],
+   "data_units": 34
+  },
+  "rag": {
+   "hypotheses": 300,
+   "plausibility": 4.4,
+   "plausibility_ci": [
+    4.27,
+    4.52
+   ],
+   "novelty": 3.03,
+   "novelty_ci": [
+    2.95,
+    3.12
+   ],
+   "specificity": 3.65,
+   "specificity_ci": [
+    3.51,
+    3.77
+   ],
+   "relevance": 4.9,
+   "relevance_ci": [
+    4.84,
+    4.95
+   ],
+   "overall": 3.99,
+   "overall_ci": [
+    3.93,
+    4.05
+   ],
+   "data_agree": 76.7,
+   "data_agree_ci": [
+    40.2,
+    100.0
+   ],
+   "data_units": 30
+  }
+ },
+ "single_run_design": {
+  "gemini": {
+   "questions": 20,
+   "draws": 20000,
+   "configs": [
+    "agent_full_nograph",
+    "agent_nograph",
+    "dense_rag",
+    "graph",
+    "graph_agent",
+    "graph_agent_full",
+    "graph_concrete",
+    "llm",
+    "llm_concrete",
+    "rag"
+   ],
+   "full_ranked_first": 0.069,
+   "chance_first": 0.1,
+   "versus": {
+    "agent_full_nograph": {
+     "win": 0.311,
+     "tie": 0.342,
+     "lose": 0.347
+    },
+    "agent_nograph": {
+     "win": 0.132,
+     "tie": 0.325,
+     "lose": 0.543
+    },
+    "dense_rag": {
+     "win": 0.52,
+     "tie": 0.281,
+     "lose": 0.199
+    },
+    "graph": {
+     "win": 0.646,
+     "tie": 0.226,
+     "lose": 0.128
+    },
+    "graph_agent": {
+     "win": 0.428,
+     "tie": 0.3,
+     "lose": 0.271
+    },
+    "graph_concrete": {
+     "win": 0.199,
+     "tie": 0.356,
+     "lose": 0.445
+    },
+    "llm": {
+     "win": 0.146,
+     "tie": 0.314,
+     "lose": 0.54
+    },
+    "llm_concrete": {
+     "win": 0.094,
+     "tie": 0.33,
+     "lose": 0.576
+    },
+    "rag": {
+     "win": 0.536,
+     "tie": 0.263,
+     "lose": 0.201
+    }
+   }
+  },
+  "llama": {
+   "questions": 20,
+   "draws": 20000,
+   "configs": [
+    "llama_agent_full_nograph",
+    "llama_graph_agent_full",
+    "llama_llm_concrete"
+   ],
+   "full_ranked_first": 0.306,
+   "chance_first": 0.333,
+   "versus": {
+    "llama_agent_full_nograph": {
+     "win": 0.233,
+     "tie": 0.526,
+     "lose": 0.241
+    },
+    "llama_llm_concrete": {
+     "win": 0.165,
+     "tie": 0.554,
+     "lose": 0.281
+    }
+   }
+  }
+ }
+}

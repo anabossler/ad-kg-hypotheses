@@ -1,0 +1,213 @@
+{
+ "note": "exploratory, post hoc; not part of PROTOCOL_v2 or PROTOCOL_v3; no model calls",
+ "rare_share": 0.02,
+ "rare_variables": [
+  "cellulose_pct",
+  "ch4_content_pct",
+  "cod_removal_pct",
+  "fan_reported_mg_l",
+  "tan_mg_l",
+  "vfa_total_mg_l",
+  "vs_removal_pct"
+ ],
+ "seed": 20261204,
+ "configs": {
+  "agent_full_nograph": {
+   "studies": 4.15,
+   "variables": 2.05,
+   "factors": 6.55,
+   "testable": 0.515,
+   "rare": 0.017
+  },
+  "agent_nograph": {
+   "studies": 4.9,
+   "variables": 1.8,
+   "factors": 6.25,
+   "testable": 0.562,
+   "rare": 0.016
+  },
+  "dense_rag": {
+   "studies": 5.7,
+   "variables": 1.8,
+   "factors": 6.1,
+   "testable": 0.458,
+   "rare": 0.018
+  },
+  "graph": {
+   "studies": 6.05,
+   "variables": 2.1,
+   "factors": 7.55,
+   "testable": 0.52,
+   "rare": 0.035
+  },
+  "graph_agent": {
+   "studies": 6.25,
+   "variables": 2.3,
+   "factors": 7.15,
+   "testable": 0.538,
+   "rare": 0.049
+  },
+  "graph_agent_full": {
+   "studies": 5.1,
+   "variables": 2.0,
+   "factors": 7.6,
+   "testable": 0.496,
+   "rare": 0.025
+  },
+  "graph_concrete": {
+   "studies": 3.65,
+   "variables": 1.8,
+   "factors": 5.0,
+   "testable": 0.671,
+   "rare": 0.031
+  },
+  "llama_agent_full_nograph": {
+   "studies": 7.0,
+   "variables": 2.25,
+   "factors": 6.3,
+   "testable": 0.758,
+   "rare": 0.014
+  },
+  "llama_graph_agent_full": {
+   "studies": 5.5,
+   "variables": 1.9,
+   "factors": 7.95,
+   "testable": 0.64,
+   "rare": 0.025
+  },
+  "llama_llm_concrete": {
+   "studies": 4.9,
+   "variables": 1.5,
+   "factors": 4.85,
+   "testable": 0.734,
+   "rare": 0.01
+  },
+  "llm": {
+   "studies": 4.6,
+   "variables": 1.65,
+   "factors": 5.95,
+   "testable": 0.543,
+   "rare": 0.001
+  },
+  "llm_concrete": {
+   "studies": 4.45,
+   "variables": 1.75,
+   "factors": 5.4,
+   "testable": 0.743,
+   "rare": 0.004
+  },
+  "rag": {
+   "studies": 5.8,
+   "variables": 1.6,
+   "factors": 6.3,
+   "testable": 0.464,
+   "rare": 0.048
+  }
+ },
+ "contrasts": {
+  "graph_agent_full - agent_full_nograph": {
+   "studies": {
+    "diff": 0.95,
+    "ci95": [
+     -0.3,
+     2.15
+    ],
+    "p_boot": 0.1504,
+    "questions": 20,
+    "p_holm": 0.6016
+   },
+   "variables": {
+    "diff": -0.05,
+    "ci95": [
+     -0.5,
+     0.4
+    ],
+    "p_boot": 0.9432,
+    "questions": 20,
+    "p_holm": 1.0
+   },
+   "factors": {
+    "diff": 1.05,
+    "ci95": [
+     -0.15,
+     2.35
+    ],
+    "p_boot": 0.1026,
+    "questions": 20,
+    "p_holm": 0.513
+   },
+   "testable": {
+    "diff": -0.018,
+    "ci95": [
+     -0.098,
+     0.062
+    ],
+    "p_boot": 0.6628,
+    "questions": 20,
+    "p_holm": 1.0
+   },
+   "rare": {
+    "diff": 0.009,
+    "ci95": [
+     -0.026,
+     0.055
+    ],
+    "p_boot": 0.7442,
+    "questions": 20,
+    "p_holm": 1.0
+   }
+  },
+  "llama_graph_agent_full - llama_agent_full_nograph": {
+   "studies": {
+    "diff": -1.5,
+    "ci95": [
+     -3.3,
+     0.05
+    ],
+    "p_boot": 0.0626,
+    "questions": 20,
+    "p_holm": 0.1878
+   },
+   "variables": {
+    "diff": -0.35,
+    "ci95": [
+     -0.75,
+     0.0
+    ],
+    "p_boot": 0.0754,
+    "questions": 20,
+    "p_holm": 0.1878
+   },
+   "factors": {
+    "diff": 1.65,
+    "ci95": [
+     0.6,
+     2.7
+    ],
+    "p_boot": 0.0018,
+    "questions": 20,
+    "p_holm": 0.0072
+   },
+   "testable": {
+    "diff": -0.118,
+    "ci95": [
+     -0.184,
+     -0.059
+    ],
+    "p_boot": 0.0,
+    "questions": 20,
+    "p_holm": 0.0
+   },
+   "rare": {
+    "diff": 0.011,
+    "ci95": [
+     -0.009,
+     0.036
+    ],
+    "p_boot": 0.329,
+    "questions": 20,
+    "p_holm": 0.329
+   }
+  }
+ }
+}
