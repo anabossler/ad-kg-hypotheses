@@ -1,0 +1,117 @@
+{
+ "versions": [
+  {
+   "first": "../harvest/carga_papers_nuevos.db",
+   "second": "../agriwaste_actualizada_20260918.db",
+   "shared_keys": 0,
+   "only_first": 5,
+   "only_second": 166,
+   "shared_dois": 0,
+   "shared_with_different_records": 0
+  },
+  {
+   "first": "../harvest/carga_papers_nuevos.db",
+   "second": "../agriwaste_derivadas_20260919.db",
+   "shared_keys": 0,
+   "only_first": 5,
+   "only_second": 166,
+   "shared_dois": 0,
+   "shared_with_different_records": 0
+  },
+  {
+   "first": "../agriwaste_actualizada_20260918.db",
+   "second": "../agriwaste_derivadas_20260919.db",
+   "shared_keys": 166,
+   "only_first": 0,
+   "only_second": 0,
+   "shared_dois": 161,
+   "shared_with_different_records": 0
+  }
+ ],
+ "summaries": [
+  {
+   "path": "../harvest/carga_papers_nuevos.db",
+   "studies": 5,
+   "studies_with_records": 5,
+   "tables": {
+    "api_cache": 0,
+    "audit_logs": 0,
+    "basis_inference_log": 0,
+    "continents": 8,
+    "conversion_rules": 0,
+    "countries": 44,
+    "hypothesis_tracking": 0,
+    "ingestion_batches": 1,
+    "loop_state": 0,
+    "measurements": 37,
+    "paper_queue": 0,
+    "remediation_audit_20260719": 0,
+    "residue_records": 19,
+    "sqlite_sequence": 1,
+    "studies": 5,
+    "substrate_classes": 7,
+    "substrates": 738,
+    "unit_aliases": 130,
+    "unit_dictionary": 19,
+    "units": 136,
+    "variables": 42
+   }
+  },
+  {
+   "path": "../agriwaste_actualizada_20260918.db",
+   "studies": 166,
+   "studies_with_records": 166,
+   "tables": {
+    "api_cache": 5,
+    "audit_logs": 24883,
+    "basis_inference_log": 2091,
+    "continents": 8,
+    "conversion_rules": 0,
+    "countries": 44,
+    "hypothesis_tracking": 5,
+    "ingestion_batches": 70,
+    "loop_state": 0,
+    "measurements": 11631,
+    "paper_queue": 0,
+    "remediation_audit_20260719": 2122,
+    "residue_records": 1423,
+    "sqlite_sequence": 5,
+    "studies": 166,
+    "substrate_classes": 7,
+    "substrates": 738,
+    "unit_aliases": 130,
+    "unit_dictionary": 19,
+    "units": 136,
+    "variables": 42
+   }
+  },
+  {
+   "path": "../agriwaste_derivadas_20260919.db",
+   "studies": 166,
+   "studies_with_records": 166,
+   "tables": {
+    "api_cache": 5,
+    "audit_logs": 24883,
+    "basis_inference_log": 2091,
+    "continents": 8,
+    "conversion_rules": 0,
+    "countries": 44,
+    "hypothesis_tracking": 5,
+    "ingestion_batches": 70,
+    "loop_state": 0,
+    "measurements": 11674,
+    "paper_queue": 0,
+    "remediation_audit_20260719": 2122,
+    "residue_records": 1423,
+    "sqlite_sequence": 5,
+    "studies": 166,
+    "substrate_classes": 7,
+    "substrates": 738,
+    "unit_aliases": 130,
+    "unit_dictionary": 19,
+    "units": 136,
+    "variables": 42
+   }
+  }
+ ]
+}

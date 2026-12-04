@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Candidate hypotheses worth testing in the lab, from the pipeline.
+"""Candidate hypotheses worth testing in the lab, from the hypothesis-generation pipeline.
 
 The evaluation showed that the claims the database confirms are mostly predictable (they repeat the majority
 direction of the literature), while claims that are rare across runs are right about half the time. Ideas worth an
@@ -63,6 +63,10 @@ def words(s):
     return [x[:-1] if len(x) > 4 and x.endswith("s") else x for x in w if x not in STOP]
 
 
+def fkey(r):
+    return " ".join(sorted(set(words(r.get("factor", "")))))
+
+
 def sig(factor, direction, outcome, substrate=""):
     d = re.sub(r"[^a-z]", "", (direction or "").lower())[:4]          # "incr" / "decr" (STOP drops these words)
     return " | ".join([" ".join(sorted(set(words(factor)))), d, " ".join(sorted(set(words(outcome)))),
@@ -113,12 +117,12 @@ def load_hypotheses():
 
 def load_judges():
     """mean of the judges per hypothesis: {(qid, config, run, h): {criterion: mean}} and per (qid, config, run)"""
-    f = next((Path(d) / "juez" / "scores.csv" for d in reversed(DIRS) if (Path(d) / "juez" / "scores.csv").exists()),
-             None)
-    if not f:
+    files = [Path(d) / "juez" / "scores.csv" for d in DIRS if (Path(d) / "juez" / "scores.csv").exists()]
+    if not files:
         print("  judge scores not found (agentes_v*/juez/scores.csv): ranking without them")
         return {}, {}, []
-    rows = list(csv.DictReader(open(f, encoding="utf-8")))
+    rows = [r for f in files for r in csv.DictReader(open(f, encoding="utf-8"))]   # all directories, not only the last
+    f = ", ".join(str(x) for x in files)
     cols = {c.lower(): c for c in rows[0]} if rows else {}
     pick = lambda *names: next((cols[n] for n in names if n in cols), None)
     cq, cc, cr = pick("qid", "question_id"), pick("config", "configuration"), pick("run")
@@ -210,23 +214,27 @@ def existentes(a):
     rows, E = load_claims()
     hyp, (per_h, per_run, crit), qtext = load_hypotheses(), load_judges(), questions()
     print(f"{len(rows)} claims from {', '.join(DIRS)}; {len(hyp)} hypothesis sets; {len(qtext)} question texts")
+    # claims.csv numbers hypotheses from 0 in the later runs and from 1 in the earlier ones; judges and texts from 1
+    hb = 1 if any(str(r.get("h", "")).strip() == "0" for r in rows) else 0
+    print(f"  hypothesis index in claims.csv starts at {1 - hb}")
 
     # majority direction of the studies for each (variable, test), from the clear votes of all claims
     comp_sign = {}
     for r in rows:
         for v in r["_votes"]:
             if E.clear_alpha(v, a.alpha):
-                comp_sign[(v["study"], r["variable"], r["_test"], v["body"])] = v["sign"]
-    by_vt = defaultdict(list)
-    for (st, var, test, body), s in comp_sign.items():
-        by_vt[(var, test)].append((st, s))
+                comp_sign[(fkey(r), v["study"], r["variable"], r["_test"], v["body"])] = v["sign"]
+    # pooled per factor as well: without it, every claim on the same outcome variable shared one pool
+    by_vt = defaultdict(set)
+    for (fk, st, var, test, body), s in comp_sign.items():
+        by_vt[(fk, var, test)].add((st, s))
 
     def contrarian(r):
         sup = [v for v in r["_votes"] if E.clear_alpha(v, a.alpha) and v["sign"] == r["_cs"]]
         if not sup:
             return None
         for v in sup:
-            c = Counter(s for st, s in by_vt[(r["variable"], r["_test"])] if st != v["study"])
+            c = Counter(s for st, s in by_vt[(fkey(r), r["variable"], r["_test"])] if st != v["study"])
             if c[-r["_cs"]] > c[r["_cs"]] and c[-r["_cs"]] >= 2:
                 return f"supported by {v['study']}; {c[-r['_cs']]} other studies show the opposite, {c[r['_cs']]} agree"
         return None
@@ -264,11 +272,9 @@ def existentes(a):
         key = (r["qid"], r["config"], str(r["run"]))
         rec = hyp.get(key, {})
         hs = rec.get("hypotheses", []) if isinstance(rec, dict) else []
-        try:
-            h = hs[int(r["h"]) - 1] if str(r.get("h", "")).isdigit() and 0 < int(r["h"]) <= len(hs) else {}
-        except (ValueError, TypeError):
-            h = {}
-        js = per_h.get(key + (str(r.get("h", "")),)) or per_run.get(key) or {}
+        hi = int(r["h"]) + hb if str(r.get("h", "")).strip().isdigit() else None
+        h = hs[hi - 1] if hi is not None and 0 < hi <= len(hs) else {}
+        js = per_h.get(key + (str(hi),)) or per_run.get(key) or {}
         score = mean([js.get(c) for c in ("plausibility", "specificity", "novelty")])
         it = ideas.setdefault(k, dict(qid=r["qid"], kinds=set(), configs=set(), runs=set(), best=None, best_score=-1))
         it["kinds"].add(r["_kind"])
@@ -289,10 +295,13 @@ def existentes(a):
         bonus = max({"untested": 1.0, "contrarian": 1.0, "outside_db": 0.6}[k] for k in it["kinds"]) \
             + (0.5 if npop <= 3 else 0) + (0.3 if len(it["configs"]) >= 2 else 0)
         base = it["best_score"] if it["best_score"] >= 0 else 3.0
+        if a.rank == "novelty":                            # judges' novelty alone: plausibility and specificity
+            nv = it["judges"].get("novelty")               # reward textbook knowledge
+            base = nv if isinstance(nv, (int, float)) else 0.0
         out.append(dict(qid=qid, question=qtext.get(qid, ""), kind="+".join(sorted(it["kinds"])),
                         score=round(base + bonus, 2), judges_mean=round(it["best_score"], 2) if it["best_score"] >= 0 else "",
                         plausibility=it["judges"].get("plausibility", ""), specificity=it["judges"].get("specificity", ""),
-                        novelty=it["judges"].get("novelty", ""), runs_of_35=npop, configs=" ".join(sorted(it["configs"])),
+                        novelty=it["judges"].get("novelty", ""), runs=npop, configs=" ".join(sorted(it["configs"])),
                         factor=r["factor"], direction=r.get("direction", ""), outcome=r.get("outcome", ""),
                         substrate=r.get("substrate", ""), magnitude=r.get("magnitude", ""),
                         conditions=r.get("conditions", ""), status=r["_status"], verdict=r.get("_verdict", ""),
@@ -300,7 +309,8 @@ def existentes(a):
                         rationale=short(it.get("rationale"), 400), example=f"{r['config']} run {r['run']} H{r.get('h', '')}"))
     out.sort(key=lambda x: -x["score"])
     OUT.mkdir(exist_ok=True)
-    with open(OUT / "existentes.csv", "w", newline="", encoding="utf-8") as fh:
+    stem = "existentes" if a.rank == "mean" else "existentes_novedad"
+    with open(OUT / f"{stem}.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(out[0]) if out else ["qid"])
         w.writeheader()
         w.writerows(out)
@@ -315,13 +325,20 @@ def existentes(a):
         quota[main] += 1
         if len(short_list) >= a.n:
             break
-    write_md(OUT / "existentes.md", "Candidate hypotheses from the existing runs", short_list, existing=True)
+    write_md(OUT / f"{stem}.md", "Candidate hypotheses from the existing runs", short_list, existing=True)
     print(f"\n{len(cands)} candidate claims -> {len(out)} distinct ideas "
           f"({dict(Counter(k for x in out for k in x['kind'].split('+')))}); short list {len(short_list)}")
     for i, x in enumerate(short_list, 1):
         print(f"  {i:2d}. [{x['kind']}] {x['qid']} score {x['score']}: {x['factor']} {x['direction']} {x['outcome']}"
               f"{' (' + x['substrate'] + ')' if x['substrate'] else ''}")
-    print(f"\nwritten: {OUT / 'existentes.csv'}, {OUT / 'existentes.md'}")
+    print(f"\nfunnel: {len(rows)} claims -> {len(cands)} candidate claims -> {len(out)} distinct ideas -> "
+          f"short list {len(short_list)}")
+    g = lambda x: any("graph" in c and "nograph" not in c for c in x["configs"].split())
+    for name, xs in (("all ideas", out), ("short list", short_list)):
+        if xs:
+            print(f"  {name}: proposed by at least one graph configuration {sum(map(g, xs))}/{len(xs)}; "
+                  f"only by configurations without graph {sum(not g(x) for x in xs)}/{len(xs)}")
+    print(f"\nwritten: {OUT / (stem + '.csv')}, {OUT / (stem + '.md')}")
 
 
 def write_md(path, title, items, existing=True):
@@ -343,7 +360,7 @@ def write_md(path, title, items, existing=True):
         L.append(f"**Why it is worth testing.** {x.get('why', '')}")
         if x.get("kind") != "new":
             L.append(f"*Judges (mean of 3):* plausibility {fmt(x.get('plausibility'))}, specificity "
-                     f"{fmt(x.get('specificity'))}, novelty {fmt(x.get('novelty'))} · proposed in {x.get('runs_of_35')} of 35 "
+                     f"{fmt(x.get('specificity'))}, novelty {fmt(x.get('novelty'))} · proposed in {x.get('runs')} "
                      f"runs by {x.get('configs')} · example: {x.get('example')}")
         else:
             L.append(f"*Critic ({x.get('critic_model', '')}):* plausibility {x.get('plausibility')}, novelty "
@@ -392,6 +409,8 @@ class LLM:
             r = requests.post(URL, headers={"Authorization": f"Bearer {self.key}"}, json=body, timeout=240)
             if r.status_code == 402:
                 raise RuntimeError("402: no credit left on OpenRouter")
+            if r.status_code == 401:
+                raise RuntimeError("401: the OpenRouter key was rejected")
             if r.status_code in (408, 429, 500, 502, 503, 504):
                 time.sleep(5 * (attempt + 1))
                 continue
@@ -652,7 +671,7 @@ def nuevas(a):
             try:
                 ideas += f.result()
             except RuntimeError as e:
-                if "402" in str(e):
+                if "402" in str(e) or "401" in str(e):
                     sys.exit(f"stopped: {e}; top up and re-run, finished calls are cached")
                 print(f"  {futs[f]}: {e}")
             if i % 10 == 0:
@@ -720,7 +739,12 @@ def main():
     ap.add_argument("--db", default="../agriwaste_derivadas_20260919.db")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--seed", type=int, default=20261127)
+    ap.add_argument("--rank", choices=["mean", "novelty"], default="mean",
+                    help="order of the short list: mean of the judges (default) or the judges' novelty alone")
+    ap.add_argument("--dirs", nargs="*", default=None, help="run directories (default: agentes_v2 agentes_v3 agentes_v4)")
     a = ap.parse_args()
+    if a.dirs:
+        DIRS[:] = a.dirs
     random.seed(a.seed)
     if a.questions_file:
         global questions
